@@ -1,0 +1,6 @@
+-r requirements.txt
+
+numpy>=1.26,<2
+psutil>=5.9,<8
+pyvista>=0.48,<0.49
+matplotlib>=3.8,<4

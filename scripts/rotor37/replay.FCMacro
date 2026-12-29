@@ -1,0 +1,86 @@
+# Always use a fresh document, leaving the user's open model untouched.
+import os
+from pathlib import Path
+import sys
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore
+from PySide6.QtGui import QGuiApplication
+from PySide6.QtWidgets import QMessageBox
+
+folder = Path(os.environ.get("ROTOR37_SCRIPTS") or Path(__file__).resolve().parent)
+sys.path.insert(0, str(folder))
+try:
+    import cad
+finally:
+    sys.path.pop(0)
+
+phases = {
+    "Sections": ("01   |   7 radial sections", (0.16, 0.4, 0.85)),
+    "Loft": ("02   |   Blade loft", (0.32, 0.61, 0.84)),
+    "Passage": ("03   |   10 degree passage", (0.5, 0.8, 0.98)),
+    "Blade": ("04   |   0.356 mm nominal radial clearance", (0.16, 0.46, 0.84)),
+    "Fluid": ("05   |   Fluid volume", (0.27, 0.7, 0.72)),
+}
+
+
+def display(doc, current):
+    if App.ActiveDocument is None or App.ActiveDocument.Name != doc.Name:
+        raise RuntimeError("Replay stopped after switching documents")
+    name = current.Name
+    label, color = phases[name]
+    doc.Label = "Rotor 37    " + label
+    current.Label = label
+    for item in doc.Objects:
+        item.Visibility = (
+            item == current
+            or (item.Name == "Sections" and name == "Loft")
+            or (item.Name == "Passage" and name == "Blade")
+            or (item.Name == "Loft" and name == "Passage")
+        )
+    current.ViewObject.ShapeColor = color
+    current.ViewObject.LineColor = (0.1, 0.22, 0.38)
+    current.ViewObject.LineWidth = 2.5 if name == "Sections" else 1.2
+    current.ViewObject.Transparency = {"Passage": 80, "Loft": 18, "Fluid": 22}.get(name, 0)
+    doc.recompute()
+    App.Console.PrintMessage("Rotor 37   " + label + chr(10))
+    if QGuiApplication.platformName() == "offscreen":
+        return
+    view = Gui.activeDocument().activeView()
+    view.viewAxonometric()
+    view.fitAll()
+    Gui.updateGui()
+    if guided:
+        waiting = destination / "review"
+        waiting.write_text(name)
+        try:
+            answer = QMessageBox.question(Gui.getMainWindow(), "Rotor 37 · " + label,
+                "继续下一步？" if name != "Fluid" else "导出当前流体域 STEP？",
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+            if answer != QMessageBox.Yes or App.ActiveDocument is None or App.ActiveDocument.Name != doc.Name:
+                (destination / "stopped").touch()
+                raise RuntimeError("Stopped before the next modeling step")
+        finally:
+            waiting.unlink(missing_ok=True)
+        return
+    loop = QtCore.QEventLoop()
+    QtCore.QTimer.singleShot(2600, loop.quit)
+    loop.exec() if hasattr(loop, "exec") else loop.exec_()
+
+
+output = os.environ.pop("ROTOR37_OUTPUT", None)
+destination = Path(output) if output else None
+if destination and (not destination.is_dir() or any(destination.iterdir())):
+    raise ValueError("Use a new empty output directory")
+guided = os.environ.pop("ROTOR37_GUIDED", "") == "1"
+if guided and (not destination or QGuiApplication.platformName() == "offscreen"):
+    raise RuntimeError("Guided CAD requires a visible new document")
+rotor37_doc = cad.build(destination, update=display)
+App.Console.PrintMessage(
+    "Fluid volume [mm³]  " + str(rotor37_doc.getObject("Fluid").Shape.Volume) + chr(10)
+)
+if destination:
+    (destination / "ready").touch(exist_ok=False)
+signal = os.environ.pop("ROTOR37_SIGNAL", None)
+if signal:
+    Path(signal).write_text(str(rotor37_doc.getObject("Fluid").Shape.Volume))

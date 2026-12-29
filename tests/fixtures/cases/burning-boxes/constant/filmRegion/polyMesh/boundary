@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Adapted from the generated FM FireFOAM v2306 burningBoxesSuppression film interface.
+1
+(
+    filmToSolidFuel
+    {
+        type mappedWall;
+        nFaces 48;
+        startFace 0;
+        sampleRegion region0;
+        samplePatch solidFuel;
+    }
+)

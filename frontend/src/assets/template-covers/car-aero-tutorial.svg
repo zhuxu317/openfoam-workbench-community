@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="448" viewBox="0 0 320 320" role="img">
+<title>Vehicle aerodynamics · schematic</title>
+<defs>
+ <pattern id="dots" x="4" y="4" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#b3cadd"/></pattern>
+ <linearGradient id="air" x2="0" y2="1"><stop stop-color="#d7f4f6"/><stop offset="1" stop-color="#9cd0df"/></linearGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#ebf6fc"/><stop offset="1" stop-color="#93bade"/></linearGradient>
+ <linearGradient id="heat" x2="0" y2="1"><stop stop-color="#fdd391"/><stop offset="1" stop-color="#e27838"/></linearGradient>
+ <marker id="head" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#008a91"/></marker>
+</defs>
+<rect width="320" height="320" fill="#f1f7fc"/>
+<rect width="320" height="320" fill="url(#dots)"/>
+<g stroke="#264b6d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M18 229H302" fill="none" /><path d="M43 201V161L61 150L92 148L133 109H197L235 146L276 163V202Z" fill="url(#steel)" /><path d="M112 145L139 117H160V145ZM169 145V117H193L221 145Z" fill="#477793" /><circle cx="92" cy="203" r="25" fill="#355270"/><circle cx="92" cy="203" r="11" fill="#eef8ff"/>
+<circle cx="227" cy="203" r="25" fill="#355270"/><circle cx="227" cy="203" r="11" fill="#eef8ff"/><path d="M15 116C94 116 89 55 170 55S232 108 301 108" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/>
+<path d="M15 137C94 137 89 73 170 73S232 125 301 125" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/>
+</g>
+</svg>

@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "id": "workbench.turbomachinery",
+  "version": "1.0.0",
+  "name": "Turbomachinery",
+  "description": "A radial impeller concept generator with explicit rotating-domain and mesh planning. Reference turbine and pump CAD may also be exchanged through Files.",
+  "category": "geometry",
+  "icon": "geometry",
+  "adapter": "file_exchange",
+  "software": "Geometry Studio / OpenCFD OpenFOAM",
+  "min_workbench": "0.11.9",
+  "ports": [
+    {
+      "id": "source",
+      "label": "Reference CAD",
+      "direction": "in",
+      "data_type": "geometry"
+    },
+    {
+      "id": "geometry",
+      "label": "Runner / impeller geometry",
+      "direction": "out",
+      "data_type": "geometry"
+    },
+    {
+      "id": "mesh",
+      "label": "Fluid-domain mesh",
+      "direction": "out",
+      "data_type": "mesh"
+    },
+    {
+      "id": "setup",
+      "label": "Rotation and mesh plan",
+      "direction": "out",
+      "data_type": "parameters"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "blade_count",
+      "label": "Blade count",
+      "kind": "number",
+      "unit": "count",
+      "minimum": 2.0,
+      "maximum": 32.0,
+      "description": "",
+      "binding": ""
+    },
+    {
+      "name": "hub_radius",
+      "label": "Hub radius",
+      "kind": "number",
+      "unit": "m",
+      "minimum": 0.001,
+      "maximum": 10.0,
+      "description": "",
+      "binding": ""
+    },
+    {
+      "name": "tip_radius",
+      "label": "Tip radius",
+      "kind": "number",
+      "unit": "m",
+      "minimum": 0.002,
+      "maximum": 20.0,
+      "description": "",
+      "binding": ""
+    },
+    {
+      "name": "blade_height",
+      "label": "Blade height",
+      "kind": "number",
+      "unit": "m",
+      "minimum": 0.0002,
+      "maximum": 5.0,
+      "description": "",
+      "binding": ""
+    },
+    {
+      "name": "blade_thickness",
+      "label": "Blade thickness",
+      "kind": "number",
+      "unit": "m",
+      "minimum": 0.0001,
+      "maximum": 1.0,
+      "description": "",
+      "binding": ""
+    },
+    {
+      "name": "disk_thickness",
+      "label": "Disk thickness",
+      "kind": "number",
+      "unit": "m",
+      "minimum": 0.0002,
+      "maximum": 1.0,
+      "description": "",
+      "binding": ""
+    },
+    {
+      "name": "sweep_angle",
+      "label": "Blade sweep",
+      "kind": "number",
+      "unit": "deg",
+      "minimum": -65.0,
+      "maximum": 65.0,
+      "description": "",
+      "binding": ""
+    },
+    {
+      "name": "speed_rpm",
+      "label": "Rotation speed",
+      "kind": "number",
+      "unit": "rpm",
+      "minimum": -100000.0,
+      "maximum": 100000.0,
+      "description": "",
+      "binding": ""
+    },
+    {
+      "name": "mesh_rotation_model",
+      "label": "Rotation model",
+      "kind": "string",
+      "unit": "",
+      "minimum": null,
+      "maximum": null,
+      "description": "",
+      "binding": "mesh_intent.rotation_model"
+    },
+    {
+      "name": "mesh_axis_x",
+      "label": "Axis X",
+      "kind": "number",
+      "unit": "",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "description": "",
+      "binding": "mesh_intent.axis_x"
+    },
+    {
+      "name": "mesh_axis_y",
+      "label": "Axis Y",
+      "kind": "number",
+      "unit": "",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "description": "",
+      "binding": "mesh_intent.axis_y"
+    },
+    {
+      "name": "mesh_axis_z",
+      "label": "Axis Z",
+      "kind": "number",
+      "unit": "",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "description": "",
+      "binding": "mesh_intent.axis_z"
+    },
+    {
+      "name": "mesh_origin_x",
+      "label": "Origin X",
+      "kind": "number",
+      "unit": "m",
+      "minimum": -100000.0,
+      "maximum": 100000.0,
+      "description": "",
+      "binding": "mesh_intent.origin_x"
+    },
+    {
+      "name": "mesh_origin_y",
+      "label": "Origin Y",
+      "kind": "number",
+      "unit": "m",
+      "minimum": -100000.0,
+      "maximum": 100000.0,
+      "description": "",
+      "binding": "mesh_intent.origin_y"
+    },
+    {
+      "name": "mesh_origin_z",
+      "label": "Origin Z",
+      "kind": "number",
+      "unit": "m",
+      "minimum": -100000.0,
+      "maximum": 100000.0,
+      "description": "",
+      "binding": "mesh_intent.origin_z"
+    },
+    {
+      "name": "mesh_rotor_radius",
+      "label": "Rotating-domain radius",
+      "kind": "number",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": 100000.0,
+      "description": "",
+      "binding": "mesh_intent.rotor_radius"
+    },
+    {
+      "name": "mesh_axial_min",
+      "label": "Axial start from origin",
+      "kind": "number",
+      "unit": "m",
+      "minimum": -100000.0,
+      "maximum": 100000.0,
+      "description": "",
+      "binding": "mesh_intent.axial_min"
+    },
+    {
+      "name": "mesh_axial_max",
+      "label": "Axial end from origin",
+      "kind": "number",
+      "unit": "m",
+      "minimum": -100000.0,
+      "maximum": 100000.0,
+      "description": "",
+      "binding": "mesh_intent.axial_max"
+    },
+    {
+      "name": "mesh_target_size",
+      "label": "Target mesh size",
+      "kind": "number",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": 1.0,
+      "description": "",
+      "binding": "mesh_intent.target_size"
+    },
+    {
+      "name": "mesh_gap_cells",
+      "label": "Cells across minimum gap",
+      "kind": "number",
+      "unit": "",
+      "minimum": 3.0,
+      "maximum": 30.0,
+      "description": "",
+      "binding": "mesh_intent.gap_cells"
+    },
+    {
+      "name": "mesh_layers",
+      "label": "Boundary layers",
+      "kind": "number",
+      "unit": "",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "description": "",
+      "binding": "mesh_intent.layers"
+    },
+    {
+      "name": "mesh_max_cells",
+      "label": "Cell budget",
+      "kind": "number",
+      "unit": "",
+      "minimum": 1000.0,
+      "maximum": 20000000.0,
+      "description": "",
+      "binding": "mesh_intent.max_cells"
+    },
+    {
+      "name": "mesh_cell_zone",
+      "label": "Rotating cellZone",
+      "kind": "string",
+      "unit": "",
+      "minimum": null,
+      "maximum": null,
+      "description": "",
+      "binding": "mesh_intent.cell_zone"
+    },
+    {
+      "name": "mesh_rotor_patch",
+      "label": "Rotor AMI patch",
+      "kind": "string",
+      "unit": "",
+      "minimum": null,
+      "maximum": null,
+      "description": "",
+      "binding": "mesh_intent.rotor_patch"
+    },
+    {
+      "name": "mesh_stator_patch",
+      "label": "Stator AMI patch",
+      "kind": "string",
+      "unit": "",
+      "minimum": null,
+      "maximum": null,
+      "description": "",
+      "binding": "mesh_intent.stator_patch"
+    }
+  ],
+  "agent_notes": "The built-in generator is a radial impeller concept, not Francis-99 or FDA reference geometry. Preserve reference CAD and experimental operating points. Separate solids, fluid domains, rotating cellZone, AMI patches and thermophysical regions. No automatic mesh, native files, solver or parameter-sweep execution. Review the generated Studio draft before Commit and Apply.",
+  "license": ""
+}

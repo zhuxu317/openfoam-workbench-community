@@ -1,0 +1,27 @@
+{
+  "revision": "r000001",
+  "geometry_hash": "3941563ddd87ed661cb2f8502f55d3891cff1dbe6b1bbb9ce04ac29ee7e194a5",
+  "mesh_stale": true,
+  "mesh_requires_regeneration": true,
+  "impact": {
+    "base_revision": null,
+    "geometry_changed": true,
+    "shape_changed": null,
+    "discretization_changed": null,
+    "semantic_changed": null,
+    "changed_parameters": [
+      "geometry.tolerance",
+      "source.rack_height"
+    ],
+    "added_groups": [
+      "walls"
+    ],
+    "removed_groups": [],
+    "changed_groups": [],
+    "bodies_added": 8,
+    "bodies_removed": 0,
+    "mesh": "stale",
+    "boundary_conditions": "stale",
+    "solver_setup": "valid"
+  }
+}

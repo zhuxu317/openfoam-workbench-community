@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "tutorial_id": "car-aero-tutorial",
+  "title": "Car aerodynamics study",
+  "summary": "A small editable car shape with two explicit design variables. Review an external-flow setup and use a manual baseline/variant/drag-comparison workflow.",
+  "layout": {
+    "positions": {
+      "geometry": [
+        12,
+        32
+      ],
+      "parameters": [
+        12,
+        56
+      ],
+      "simplefoam": [
+        50,
+        3
+      ],
+      "report": [
+        84,
+        3
+      ],
+      "simulation-plan": [
+        12,
+        8
+      ]
+    },
+    "collapsed": {},
+    "connections": [
+      {
+        "source": "simulation-plan-out",
+        "target": "simplefoam-simulation-plan-in"
+      },
+      {
+        "source": "geometry-out",
+        "target": "simplefoam-geometry-in"
+      },
+      {
+        "source": "parameters-out",
+        "target": "simplefoam-parameters-in"
+      },
+      {
+        "source": "simplefoam-results-out",
+        "target": "report-results-in"
+      }
+    ],
+    "visibleSystems": [
+      "simulation-plan",
+      "geometry",
+      "parameters",
+      "simplefoam",
+      "report"
+    ]
+  },
+  "steps": [
+    {
+      "title": "Inspect car shape",
+      "node": "geometry_parameters",
+      "description": "Open Studio and inspect body_length and cabin_height. Change a dimension, recompute and review before adopting."
+    },
+    {
+      "title": "Review external flow",
+      "node": "bc_overview",
+      "description": "Review wind-tunnel bounds, 20 m/s inlet, pressure outlet, ground and body/wheel conditions."
+    },
+    {
+      "title": "Review RANS and mesh",
+      "node": "solver_physics",
+      "description": "Review k–omega SST, near-wall resolution and appropriate external-flow refinement. The step-only native adapter does not apply."
+    },
+    {
+      "title": "Create a manual variant",
+      "node": "geometry_parameters",
+      "description": "Save baseline dimensions, change one declared variable and regenerate a reviewed mesh in an independent run."
+    },
+    {
+      "title": "Compare drag reports",
+      "node": "plots_reports",
+      "description": "Compare forces using consistent density, speed, reference area and convergence criteria; no Cd or optimum is fabricated."
+    }
+  ],
+  "assumptions": [
+    "Simplified teaching body and four stationary wheels; this is not a DrivAer model or validated aerodynamic benchmark.",
+    "20 m/s inlet; moving-ground and wheel-rotation choices require review. Forces and reference area must be defined before comparing Cd.",
+    "The two variables are declared for review and manual variants. Automated parameter sweeps, optimization and external-flow mesh qualification are not implemented."
+  ],
+  "sources": [
+    "Workbench original teaching design; numeric values are examples."
+  ]
+}

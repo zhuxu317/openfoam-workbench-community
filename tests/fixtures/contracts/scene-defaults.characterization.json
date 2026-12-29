@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "classification": {
+    "canonical_system": {
+      "sprinkler_activation_time_s": 0.0,
+      "probe_fields": ["T", "U"],
+      "initial_region_field_values": []
+    },
+    "ai_freeform": {
+      "sprinkler_activation_time_s": 1.0,
+      "ignitor_duration_s": 30.0,
+      "probe_fields": ["T", "U"],
+      "initial_region_radius_m": 0.2,
+      "initial_region_field_values": [
+        {"field": "T", "value": "1200"},
+        {"field": "CH4", "value": "0.02"}
+      ]
+    },
+    "screenshot_ai": {
+      "sprinkler_activation_time_s": 0.0,
+      "probe_fields": ["T", "U"],
+      "initial_region_radius_m": 0.25,
+      "initial_region_field_values": [
+        {"field": "T", "value": "1200"},
+        {"field": "CH4", "value": "0.02"}
+      ]
+    },
+    "generated_scene_parser": {
+      "sprinkler_activation_time_s": 1.0,
+      "probe_fields": ["T", "U"],
+      "initial_region_radius_m": 0.2
+    },
+    "properties_ui": {
+      "evidence_level": "source_level_characterization",
+      "generic_sprinkler_activation_time_s": 0.0,
+      "generic_ignitor_duration_s": 30.0,
+      "hot_spot_radius_m": 0.2,
+      "hot_spot_temperature_K": "1200"
+    },
+    "workflow_normalization": {
+      "sprinkler_activation_time_s": 0.0
+    },
+    "rack_harness_explicit": {
+      "sprinkler_activation_time_s": 30.0,
+      "sprinkler_duration_s": 30.0,
+      "ignitor_duration_s": 30.0
+    }
+  }
+}

@@ -1,0 +1,1017 @@
+{
+  "schema_version": 3,
+  "revision": "r000001",
+  "parent_revision": null,
+  "adapter": "build123d",
+  "source_format": "build123d",
+  "geometry_hash": "6c789ee96860b76f4aaeb463e136fe2f6f8443033437d505af5dc76acbb8e0a6",
+  "artifact_hashes": {
+    "geometry-fingerprints.json": "6df26ac640c4729a2e6f4626987c190ea4ca8e5a99acbb2cdb7649723d9bef91",
+    "entity-map.json": "7ece382bdffe5b759eec0eb46c16b2017200e8661da9eabbe50e6186d13ada42",
+    "source-cb4abea0d77e3db219c7eba63cfb13747da3a4cfe25cafd2e35ac1be74c77546.cad.py": "cb4abea0d77e3db219c7eba63cfb13747da3a4cfe25cafd2e35ac1be74c77546",
+    "body-a218f5f664b329cc.stl": "788d80e57f0d812bd49e38b08919c42e22046bcbd993bdb5f515cc715bf73906",
+    "model.usda": "17e83837e20c69cbc184d046c3ae2d40302b4e14a2af103aa5d3a02cdef982f9",
+    "model.brep": "cbb904b9c9ae45f65a78af3c8da8b2883cd3befdd41bd9900ff2e27c92a9d6e5",
+    "body-2f11d5e6e75709b5.stl": "2ffbfb2bb5e6b93baa91e51e49acee076a144efa759a3a83b347d03fef4a997b",
+    "model-spec.json": "9e08b3738ed1747f827eb4264b0931a2bc5347b128512506fe716908d9748bc1",
+    "body-5d1834ae51262535.stl": "1c89b7602c9c1b567433c5e0b9bf6cc06194e2e5275ffab8a38f5c4dee90f694",
+    "validation.json": "9594d8cf9775f2bf9c0bb72c2ab6bafdba3bbe2316ebfa0f017d22bce565d4d2",
+    "model.glb": "a82ebc15a3f71de8d3053ff62356d169ca10acc1fe811e6fd39f7f9508263a43",
+    "preview.json": "e6630217396c836bcd7bfab6d5d8a0c52f3f2328a4f78caa4b35b77ab7ac50fa",
+    "surface.stl": "8580cbec61aa228b2dd6cf8da49f052557b29d81ec8c27c2b6274caf3c26d62c",
+    "body-62a1259ce9abd705.stl": "57eec9447465f7a2d073db4a2670d54e57050c275d11217d93c0f2847b01899c",
+    "patch-map.json": "d9c642d529d6c065dfecbb08d7d20a5b0abc1929c3536d011dccbc2965bbefb5"
+  },
+  "units": "m",
+  "export_units": "m",
+  "coordinate_system": "right-handed",
+  "solid_count": 4,
+  "face_count": 24,
+  "watertight": true,
+  "validation_report": {
+    "watertight": true,
+    "normals_consistent": true,
+    "invalid_faces": 0,
+    "empty": false,
+    "bounds": {
+      "min": [
+        -1.143,
+        -0.5334,
+        0.15239999999999998
+      ],
+      "max": [
+        1.143,
+        0.5334,
+        2.7432
+      ]
+    },
+    "units": "m",
+    "coordinate_system": "right-handed",
+    "surface_area": 27.31349376,
+    "volume": 4.856339190528,
+    "centroid": [
+      0.0,
+      0.0,
+      1.4477999999999998
+    ],
+    "non_manifold_edges": 0,
+    "self_intersection": null,
+    "region_connectivity": 4,
+    "meshability": "requires-native-mesh-check",
+    "errors": [],
+    "warnings": [],
+    "status": "passed",
+    "body_count": 4,
+    "solid_count": 4,
+    "mesh_body_count": 0,
+    "checked": [
+      "surface closure",
+      "triangle degeneracy",
+      "edge incidence",
+      "winding consistency"
+    ],
+    "not_checked": [
+      "CFD volume mesh quality",
+      "boundary condition compatibility",
+      "solver readiness",
+      "surface self-intersection"
+    ],
+    "patch_coverage": 0.0,
+    "boundary_review_required": true
+  },
+  "patches": [
+    {
+      "name": "walls",
+      "face_ids": [
+        "carton_lower_left:face:0000",
+        "carton_lower_left:face:0001",
+        "carton_lower_left:face:0002",
+        "carton_lower_left:face:0003",
+        "carton_lower_left:face:0004",
+        "carton_lower_left:face:0005",
+        "carton_lower_right:face:0000",
+        "carton_lower_right:face:0001",
+        "carton_lower_right:face:0002",
+        "carton_lower_right:face:0003",
+        "carton_lower_right:face:0004",
+        "carton_lower_right:face:0005",
+        "carton_upper_left:face:0000",
+        "carton_upper_left:face:0001",
+        "carton_upper_left:face:0002",
+        "carton_upper_left:face:0003",
+        "carton_upper_left:face:0004",
+        "carton_upper_left:face:0005",
+        "carton_upper_right:face:0000",
+        "carton_upper_right:face:0001",
+        "carton_upper_right:face:0002",
+        "carton_upper_right:face:0003",
+        "carton_upper_right:face:0004",
+        "carton_upper_right:face:0005"
+      ],
+      "triangle_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    }
+  ],
+  "impact": {
+    "base_revision": null,
+    "geometry_changed": true,
+    "shape_changed": null,
+    "discretization_changed": null,
+    "semantic_changed": null,
+    "changed_parameters": [
+      "geometry.tolerance",
+      "source.carton_size",
+      "source.horizontal_gap",
+      "source.tier_pitch"
+    ],
+    "added_groups": [
+      "walls"
+    ],
+    "removed_groups": [],
+    "changed_groups": [],
+    "bodies_added": 4,
+    "bodies_removed": 0,
+    "mesh": "stale",
+    "boundary_conditions": "stale",
+    "solver_setup": "needs_review"
+  },
+  "assets": [],
+  "tessellation_tolerance": 0.003,
+  "tessellation_semantics": "chord-height",
+  "body_count": 4,
+  "bounds": {
+    "min": [
+      -1.143,
+      -0.5334,
+      0.15239999999999998
+    ],
+    "max": [
+      1.143,
+      0.5334,
+      2.7432
+    ]
+  },
+  "parameters": [
+    {
+      "name": "geometry.tolerance",
+      "label": "Geometry tolerance",
+      "value": 0.003,
+      "step": 0.005,
+      "integer": false,
+      "unit": "m",
+      "kind": "number",
+      "source": "geometry-studio",
+      "operation_id": ""
+    },
+    {
+      "name": "source.carton_size",
+      "label": "Carton size",
+      "value": 1.0668,
+      "step": 0.05,
+      "integer": false,
+      "unit": "m",
+      "kind": "number",
+      "source": "geometry-studio",
+      "operation_id": "source"
+    },
+    {
+      "name": "source.horizontal_gap",
+      "label": "Horizontal gap",
+      "value": 0.1524,
+      "step": 0.01,
+      "integer": false,
+      "unit": "m",
+      "kind": "number",
+      "source": "geometry-studio",
+      "operation_id": "source"
+    },
+    {
+      "name": "source.tier_pitch",
+      "label": "Tier pitch",
+      "value": 1.524,
+      "step": 0.05,
+      "integer": false,
+      "unit": "m",
+      "kind": "number",
+      "source": "geometry-studio",
+      "operation_id": "source"
+    }
+  ],
+  "groups": [
+    {
+      "name": "walls",
+      "role": "wall",
+      "classification": "includes_unassigned",
+      "selector": {
+        "faces": [
+          "carton_lower_left:face:0000",
+          "carton_lower_left:face:0001",
+          "carton_lower_left:face:0002",
+          "carton_lower_left:face:0003",
+          "carton_lower_left:face:0004",
+          "carton_lower_left:face:0005",
+          "carton_lower_right:face:0000",
+          "carton_lower_right:face:0001",
+          "carton_lower_right:face:0002",
+          "carton_lower_right:face:0003",
+          "carton_lower_right:face:0004",
+          "carton_lower_right:face:0005",
+          "carton_upper_left:face:0000",
+          "carton_upper_left:face:0001",
+          "carton_upper_left:face:0002",
+          "carton_upper_left:face:0003",
+          "carton_upper_left:face:0004",
+          "carton_upper_left:face:0005",
+          "carton_upper_right:face:0000",
+          "carton_upper_right:face:0001",
+          "carton_upper_right:face:0002",
+          "carton_upper_right:face:0003",
+          "carton_upper_right:face:0004",
+          "carton_upper_right:face:0005"
+        ],
+        "body_ids": [
+          "carton_lower_left",
+          "carton_lower_right",
+          "carton_upper_left",
+          "carton_upper_right"
+        ],
+        "descriptors": [
+          {
+            "face_id": "carton_lower_left:face:0000",
+            "body_id": "carton_lower_left",
+            "label": "Plane 1",
+            "center": [
+              -1.143,
+              0.0,
+              0.6858
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -1.143,
+                -0.5334,
+                0.1524
+              ],
+              "max": [
+                -1.143,
+                0.5334,
+                1.2192
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "186a4baec2359b22aa4b"
+          },
+          {
+            "face_id": "carton_lower_left:face:0001",
+            "body_id": "carton_lower_left",
+            "label": "Plane 2",
+            "center": [
+              -0.0762,
+              0.0,
+              0.6858
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -0.0762,
+                -0.5334,
+                0.1524
+              ],
+              "max": [
+                -0.0762,
+                0.5334,
+                1.2192
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "c498d2f66a810aaf82a0"
+          },
+          {
+            "face_id": "carton_lower_left:face:0002",
+            "body_id": "carton_lower_left",
+            "label": "Plane 3",
+            "center": [
+              -0.6096,
+              -0.5334,
+              0.6858
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -1.143,
+                -0.5334,
+                0.1524
+              ],
+              "max": [
+                -0.0762,
+                -0.5334,
+                1.2192
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "0724838ef79b82f94bd2"
+          },
+          {
+            "face_id": "carton_lower_left:face:0003",
+            "body_id": "carton_lower_left",
+            "label": "Plane 4",
+            "center": [
+              -0.6096,
+              0.5334,
+              0.6858
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -1.143,
+                0.5334,
+                0.1524
+              ],
+              "max": [
+                -0.0762,
+                0.5334,
+                1.2192
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "865c2e11938b66ad04ae"
+          },
+          {
+            "face_id": "carton_lower_left:face:0004",
+            "body_id": "carton_lower_left",
+            "label": "Plane 5",
+            "center": [
+              -0.6096,
+              0.0,
+              0.1524
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -1.143,
+                -0.5334,
+                0.1524
+              ],
+              "max": [
+                -0.0762,
+                0.5334,
+                0.1524
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "b927e625cc05a9e963d5"
+          },
+          {
+            "face_id": "carton_lower_left:face:0005",
+            "body_id": "carton_lower_left",
+            "label": "Plane 6",
+            "center": [
+              -0.6096,
+              0.0,
+              1.2192
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -1.143,
+                -0.5334,
+                1.2192
+              ],
+              "max": [
+                -0.0762,
+                0.5334,
+                1.2192
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "af61ab5f7120e53cc3c2"
+          },
+          {
+            "face_id": "carton_lower_right:face:0000",
+            "body_id": "carton_lower_right",
+            "label": "Plane 1",
+            "center": [
+              0.0762,
+              0.0,
+              0.6858
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                0.0762,
+                -0.5334,
+                0.1524
+              ],
+              "max": [
+                0.0762,
+                0.5334,
+                1.2192
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "ce3a56def9c8570f08f7"
+          },
+          {
+            "face_id": "carton_lower_right:face:0001",
+            "body_id": "carton_lower_right",
+            "label": "Plane 2",
+            "center": [
+              1.143,
+              0.0,
+              0.6858
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                1.143,
+                -0.5334,
+                0.1524
+              ],
+              "max": [
+                1.143,
+                0.5334,
+                1.2192
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "94acb9a30e3fb1b317bb"
+          },
+          {
+            "face_id": "carton_lower_right:face:0002",
+            "body_id": "carton_lower_right",
+            "label": "Plane 3",
+            "center": [
+              0.6096,
+              -0.5334,
+              0.6858
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                0.0762,
+                -0.5334,
+                0.1524
+              ],
+              "max": [
+                1.143,
+                -0.5334,
+                1.2192
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "0d8da7093041a027319a"
+          },
+          {
+            "face_id": "carton_lower_right:face:0003",
+            "body_id": "carton_lower_right",
+            "label": "Plane 4",
+            "center": [
+              0.6096,
+              0.5334,
+              0.6858
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                0.0762,
+                0.5334,
+                0.1524
+              ],
+              "max": [
+                1.143,
+                0.5334,
+                1.2192
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "d633b21ce368a48eb5ff"
+          },
+          {
+            "face_id": "carton_lower_right:face:0004",
+            "body_id": "carton_lower_right",
+            "label": "Plane 5",
+            "center": [
+              0.6096,
+              0.0,
+              0.1524
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                0.0762,
+                -0.5334,
+                0.1524
+              ],
+              "max": [
+                1.143,
+                0.5334,
+                0.1524
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "576e077c92a71a932ca6"
+          },
+          {
+            "face_id": "carton_lower_right:face:0005",
+            "body_id": "carton_lower_right",
+            "label": "Plane 6",
+            "center": [
+              0.6096,
+              0.0,
+              1.2192
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                0.0762,
+                -0.5334,
+                1.2192
+              ],
+              "max": [
+                1.143,
+                0.5334,
+                1.2192
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "473a2912717db067238b"
+          },
+          {
+            "face_id": "carton_upper_left:face:0000",
+            "body_id": "carton_upper_left",
+            "label": "Plane 1",
+            "center": [
+              -1.143,
+              0.0,
+              2.2098
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -1.143,
+                -0.5334,
+                1.6764
+              ],
+              "max": [
+                -1.143,
+                0.5334,
+                2.7432
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "c7aebb0842a94e485473"
+          },
+          {
+            "face_id": "carton_upper_left:face:0001",
+            "body_id": "carton_upper_left",
+            "label": "Plane 2",
+            "center": [
+              -0.0762,
+              0.0,
+              2.2098
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -0.0762,
+                -0.5334,
+                1.6764
+              ],
+              "max": [
+                -0.0762,
+                0.5334,
+                2.7432
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "47f0d799fd0aaca9cf24"
+          },
+          {
+            "face_id": "carton_upper_left:face:0002",
+            "body_id": "carton_upper_left",
+            "label": "Plane 3",
+            "center": [
+              -0.6096,
+              -0.5334,
+              2.2098
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -1.143,
+                -0.5334,
+                1.6764
+              ],
+              "max": [
+                -0.0762,
+                -0.5334,
+                2.7432
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "8e581277b20eefeb81fa"
+          },
+          {
+            "face_id": "carton_upper_left:face:0003",
+            "body_id": "carton_upper_left",
+            "label": "Plane 4",
+            "center": [
+              -0.6096,
+              0.5334,
+              2.2098
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -1.143,
+                0.5334,
+                1.6764
+              ],
+              "max": [
+                -0.0762,
+                0.5334,
+                2.7432
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "547f74733a30e168229c"
+          },
+          {
+            "face_id": "carton_upper_left:face:0004",
+            "body_id": "carton_upper_left",
+            "label": "Plane 5",
+            "center": [
+              -0.6096,
+              0.0,
+              1.6764
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -1.143,
+                -0.5334,
+                1.6764
+              ],
+              "max": [
+                -0.0762,
+                0.5334,
+                1.6764
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "7879e5deddac56b72d47"
+          },
+          {
+            "face_id": "carton_upper_left:face:0005",
+            "body_id": "carton_upper_left",
+            "label": "Plane 6",
+            "center": [
+              -0.6096,
+              0.0,
+              2.7432
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                -1.143,
+                -0.5334,
+                2.7432
+              ],
+              "max": [
+                -0.0762,
+                0.5334,
+                2.7432
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "c9d45e17381a43237599"
+          },
+          {
+            "face_id": "carton_upper_right:face:0000",
+            "body_id": "carton_upper_right",
+            "label": "Plane 1",
+            "center": [
+              0.0762,
+              0.0,
+              2.2098
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                0.0762,
+                -0.5334,
+                1.6764
+              ],
+              "max": [
+                0.0762,
+                0.5334,
+                2.7432
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "7cd171724721115a5884"
+          },
+          {
+            "face_id": "carton_upper_right:face:0001",
+            "body_id": "carton_upper_right",
+            "label": "Plane 2",
+            "center": [
+              1.143,
+              0.0,
+              2.2098
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                1.143,
+                -0.5334,
+                1.6764
+              ],
+              "max": [
+                1.143,
+                0.5334,
+                2.7432
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "375a8856d0a771d59a42"
+          },
+          {
+            "face_id": "carton_upper_right:face:0002",
+            "body_id": "carton_upper_right",
+            "label": "Plane 3",
+            "center": [
+              0.6096,
+              -0.5334,
+              2.2098
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                0.0762,
+                -0.5334,
+                1.6764
+              ],
+              "max": [
+                1.143,
+                -0.5334,
+                2.7432
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "da1c97ac7e7d79c2835a"
+          },
+          {
+            "face_id": "carton_upper_right:face:0003",
+            "body_id": "carton_upper_right",
+            "label": "Plane 4",
+            "center": [
+              0.6096,
+              0.5334,
+              2.2098
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                0.0762,
+                0.5334,
+                1.6764
+              ],
+              "max": [
+                1.143,
+                0.5334,
+                2.7432
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "dcdf9a47971a0d21ba69"
+          },
+          {
+            "face_id": "carton_upper_right:face:0004",
+            "body_id": "carton_upper_right",
+            "label": "Plane 5",
+            "center": [
+              0.6096,
+              0.0,
+              1.6764
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                0.0762,
+                -0.5334,
+                1.6764
+              ],
+              "max": [
+                1.143,
+                0.5334,
+                1.6764
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "603474d221f35b49ac23"
+          },
+          {
+            "face_id": "carton_upper_right:face:0005",
+            "body_id": "carton_upper_right",
+            "label": "Plane 6",
+            "center": [
+              0.6096,
+              0.0,
+              2.7432
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 1.13806224,
+            "bounds": {
+              "min": [
+                0.0762,
+                -0.5334,
+                2.7432
+              ],
+              "max": [
+                1.143,
+                0.5334,
+                2.7432
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "20c93f6821fa282a2365"
+          }
+        ]
+      }
+    }
+  ],
+  "shape_hash": "cbb904b9c9ae45f65a78af3c8da8b2883cd3befdd41bd9900ff2e27c92a9d6e5",
+  "discretization_hash": "f127de18e751bf6785428f7823ef3a42d43f2bb93f087b4b05a96e59e33da364",
+  "semantic_hash": "d02aa454846d6fe3b22c6027a659b2552be51a3c74aa359599b9c0bac97368c9",
+  "shape_units": "m",
+  "shape_method": "OCCT BREP v3 without triangulation plus original mesh topology; metre coordinates",
+  "fingerprint_source": "geometry-components-v1"
+}

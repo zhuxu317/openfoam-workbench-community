@@ -1,0 +1,42 @@
+{
+  "geometry": {
+    "success": true,
+    "case_path": "",
+    "case_name": "",
+    "mesh_kind": "blockMesh",
+    "mesh_path": "",
+    "nodes": 0,
+    "tets": 0,
+    "patches": [],
+    "domain": [
+      0.4576,
+      0.0747,
+      0.1391
+    ],
+    "params": {
+      "source": "openscad",
+      "modules": [
+        {
+          "name": "VentolaHeatSink",
+          "label": "Aluminium heat sink",
+          "role": "Solid"
+        }
+      ],
+      "mesh_pending": true,
+      "geometry_parameters": [],
+      "domain_bounds": {
+        "min": [
+          -0.1144,
+          -0.03735,
+          -0.0084
+        ],
+        "max": [
+          0.3432,
+          0.03735,
+          0.1307
+        ]
+      },
+      "domain_bounds_mode": "fixed"
+    }
+  }
+}

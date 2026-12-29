@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Adapted from OpenFOAM v2206 tutorials/incompressible/simpleFoam/pitzDaily/constant/transportProperties.
+FoamFile { object transportProperties; }
+nu [0 2 -1 0 0 0 0] 1e-5;

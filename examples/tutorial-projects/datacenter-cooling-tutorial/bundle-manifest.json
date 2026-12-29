@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tutorial_id": "datacenter-cooling-tutorial",
+  "files": {
+    ".prepfoam/project.json": "05d3075dcc28d5a59d2f12a373b13a3347c3fff298ca6a35648f8ed929ff7a7c",
+    ".prepfoam_configuration.json": "13a31a3bbe6fe0e6f55ed119e0f7aed06dbf68d8f222b7a3a7684a7c216bd15a",
+    "README.md": "0dc7680d846323cd2610a471dad501eb8cc9a6ca829f113966424d9c5b18f4c8",
+    "geometry/active.json": "a003e8ae12223eeac9dbfad4a91c9d0650f501d56ec32d8b3d4d412c80a86d65",
+    "geometry/exports/r000001/model.glb": "2591234dd1f14254ff13e727e5f9b574aab67a46ec8fef98c601313ad0e2a09d",
+    "geometry/exports/r000001/patch-map.json": "62fe4749bf066c2b623a5ee173efc0e078cc8753a7a131e2352f3a911312b89b",
+    "geometry/exports/r000001/surface.stl": "609ac09953c8e93483baa2e1ef9d63f1a420a0b4e9f6383b120b481e243c1d16",
+    "geometry/revisions/r000001/body-0580f37926cdbb64.stl": "f2a07ecd9d067ab6641082775e714d2e07b43aebfa21dc7d44cdcbbd2a0edfcf",
+    "geometry/revisions/r000001/body-06b655a71566d213.stl": "ad0e309dc5d3d569742105c8b94724448a78da35e9799cadd1a9d9a14e8eff8a",
+    "geometry/revisions/r000001/body-1edeea0fa3a21e09.stl": "180c94965547e779cbaf3ca9d2c64fcfe45e183984d2b41b6ea9bd2671415722",
+    "geometry/revisions/r000001/body-2797f5677d68be7f.stl": "fa55756635fee7240100fefc490ccb7fda2e82915935d627130b15d64919bc25",
+    "geometry/revisions/r000001/body-6306c9fd8ffb8174.stl": "4b9b80d34ced87232f71f4cf6cde68bd876acf7e35c0f4edf62e72c4bcfed526",
+    "geometry/revisions/r000001/body-7fd404722456a682.stl": "a04e062d6bc292060143e263c7a9fbb4b410e5233a31a2edb8af3cd0f26364a1",
+    "geometry/revisions/r000001/body-b27b7bb4bbf759de.stl": "d7349a84b3b49867e10941a493812518ff685debcc7b7041f46c23dd021b9fdb",
+    "geometry/revisions/r000001/body-ea1479e04915a07b.stl": "b358899498e99fb76b91cc8038c4a3dfcf806726dd084d84175a9e5a517dbbc1",
+    "geometry/revisions/r000001/entity-map.json": "54cf7f6aea0affb732ed32193c070698b7dc937fed0de0cddd174075fbd9071c",
+    "geometry/revisions/r000001/geometry-fingerprints.json": "06a411094a1adb4639c2433345713033d40c7c678be1f6e0720ca6425fff46db",
+    "geometry/revisions/r000001/manifest.json": "768a8c5d34291758748a456624ec60d4e49ce8b0a5262acd4129cdc78cb2c88b",
+    "geometry/revisions/r000001/model-spec.json": "370d92d8093dfae8c822dcb77fe237fea49c3d16927a939eff1152e0dabbec3f",
+    "geometry/revisions/r000001/model.brep": "d1eee5db6bf47974f116d6ce3de8a6c4b99556ffd6cf22af95fc7cd96b846bd6",
+    "geometry/revisions/r000001/model.glb": "2591234dd1f14254ff13e727e5f9b574aab67a46ec8fef98c601313ad0e2a09d",
+    "geometry/revisions/r000001/model.usda": "f8b575fe85a5084b6b0efc5c475652527bb4b98c671e151cb5c9d6df4dd7de29",
+    "geometry/revisions/r000001/patch-map.json": "62fe4749bf066c2b623a5ee173efc0e078cc8753a7a131e2352f3a911312b89b",
+    "geometry/revisions/r000001/preview.json": "2c6da121767a50593a5dd7fdeff0932568346bdac99c8b0aec1db1ce5f770597",
+    "geometry/revisions/r000001/source-9690c9ae89ea77eebbef1776ee2b1bb0b4eceb5f598fc82298836a5fdab76513.cad.py": "9690c9ae89ea77eebbef1776ee2b1bb0b4eceb5f598fc82298836a5fdab76513",
+    "geometry/revisions/r000001/surface.stl": "609ac09953c8e93483baa2e1ef9d63f1a420a0b4e9f6383b120b481e243c1d16",
+    "geometry/revisions/r000001/validation.json": "6061d879da5a8685edd34888f0e4cab19cd7ee52380eca4726eaf20270f7f3e6"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "real-surface-project-documentation",
+  "deliverables": ["engineering_plan", "spatial_overview"],
+  "source_preference": ["geometry", "mesh"],
+  "agent_prompt": "For this exact saved Case, follow documentation.capture_recipe. Prefer actual loaded geometry, otherwise an existing mesh surface; never substitute an envelope for available surfaces. Create an orthographic engineering plan for setup review and a spatial overview for explanation. Choose the plan plane from the saved extents, then inspect the render and adjust visibility or section planes when structures are obscured. Label declared inlet/outlet directions and saved conditions, and distinguish actual surface bindings from authored coordinates. Keep unknown or out-of-view locations explicit. Save both figures and editable sources against current input and document revisions. Open the generated HTML and inspect the rendered images, label layout and source freshness. Do not infer success from an HTTP response alone. If no surface exists, report waiting_for_surfaces and retain only an explicitly approximate source/envelope draft; do not generate geometry, a mesh or solved fields to complete documentation. Generation is not human review or CFD validation.",
+  "constraints": {
+    "scientific_writes": false,
+    "generate_mesh": false,
+    "run_solver": false,
+    "invent_locations": false,
+    "automatic_human_review": false
+  },
+  "acceptance": [
+    "Both standard figures use available real surfaces or explicitly report a missing source.",
+    "PNG images are visible in the saved HTML and portable exports.",
+    "Labels are readable and their positions agree with the frozen camera.",
+    "Missing boundary mappings remain visible; native inputs and their revision are unchanged."
+  ]
+}

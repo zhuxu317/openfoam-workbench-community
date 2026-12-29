@@ -1,0 +1,865 @@
+{
+  "schema_version": 1,
+  "schema": {
+    "case_id": "Unique stable identifier.",
+    "title": "Human-readable experiment name.",
+    "description": "Short description of the experiment objective and physics.",
+    "category": "Scientific category or Commercial for injected benchmarks.",
+    "experimental_setup": {
+      "fuel": "Fuel or fuels used by the experiment.",
+      "burner_size": "Burner/source size and geometry.",
+      "heat_release_rate_kW": "Nominal heat release rate or test matrix values in kW."
+    },
+    "assets": {
+      "schematic_image": "Project-relative path to the primary copied diagram.",
+      "reference": "Literature or source citation."
+    }
+  },
+  "source": {
+    "name": "MaCFP Measurement and Computation of Fire Phenomena Database",
+    "repository": "https://github.com/MaCFP/macfp-db.git",
+    "commit": "7b8567a",
+    "repo_dir": "/tmp/macfp-db"
+  },
+  "generated_at": "2026-07-11T16:37:57Z",
+  "case_count": 15,
+  "basic_case_count": 12,
+  "commercial_case_count": 3,
+  "warnings": [],
+  "skipped_sources": [],
+  "cases": [
+    {
+      "case_id": "commercial_urban_fire_spread",
+      "title": "城市群风场与火灾蔓延 (Urban Fire Spread)",
+      "category": "Commercial",
+      "case_type": "commercial_benchmark",
+      "description": "大尺度城市地形下的火灾蔓延模拟，面向工业园区、仓储群、港区和 wildland-urban interface 风险评估。场景重点是大气边界层 (ABL)、建筑群尾流、复杂地形粗糙度和高温火羽流的耦合。",
+      "experimental_setup": {
+        "fuel": [
+          "urban combustible load",
+          "warehouse contents",
+          "vegetation or facade fuel packages"
+        ],
+        "burner_size": "multi-source urban fire domain larger than 500 m",
+        "heat_release_rate_kW": [
+          50000,
+          250000
+        ],
+        "geometry_scale_m": {
+          "minimum_domain_length": 500,
+          "typical_domain_length": "500-2000",
+          "building_height_range": "5-150"
+        },
+        "mesh_requirements": {
+          "generator": "snappyHexMesh",
+          "expected_cells": "50M-300M+ for production-scale studies",
+          "features": [
+            "terrain STL",
+            "building massing",
+            "local refinement around ignition zones and plume cores"
+          ]
+        },
+        "physics": [
+          "atmospheric boundary layer inlet",
+          "wind-driven flame spread",
+          "building wake recirculation",
+          "thermal plume rise",
+          "radiative heat transfer to exposed assets"
+        ],
+        "validation_targets": [
+          "wind-speed amplification between buildings",
+          "plume impingement height",
+          "downwind heat flux footprint",
+          "fire spread arrival time"
+        ],
+        "prepfoam_capability": [
+          "large STL cleanup and meshing",
+          "ABL boundary condition setup",
+          "multi-source HRR scheduling",
+          "GPU/browser inspection of city-scale results"
+        ]
+      },
+      "assets": {
+        "schematic_image": null,
+        "images": [],
+        "reference": "prepFOAM commercial benchmark definition for FM Global demonstration",
+        "source_repository": null,
+        "source_commit": null,
+        "source_path": "Commercial/Urban_Fire_Spread",
+        "source_url": null,
+        "readme_paths": []
+      },
+      "tags": [
+        "commercial",
+        "urban fire",
+        "ABL",
+        "snappyHexMesh",
+        "large scale"
+      ]
+    },
+    {
+      "case_id": "commercial_multi_room_compartment_fire",
+      "title": "高层/多房间复杂建筑火灾 (Multi-room Compartment Fire)",
+      "category": "Commercial",
+      "case_type": "commercial_benchmark",
+      "description": "真实建筑内部的火灾演化模拟，用于预测烟气蔓延路径、通风控制燃烧、轰燃 (Flashover) 阈值以及机械排烟系统的有效性。场景强调复杂内墙、门窗洞口、竖井和 HVAC 路径对火灾发展的影响。",
+      "experimental_setup": {
+        "fuel": [
+          "furnishing fuel package",
+          "polyurethane foam",
+          "wood/plastic office contents"
+        ],
+        "burner_size": "multi-room building floor plate with many ventilation openings",
+        "heat_release_rate_kW": [
+          1000,
+          10000
+        ],
+        "geometry_scale_m": {
+          "floor_plate": "50-150 m",
+          "room_count": "10-100+",
+          "vertical_shafts": "stairs, atria, elevator shafts, smoke exhaust ducts"
+        },
+        "ventilation_control": {
+          "openings": "doors, windows, leakage paths, smoke dampers",
+          "regime": "ventilation-controlled to fuel-controlled transition"
+        },
+        "physics": [
+          "multi-compartment smoke transport",
+          "flashover threshold prediction",
+          "radiation feedback to room contents",
+          "mechanical exhaust and makeup air interaction",
+          "layered smoke and tenability metrics"
+        ],
+        "validation_targets": [
+          "upper-layer temperature",
+          "smoke layer height",
+          "doorway mass flow",
+          "flashover timing",
+          "exhaust capture efficiency"
+        ],
+        "prepfoam_capability": [
+          "complex internal CAD meshing",
+          "ventilation boundary condition authoring",
+          "room and corridor monitor placement",
+          "scenario comparison for smoke-control design"
+        ]
+      },
+      "assets": {
+        "schematic_image": null,
+        "images": [],
+        "reference": "prepFOAM commercial benchmark definition for FM Global demonstration",
+        "source_repository": null,
+        "source_commit": null,
+        "source_path": "Commercial/Multi_Room_Compartment_Fire",
+        "source_url": null,
+        "readme_paths": []
+      },
+      "tags": [
+        "commercial",
+        "compartment fire",
+        "flashover",
+        "smoke control"
+      ]
+    },
+    {
+      "case_id": "commercial_data_center_thermal_runaway",
+      "title": "数据中心热失控与火灾 (Data Center Thermal Runaway)",
+      "category": "Commercial",
+      "case_type": "commercial_benchmark",
+      "description": "高密度算力中心在 HVAC 失效、机柜过载或电池热失控条件下的极速升温与火灾预警模拟。场景面向数据中心风险评估，关注阵列机柜热羽流、冷/热通道短路、UPS 或储能电池热失控传播以及早期报警阈值。",
+      "experimental_setup": {
+        "fuel": [
+          "server rack polymer/electrical load",
+          "lithium-ion UPS battery modules",
+          "cable insulation"
+        ],
+        "burner_size": "high-density rack array with distributed heat sources",
+        "heat_release_rate_kW": [
+          100,
+          5000
+        ],
+        "geometry_scale_m": {
+          "data_hall": "20-100 m",
+          "rack_count": "50-1000+",
+          "rack_heat_load_kW": "10-80 per rack"
+        },
+        "thermal_sources": {
+          "normal_it_load": "distributed rack heat release",
+          "failure_modes": [
+            "HVAC loss",
+            "fan failure",
+            "battery thermal runaway",
+            "localized electrical fire"
+          ]
+        },
+        "physics": [
+          "conjugate heat transfer",
+          "forced convection through rack arrays",
+          "buoyant hot-aisle plume formation",
+          "thermal runaway propagation",
+          "smoke transport under HVAC transients"
+        ],
+        "validation_targets": [
+          "rack inlet temperature exceedance",
+          "hot aisle recirculation",
+          "detector activation time",
+          "battery module propagation threshold",
+          "suppression airflow interference"
+        ],
+        "prepfoam_capability": [
+          "dense array geometry authoring",
+          "distributed source scheduling",
+          "HVAC boundary condition sweeps",
+          "thermal alarm monitor generation"
+        ]
+      },
+      "assets": {
+        "schematic_image": null,
+        "images": [],
+        "reference": "prepFOAM commercial benchmark definition for FM Global demonstration",
+        "source_repository": null,
+        "source_commit": null,
+        "source_path": "Commercial/Data_Center_Thermal_Runaway",
+        "source_url": null,
+        "readme_paths": []
+      },
+      "tags": [
+        "commercial",
+        "data center",
+        "thermal runaway",
+        "CHT",
+        "HVAC"
+      ]
+    },
+    {
+      "case_id": "macfp_buoyant_plumes_sandia_helium_plume",
+      "title": "Sandia Helium Plume Setup",
+      "category": "Buoyant Plumes",
+      "description": "The Fire Laboratory for Accreditation of Models by Experimentation (FLAME) facility [Blanchat, 2001; O'Hern et al., 2005] at Sandia National Laboratory in Albuquerque, New Mexico, is designed specifically for validating models of buoyant fire plumes. The plume source is 1 m in diameter surrounded by a 0.5 m steel \"ground plane\". Particle Image Velocimetry (PIV) and Planar Laser-Induced Fluorescence (PLIF) techniques were used to obtain instantaneous joint scalar and velocity fields.",
+      "experimental_setup": {
+        "fuel": "helium",
+        "burner_size": "1 m diameter plume source with a 0.5 m steel ground plane",
+        "measurement_targets": [
+          "velocity",
+          "species"
+        ],
+        "helium_inlet_velocity_m_s": {
+          "min": 0.303,
+          "max": 0.352
+        }
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_buoyant_plumes_sandia_helium_plume/Sandia_FLAME_facility.png",
+        "images": [
+          "data/cases/Validation/Fire/macfp_buoyant_plumes_sandia_helium_plume/Sandia_FLAME_facility.png"
+        ],
+        "reference": "MaCFP Buoyant_Plumes/Sandia_Helium_Plume",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Buoyant_Plumes/Sandia_Helium_Plume",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Buoyant_Plumes/Sandia_Helium_Plume",
+        "readme_paths": [
+          "Buoyant_Plumes/Sandia_Helium_Plume/Documentation/README.md",
+          "Buoyant_Plumes/Sandia_Helium_Plume/Experimental_Data/README.md",
+          "Buoyant_Plumes/Sandia_Helium_Plume/Scripts/README.md"
+        ]
+      },
+      "tags": [
+        "buoyant plumes",
+        "macfp",
+        "auto-discovered"
+      ]
+    },
+    {
+      "case_id": "macfp_fm_burner_extinction",
+      "title": "FM Burner Oxygen-Reduced Extinction Flames",
+      "category": "Extinction",
+      "description": "The burner design and boundary conditions are described below. Figure 1 shows the burner geometry. The burner has an inner diameter of 13.7 cm (5.4 in.) and an outer diameter of 15.2 cm (6 in.).",
+      "experimental_setup": {
+        "fuel": [
+          "ethylene",
+          "methane",
+          "propylene",
+          "propane"
+        ],
+        "burner_size": "13.7 cm inner diameter, 15.2 cm outer diameter",
+        "heat_release_rate_kW": [
+          15.0
+        ],
+        "measurement_targets": [
+          "temperature",
+          "velocity",
+          "heat release rate",
+          "soot",
+          "species",
+          "oxygen"
+        ],
+        "oxygen_concentration_vol_percent": [
+          20.9,
+          15.2
+        ]
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_fm_burner_extinction/FM_Burner_design.png",
+        "images": [
+          "data/cases/Validation/Fire/macfp_fm_burner_extinction/FM_Burner_design.png",
+          "data/cases/Validation/Fire/macfp_fm_burner_extinction/FM_Burner_front.png",
+          "data/cases/Validation/Fire/macfp_fm_burner_extinction/FM_Burner_side.png",
+          "data/cases/Validation/Fire/macfp_fm_burner_extinction/FM_Burner_photo.png"
+        ],
+        "reference": "Zeng et al. (2019), Ren et al. (2019), Xiong et al. (2023-2025); MaCFP Extinction/FM_Burner",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Extinction/FM_Burner",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Extinction/FM_Burner",
+        "readme_paths": [
+          "Extinction/FM_Burner/Documentation/README.md",
+          "Extinction/FM_Burner/Scripts/README.md"
+        ]
+      },
+      "tags": [
+        "extinction",
+        "reduced oxygen",
+        "soot radiation"
+      ]
+    },
+    {
+      "case_id": "macfp_umd_line_burner_extinction",
+      "title": "University of Maryland Turbulent Line Burner",
+      "category": "Extinction",
+      "description": "The University of Maryland, turbulent line burner (TLB) experimental facility provides for the study of a low-strain, buoyancy-driven, fully-turbulent diffusion flame in a canonical line-fire configuration. This facility provides well-controlled inlet and boundary conditions, while introducing the complicating effects of buoyancy and turbulence characteristic of large-scale fires. A variety of non-intrusive diagnostics are used to measure local and integral flame characteristics.",
+      "experimental_setup": {
+        "fuel": [
+          "methane",
+          "propane"
+        ],
+        "burner_size": "5 cm wide by 50 cm long slot burner",
+        "heat_release_rate_kW": 50.0,
+        "measurement_targets": [
+          "temperature",
+          "velocity",
+          "heat flux",
+          "heat release rate",
+          "flame height",
+          "soot",
+          "species",
+          "oxygen"
+        ],
+        "suppression_modes": [
+          "nitrogen dilution",
+          "water mist"
+        ]
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_umd_line_burner_extinction/umd_line_burner_plan_view.png",
+        "images": [
+          "data/cases/Validation/Fire/macfp_umd_line_burner_extinction/umd_line_burner_plan_view.png"
+        ],
+        "reference": "White et al. (2015, 2017); White Ph.D. thesis (2016); MaCFP Extinction/UMD_Line_Burner",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Extinction/UMD_Line_Burner",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Extinction/UMD_Line_Burner",
+        "readme_paths": [
+          "Extinction/UMD_Line_Burner/Documentation/README.md",
+          "Extinction/UMD_Line_Burner/Experimental_Data/README.md"
+        ]
+      },
+      "tags": [
+        "line fire",
+        "extinction",
+        "suppression"
+      ]
+    },
+    {
+      "case_id": "macfp_fire_growth_nist_parallel_panel",
+      "title": "NIST Parallel Panel",
+      "category": "Fire Growth",
+      "description": "The test description and measurement data presented here should be considered as preliminary results, for the purposes of initial fire model setup for the MaCFP Working Group; however, this summary has been analyzed by subject matter experts within the research team and is believed to be scientifically sound and consistent with the integrity expected of NIST research. NIST Technical Note 2282 [1] provides a comprehenseive analysis of experimental results obtained during this test series (including measurements d...",
+      "experimental_setup": {
+        "fuel": [
+          "PMMA",
+          "propane"
+        ],
+        "burner_size": "two 2.44 m tall by 0.61 m wide by 5.8 mm thick PMMA slabs in a parallel panel configuration, ignited by a rectangular propane burner",
+        "heat_release_rate_kW": [
+          60.0,
+          63.0
+        ],
+        "measurement_targets": [
+          "temperature",
+          "heat flux",
+          "heat release rate",
+          "soot",
+          "species",
+          "oxygen"
+        ],
+        "sample_mass_kg": 20.75,
+        "burner_duration_s": 120
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_fire_growth_nist_parallel_panel/Burner_Fill.png",
+        "images": [
+          "data/cases/Validation/Fire/macfp_fire_growth_nist_parallel_panel/Burner_Fill.png",
+          "data/cases/Validation/Fire/macfp_fire_growth_nist_parallel_panel/Panel_Assembly.png"
+        ],
+        "reference": "MaCFP Fire_Growth/NIST_Parallel_Panel",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Fire_Growth/NIST_Parallel_Panel",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Fire_Growth/NIST_Parallel_Panel",
+        "readme_paths": [
+          "Fire_Growth/NIST_Parallel_Panel/Documentation/README.md",
+          "Fire_Growth/NIST_Parallel_Panel/Scripts/README.md"
+        ]
+      },
+      "tags": [
+        "fire growth",
+        "macfp",
+        "auto-discovered"
+      ]
+    },
+    {
+      "case_id": "macfp_fire_growth_umd_sbi",
+      "title": "UMD Corner Fire Spread",
+      "category": "Fire Growth",
+      "description": "A brief description of the experimental setup and measurement procedures is provided here. A more complete description of the setup and data processing can be found in a recent publication [1].",
+      "experimental_setup": {
+        "fuel": [
+          "PMMA",
+          "propane"
+        ],
+        "burner_size": "two 50 cm wide, 0.58 cm thick, 146 cm high PMMA corner panels ignited by a triangular propane sandbox burner with 25 cm side length",
+        "heat_release_rate_kW": 30.0,
+        "measurement_targets": [
+          "temperature",
+          "heat flux",
+          "heat release rate",
+          "soot",
+          "species",
+          "oxygen",
+          "radiance",
+          "flame probability"
+        ],
+        "fire_growth_cutoff_kW": 300.0
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_fire_growth_umd_sbi/RadFluxAwayFromFireSetup.jpg",
+        "images": [
+          "data/cases/Validation/Fire/macfp_fire_growth_umd_sbi/RadFluxAwayFromFireSetup.jpg",
+          "data/cases/Validation/Fire/macfp_fire_growth_umd_sbi/UMDCornerFireSpreadSetup.jpg",
+          "data/cases/Validation/Fire/macfp_fire_growth_umd_sbi/IllustrationAroundUChannel.png"
+        ],
+        "reference": "MaCFP Fire_Growth/UMD_SBI",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Fire_Growth/UMD_SBI",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Fire_Growth/UMD_SBI",
+        "readme_paths": [
+          "Fire_Growth/UMD_SBI/Documentation/README.md",
+          "Fire_Growth/UMD_SBI/Scripts/README.md"
+        ]
+      },
+      "tags": [
+        "fire growth",
+        "macfp",
+        "auto-discovered"
+      ]
+    },
+    {
+      "case_id": "macfp_mccaffrey_flames",
+      "title": "McCaffrey Natural Gas Centerline Plume Correlations",
+      "category": "Gaseous Pool Fires",
+      "description": "In [McCaffrey, 1979], a burner using natural gas (35 kJ/L [45 MJ/kg assuming 19 kg/kgmol as mole weight for natural gas]) at various controlled rates was constructed of a porous refractory material 0.3 m square. Along the centerline of the burner, velocity and temperature were measuered using bi-directional probe and thermocouple, respectively. The centerline data collapses when scaled by the Froude number as shown in the plots below.",
+      "experimental_setup": {
+        "fuel": "natural gas",
+        "burner_size": "0.3 m square porous refractory burner",
+        "heat_release_rate_kW": [
+          14.4,
+          21.7,
+          33.0,
+          44.9,
+          57.5
+        ],
+        "measurement_targets": [
+          "temperature",
+          "velocity",
+          "heat release rate"
+        ],
+        "hrrpua_kW_m2": [
+          160.0,
+          241.0,
+          367.0,
+          499.0,
+          639.0
+        ]
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_mccaffrey_flames/McCaffrey_Velocity_Correlation.png",
+        "images": [
+          "data/cases/Validation/Fire/macfp_mccaffrey_flames/McCaffrey_Velocity_Correlation.png",
+          "data/cases/Validation/Fire/macfp_mccaffrey_flames/McCaffrey_Temperature_Correlation.png"
+        ],
+        "reference": "McCaffrey (1979, 1981); Baum and McCaffrey (1989); MaCFP Gaseous_Pool_Fires/McCaffrey_Flames",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Gaseous_Pool_Fires/McCaffrey_Flames",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Gaseous_Pool_Fires/McCaffrey_Flames",
+        "readme_paths": [
+          "Gaseous_Pool_Fires/McCaffrey_Flames/Documentation/README.md",
+          "Gaseous_Pool_Fires/McCaffrey_Flames/Scripts/README.md"
+        ]
+      },
+      "tags": [
+        "centerline plume",
+        "correlation",
+        "natural gas"
+      ]
+    },
+    {
+      "case_id": "macfp_sandia_flames",
+      "title": "Sandia FLAME 1 m Gaseous Pool Fires",
+      "category": "Gaseous Pool Fires",
+      "description": "In the early 2000's Sandia undertook a series of measurements of gaseous plumes and fires. The nonreacting plumes used helium and are described in another section of this site. In addition to the nonreacting case, a series of methane \"pool fires\" of varying heat release rates were measured along with a single hydrogen \"pool fire.\" All of these plumes were from 1 m diameter sources in the FLAME facility at Sandia National Laboratory in Albuquerque, New Mexico, as described below and in the cited references.",
+      "experimental_setup": {
+        "fuel": [
+          "CH4",
+          "H2"
+        ],
+        "burner_size": "1 m diameter source in the Sandia FLAME facility",
+        "measurement_targets": [
+          "temperature",
+          "velocity",
+          "heat release rate",
+          "species"
+        ],
+        "heat_release_rate_kW": [
+          1590.0,
+          2070.0,
+          2610.0,
+          2120.0
+        ],
+        "ambient_pressure_kPa": [
+          80.6,
+          81.0,
+          81.1,
+          82.2
+        ],
+        "test_matrix": [
+          {
+            "test_no": "14",
+            "fuel": "CH4",
+            "heat_release_rate_kW": 1590.0
+          },
+          {
+            "test_no": "24",
+            "fuel": "CH4",
+            "heat_release_rate_kW": 2070.0
+          },
+          {
+            "test_no": "17",
+            "fuel": "CH4",
+            "heat_release_rate_kW": 2610.0
+          },
+          {
+            "test_no": "35",
+            "fuel": "H2",
+            "heat_release_rate_kW": 2120.0
+          }
+        ]
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_sandia_flames/Sandia_FLAME_overview.png",
+        "images": [
+          "data/cases/Validation/Fire/macfp_sandia_flames/Sandia_FLAME_overview.png",
+          "data/cases/Validation/Fire/macfp_sandia_flames/Sandia_FLAME_elevation.png",
+          "data/cases/Validation/Fire/macfp_sandia_flames/Sandia_FLAME_plan.png",
+          "data/cases/Validation/Fire/macfp_sandia_flames/Sandia_FLAME_2.png"
+        ],
+        "reference": "Tieszen et al. (2002, 2004); MaCFP Gaseous_Pool_Fires/Sandia_Flames",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Gaseous_Pool_Fires/Sandia_Flames",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Gaseous_Pool_Fires/Sandia_Flames",
+        "readme_paths": [
+          "Gaseous_Pool_Fires/Sandia_Flames/Documentation/README.md",
+          "Gaseous_Pool_Fires/Sandia_Flames/Experimental_Data/README.md"
+        ]
+      },
+      "tags": [
+        "gaseous pool fire",
+        "PIV",
+        "plume"
+      ]
+    },
+    {
+      "case_id": "macfp_nist_pool_fires",
+      "title": "NIST Medium-Scale Pool Fire Series",
+      "category": "Liquid and Gaseous Pool Fires",
+      "description": "The data includes measurements of nine steadily burning liquid and gaseous pool fires on 30 cm, 37 cm, and 100 cm diameter, circular burners. Most of the measurements were conducted at NIST. If measurements by non-NIST authors were identified in the technical literature, those global measurements were included in average values provided here.",
+      "experimental_setup": {
+        "fuel": [
+          "Methanol",
+          "Acetone",
+          "Ethanol",
+          "Heptane",
+          "Methane",
+          "Propane"
+        ],
+        "burner_size": "circular burners with diameters 30.1 cm, 37 cm, 100.6 cm",
+        "measurement_targets": [
+          "temperature",
+          "velocity",
+          "heat flux",
+          "heat release rate",
+          "flame height",
+          "soot",
+          "species",
+          "radiance"
+        ],
+        "heat_release_rate_kW": [
+          19.2,
+          31.0,
+          38.1,
+          116.0,
+          34.5,
+          20.7,
+          34.4,
+          50.1
+        ],
+        "test_matrix": [
+          {
+            "fuel": "Methanol",
+            "diameter_cm": 30.1,
+            "heat_release_rate_kW": 19.2
+          },
+          {
+            "fuel": "Acetone",
+            "diameter_cm": 30.1,
+            "heat_release_rate_kW": 31.0
+          },
+          {
+            "fuel": "Ethanol",
+            "diameter_cm": 30.1,
+            "heat_release_rate_kW": 38.1
+          },
+          {
+            "fuel": "Heptane",
+            "diameter_cm": 30.1,
+            "heat_release_rate_kW": 116.0
+          },
+          {
+            "fuel": "Methane",
+            "diameter_cm": 37.0,
+            "heat_release_rate_kW": 34.5
+          },
+          {
+            "fuel": "Propane",
+            "diameter_cm": 37.0,
+            "heat_release_rate_kW": 20.7
+          },
+          {
+            "fuel": "Propane",
+            "diameter_cm": 37.0,
+            "heat_release_rate_kW": 34.4
+          },
+          {
+            "fuel": "Propane",
+            "diameter_cm": 37.0,
+            "heat_release_rate_kW": 50.1
+          },
+          {
+            "fuel": "Methanol",
+            "diameter_cm": 100.6,
+            "heat_release_rate_kW": null
+          }
+        ]
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_nist_pool_fires/image4.png",
+        "images": [
+          "data/cases/Validation/Fire/macfp_nist_pool_fires/image4.png",
+          "data/cases/Validation/Fire/macfp_nist_pool_fires/image1.png",
+          "data/cases/Validation/Fire/macfp_nist_pool_fires/image2.png",
+          "data/cases/Validation/Fire/macfp_nist_pool_fires/image3.jpeg"
+        ],
+        "reference": "Sung et al. (2024) and NIST literature compilation; MaCFP Liquid_Pool_Fires/NIST_Pool_Fires",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Liquid_Pool_Fires/NIST_Pool_Fires",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Liquid_Pool_Fires/NIST_Pool_Fires",
+        "readme_paths": [
+          "Liquid_Pool_Fires/NIST_Pool_Fires/Documentation/README.md",
+          "Liquid_Pool_Fires/NIST_Pool_Fires/Experimental_Data/README.md"
+        ]
+      },
+      "tags": [
+        "pool fire",
+        "NIST",
+        "global measurements"
+      ]
+    },
+    {
+      "case_id": "macfp_liquid_pool_fires_waterloo_acetone",
+      "title": "Warterloo Acetone Pool Fire Experimental Data",
+      "category": "Liquid Pool Fires",
+      "description": "testn_mean_and_rms_values.csv: Mean and rms values of axial (vertical) velocity, radial (horizontal) velocity and (thermocouple) temperature for all measurement locations",
+      "experimental_setup": {
+        "fuel": "acetone",
+        "measurement_targets": [
+          "temperature",
+          "velocity"
+        ],
+        "burner_size": "Waterloo liquid pool burner geometry not repeated in the acetone README"
+      },
+      "assets": {
+        "schematic_image": null,
+        "images": [],
+        "reference": "MaCFP Liquid_Pool_Fires/Waterloo_Acetone",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Liquid_Pool_Fires/Waterloo_Acetone",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Liquid_Pool_Fires/Waterloo_Acetone",
+        "readme_paths": [
+          "Liquid_Pool_Fires/Waterloo_Acetone/Experimental_data/README.md"
+        ]
+      },
+      "tags": [
+        "liquid pool fires",
+        "macfp",
+        "auto-discovered"
+      ]
+    },
+    {
+      "case_id": "macfp_liquid_pool_fires_waterloo_methanol",
+      "title": "University of Waterloo Pool Burner Setup",
+      "category": "Liquid Pool Fires",
+      "description": "The University of Waterloo (UW) Pool Burner experimental facility was design for the study of liquid fuelled, pan fires in a laboratory environment. The facility provided well-controlled fuel inlet conditions and quiescent ambient conditions, allowing measurements to be taken with the fire burning under very nearly steady state conditions. A variety of intrusive and non-intrusive diagnostics were employed to map local and integral characteristics within and to a short distance outside the fire plume.",
+      "experimental_setup": {
+        "fuel": "methanol",
+        "burner_size": "30.5 cm outer diameter overflow pan burner, 0.15 cm wall thickness, 6.0 cm deep, operated at 1 cm rim height",
+        "heat_release_rate_kW": 21.3,
+        "measurement_targets": [
+          "temperature",
+          "velocity",
+          "heat release rate"
+        ],
+        "fuel_feed_rate_cm3_s": 1.35
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_liquid_pool_fires_waterloo_methanol/uwaterloo_pan_burner.png",
+        "images": [
+          "data/cases/Validation/Fire/macfp_liquid_pool_fires_waterloo_methanol/uwaterloo_pan_burner.png"
+        ],
+        "reference": "MaCFP Liquid_Pool_Fires/Waterloo_Methanol",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Liquid_Pool_Fires/Waterloo_Methanol",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Liquid_Pool_Fires/Waterloo_Methanol",
+        "readme_paths": [
+          "Liquid_Pool_Fires/Waterloo_Methanol/Documentation/README.md",
+          "Liquid_Pool_Fires/Waterloo_Methanol/Experimental_Data/README.md",
+          "Liquid_Pool_Fires/Waterloo_Methanol/Scripts/README.md"
+        ]
+      },
+      "tags": [
+        "liquid pool fires",
+        "macfp",
+        "auto-discovered"
+      ]
+    },
+    {
+      "case_id": "macfp_wall_fires_fm_vertical_wall_flames",
+      "title": "FM Global vertical wall fire configuration",
+      "category": "Wall Fires",
+      "description": "The FM Global wall fire experimental study [1] targets characterizing turbulent, vertical wall flames produced by an array of vertically stacked porous wall burners supplied with gaseous fuels. The wall burners were water cooled with carefully adjusted fuel supply rates. This experimental configuration represents meter-scale, buoyancy-driven, diffusion flames as in typical upward fire spread scenarios.",
+      "experimental_setup": {
+        "fuel": [
+          "methane",
+          "ethane",
+          "ethylene",
+          "propylene"
+        ],
+        "burner_size": "array of 132 mm high by 380 mm wide water-cooled porous wall burner panels with a 660 mm high segmented heat-transfer plate",
+        "measurement_targets": [
+          "temperature",
+          "heat flux",
+          "soot",
+          "radiance"
+        ],
+        "fuel_mass_flux_g_m2_s": {
+          "minimum_luminous": 4.0,
+          "documented_range": "4.41-62.18"
+        }
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_wall_fires_fm_vertical_wall_flames/Wall_Fire_Burner.png",
+        "images": [
+          "data/cases/Validation/Fire/macfp_wall_fires_fm_vertical_wall_flames/Wall_Fire_Burner.png"
+        ],
+        "reference": "MaCFP Wall_Fires/FM_Vertical_Wall_Flames",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Wall_Fires/FM_Vertical_Wall_Flames",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Wall_Fires/FM_Vertical_Wall_Flames",
+        "readme_paths": [
+          "Wall_Fires/FM_Vertical_Wall_Flames/Documentation/README.md",
+          "Wall_Fires/FM_Vertical_Wall_Flames/Experimental_Data/README.md"
+        ]
+      },
+      "tags": [
+        "wall fires",
+        "macfp",
+        "auto-discovered"
+      ]
+    },
+    {
+      "case_id": "macfp_wall_fires_jis_facade",
+      "title": "JIS A 1310 façade calibration test",
+      "category": "Wall Fires",
+      "description": "The full-scale façade standard test is widely employed as a comprehensive method to assess the façade fire spread. Within this approach, the calibration test without combustible façade decouples the intricate interaction between gas-phase combustion and material pyrolysis, which simplifies diagnostics and provides an ideal scenario for model validation. This repository contains data for calibration tests in accordance with JIS A 1310.",
+      "experimental_setup": {
+        "burner_size": "full-scale JIS A 1310 facade calibration apparatus",
+        "heat_release_rate_kW": [
+          600.0,
+          750.0,
+          900.0
+        ],
+        "measurement_targets": [
+          "temperature",
+          "heat flux",
+          "heat release rate"
+        ],
+        "fuel": "gaseous facade calibration burner"
+      },
+      "assets": {
+        "schematic_image": "data/cases/Validation/Fire/macfp_wall_fires_jis_facade/JIS_A_1310_geometry.png",
+        "images": [
+          "data/cases/Validation/Fire/macfp_wall_fires_jis_facade/JIS_A_1310_geometry.png",
+          "data/cases/Validation/Fire/macfp_wall_fires_jis_facade/Information_about_thermocouples.png",
+          "data/cases/Validation/Fire/macfp_wall_fires_jis_facade/Sun_FAM_2024_flame_images.png",
+          "data/cases/Validation/Fire/macfp_wall_fires_jis_facade/Sun_FAM_2024_TC_tree.png"
+        ],
+        "reference": "MaCFP Wall_Fires/JIS_Facade",
+        "source_repository": "https://github.com/MaCFP/macfp-db.git",
+        "source_commit": "7b8567a",
+        "source_path": "Wall_Fires/JIS_Facade",
+        "source_url": "https://github.com/MaCFP/macfp-db/tree/7b8567a/Wall_Fires/JIS_Facade",
+        "readme_paths": [
+          "Wall_Fires/JIS_Facade/Documentation/README.md",
+          "Wall_Fires/JIS_Facade/Experimental_Data/README.md"
+        ]
+      },
+      "tags": [
+        "wall fires",
+        "macfp",
+        "auto-discovered"
+      ]
+    }
+  ],
+  "commercial_source": {
+    "name": "prepFOAM commercial fire benchmark scenarios",
+    "count": 3
+  },
+  "commercial_injected_at": "2026-07-11T16:37:57Z"
+}

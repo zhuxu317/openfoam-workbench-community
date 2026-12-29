@@ -1,0 +1,37 @@
+{
+  "origin": "Workbench",
+  "commit": "",
+  "manifest": {
+    "schema_version": 1,
+    "id": "workbench.parameter-study",
+    "version": "1.0.0",
+    "name": "Parameter study",
+    "description": "Independent design points, observed Case tasks and comparable native metrics.",
+    "category": "planning",
+    "icon": "parameters",
+    "adapter": "parameter_study",
+    "min_workbench": "0.11.14",
+    "ports": [
+      {
+        "id": "parameters",
+        "label": "Parameters",
+        "direction": "in",
+        "data_type": "parameters"
+      },
+      {
+        "id": "case",
+        "label": "Baseline Case",
+        "direction": "in",
+        "data_type": "case"
+      },
+      {
+        "id": "results",
+        "label": "Comparison",
+        "direction": "out",
+        "data_type": "results"
+      }
+    ],
+    "parameters": [],
+    "agent_notes": "Use the parameter_study action to create/save study definitions and bind independent design-point Cases. Read the catalog and exact saved revisions. A study is not an executed optimization; use separately advertised Case creation/configuration and compute tools. Never infer a run or result from a planned point."
+  }
+}

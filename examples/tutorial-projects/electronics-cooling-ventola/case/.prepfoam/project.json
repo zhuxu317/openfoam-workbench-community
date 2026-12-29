@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "tutorial_id": "electronics-cooling-ventola",
+  "title": "Electronics cooling",
+  "summary": "Review steady conjugate heat transfer for the Ventola plate-fin heat sink in an air duct.",
+  "layout": {
+    "positions": {
+      "simulation-plan": [
+        12,
+        8
+      ],
+      "geometry": [
+        12,
+        32
+      ],
+      "foam-generic": [
+        50,
+        3
+      ],
+      "report": [
+        84,
+        3
+      ]
+    },
+    "visibleSystems": [
+      "simulation-plan",
+      "geometry",
+      "foam-generic",
+      "report"
+    ],
+    "connections": [
+      {
+        "source": "simulation-plan-out",
+        "target": "foam-generic-simulation-plan-in"
+      },
+      {
+        "source": "geometry-out",
+        "target": "foam-generic-geometry-in"
+      },
+      {
+        "source": "foam-generic-results-out",
+        "target": "report-results-in"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Inspect the heat sink",
+      "node": "geom_params",
+      "description": "The saved surface shows the aluminium base and 14 fins. The duct and fluid-zone topology are defined by system/blockMeshDict."
+    },
+    {
+      "title": "Review conjugate interfaces",
+      "node": "regions_interfaces",
+      "description": "Inspect the air and aluminium regions and their paired temperature boundaries."
+    },
+    {
+      "title": "Prepare the native mesh",
+      "node": "mesh_overview",
+      "description": "Review the supplied OpenCFD v2306 dictionaries. The original mesh workflow used blockMesh and splitMeshRegions -cellZones -overwrite, then checkMesh for both regions."
+    },
+    {
+      "title": "Review thermal evidence",
+      "node": "plots_reports",
+      "description": "The cover shows the historical single-grid pilot. Track the source temperature, interface heat transfer, and air mass and energy balances in a new run."
+    }
+  ],
+  "assumptions": [
+    "Lowest-flow point, 0.054 m³/s of air and 56.64 W supplied to the underside heat-source area.",
+    "Steady SST RANS in air and conduction in aluminium; radiation and gravity were disabled.",
+    "The template includes the original native inputs and a surface preview. The pilot reached steady iteration 300 on one grid; the template starts with a fresh Case."
+  ],
+  "sources": [
+    "Ventola et al., Energies 2016, 9(8), 608. https://doi.org/10.3390/en9080608"
+  ]
+}

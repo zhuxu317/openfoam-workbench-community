@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prepfoam.org/schemas/prepfoam-room-capture-1.0.schema.json",
+  "title": "PrepFOAM normalized RoomPlan room",
+  "type": "object",
+  "required": [
+    "schema", "source", "units", "coordinate_convention",
+    "reference_origin_transform", "sections", "walls", "floors", "doors",
+    "windows", "openings", "objects", "world_bounds", "warnings"
+  ],
+  "properties": {
+    "schema": {"const": "prepfoam.room-capture/1.0"},
+    "source": {"type": "object", "required": ["type"], "additionalProperties": true},
+    "capture_kind": {"enum": ["single-room", "captured-structure-room"]},
+    "structure_identifier": {"type": ["string", "null"]},
+    "units": {"const": "m"},
+    "coordinate_convention": {
+      "type": "object",
+      "required": ["handedness", "up_axis", "forward_axis", "source_up_axis", "source_to_prepfoam"],
+      "properties": {
+        "handedness": {"const": "right"},
+        "up_axis": {"const": "Z"},
+        "forward_axis": {"const": "-Y"},
+        "source_up_axis": {"type": "string"},
+        "source_to_prepfoam": {"$ref": "#/$defs/matrix"}
+      },
+      "additionalProperties": true
+    },
+    "reference_origin_transform": {"$ref": "#/$defs/matrix"},
+    "sections": {"type": "array", "items": {"type": "object"}},
+    "walls": {"$ref": "#/$defs/entities"},
+    "floors": {"$ref": "#/$defs/entities"},
+    "ceilings": {"$ref": "#/$defs/entities"},
+    "doors": {"$ref": "#/$defs/entities"},
+    "windows": {"$ref": "#/$defs/entities"},
+    "openings": {"$ref": "#/$defs/entities"},
+    "objects": {"$ref": "#/$defs/entities"},
+    "world_bounds": {"$ref": "#/$defs/bounds"},
+    "warnings": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "matrix": {
+      "type": "array", "minItems": 16, "maxItems": 16,
+      "items": {"type": "number"}
+    },
+    "vector3": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "bounds": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {"$ref": "#/$defs/vector3"}
+    },
+    "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "entity": {
+      "type": "object",
+      "required": [
+        "identifier", "category", "confidence", "transform", "dimensions",
+        "attributes", "polygons", "world_bounds"
+      ],
+      "properties": {
+        "identifier": {"type": "string", "minLength": 1},
+        "category": {"type": "string"},
+        "confidence": {"enum": ["low", "medium", "high", "unknown"]},
+        "transform": {"$ref": "#/$defs/matrix"},
+        "source_transform": {"$ref": "#/$defs/matrix"},
+        "dimensions": {"$ref": "#/$defs/vector3"},
+        "parent_identifier": {"type": ["string", "null"]},
+        "story": {"type": ["integer", "null"]},
+        "attributes": {"type": "object"},
+        "polygons": {"type": "array"},
+        "curve": {},
+        "world_bounds": {"$ref": "#/$defs/bounds"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

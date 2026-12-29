@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "harness_id": "data-center-ventilation",
+  "version": "1.0.0",
+  "title": "Data Center Ventilation",
+  "case_type": "data-center",
+  "detection": {
+    "minimum_score": 2,
+    "terms": [
+      "data center",
+      "data-center",
+      "cold aisle",
+      "server rack",
+      "数据中心",
+      "冷通道"
+    ]
+  },
+  "stages": {
+    "geometry": {
+      "objective": "Prepare source-grounded data center ventilation geometry; illustrative estimates remain explicit.",
+      "rules": [
+        "Distinguish room air volume, rack obstructions and inlet/outlet candidates. Keep construction solids separate from the exported fluid domain.",
+        "Preserve stated origins and below-floor supply ducts; do not force every object above z=0.",
+        "Keep rack clearances and duct connections consistent with the source. Do not introduce a fire-rack flue or micro-gap rule.",
+        "Record unknown heat loads, fan characteristics and room dimensions explicitly; demonstrations are not measured experiments."
+      ],
+      "required_parameters": [
+        "room_dimensions_m",
+        "rack_dimensions_m",
+        "rack_layout",
+        "cold_aisle_width_m",
+        "supply_and_return_locations"
+      ]
+    },
+    "mesh": {
+      "objective": "Review geometry-resolving local refinement without changing input dimensions.",
+      "rules": [
+        "Refine supply/return connections and rack passages using their actual dimensions; a single global size is not a resolution assessment.",
+        "Check fluid-domain connectivity and opening coverage. Do not introduce solidFuelRegion or filmRegion merely because the geometry contains racks."
+      ],
+      "engineering_review_defaults": {
+        "mesh_backend": "snappy",
+        "mesh_backend_policy": "default",
+        "check_mesh_mode": "full"
+      }
+    },
+    "physics": {
+      "objective": "Collect physical inputs and select a compatible installed solver profile.",
+      "rules": [
+        "Ventilation does not imply combustion. Specify rack heat loads, flow rates and ambient conditions before selecting thermal models.",
+        "Do not invent fan curves, thermal losses or transient HVAC failures from an image."
+      ],
+      "required_parameters": [
+        "solver_profile",
+        "boundary_conditions",
+        "material_properties"
+      ]
+    },
+    "acceptance": {
+      "objective": "Separate geometry preparation from physical validation.",
+      "rules": [
+        "Check geometry, mesh and inlet/outlet mass conservation independently.",
+        "A successful checkMesh is not temperature or cooling-performance validation."
+      ]
+    },
+    "boundary_labeling": {
+      "objective": "Use geometry metadata before requesting additional views.",
+      "rules": [
+        "Use declared material and surface roles where available.",
+        "Group geometry identity separately from CFD boundary roles.",
+        "Report ambiguous openings or incomplete assignments; request targeted views only when needed."
+      ]
+    }
+  },
+  "non_defaults": [
+    "No automatic fire solver, combustion, ignition, sprinkler or film configuration.",
+    "This is preparation guidance, not a validated numerical benchmark or experiment.",
+    "Mesh generation and solver execution still require the existing code-level checks."
+  ]
+}

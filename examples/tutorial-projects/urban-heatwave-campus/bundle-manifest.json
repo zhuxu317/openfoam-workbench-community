@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "tutorial_id": "urban-heatwave-campus",
+  "files": {
+    ".prepfoam/project.json": "713af71c135c38a1a17f30c0b5c5df4a2ed25c858a0a3ac1e776369bc798cb7a",
+    ".prepfoam_configuration.json": "c5d050d74d1c3013d0ff69c92e5baf845321d190677abbb52be3bc1c9c39bf3e",
+    "LICENSES/OpenStreetMap.md": "5b1fcad962edb792200d891c9afaec887763e0bcbea1ec024408f1c7f1849c76",
+    "README.md": "be812bbbc9a4b814b497a60edece2d11ba0285a0d2b788c932aa7e51136ad851",
+    "constant/triSurface/CampusBuildings.stl": "bf4e67407d03397b60eb63f299c95fec618f2a30c9de6dca39469e796819a35d",
+    "constant/triSurface/Ground_GeneralLand.stl": "7b8354b4f88d589ce89a2553d0c63d553ed8876d91dc197d5d7ef8c237f8a69d",
+    "constant/triSurface/Ground_Green.stl": "f8d533e03531872a08eca249f2ee02eb2945e266da209ddd8062b13d146726fa",
+    "constant/triSurface/Ground_Hardscape.stl": "302ad3469d95dc99b0fc5d34240fbeb418b4b4ea399b34f8bc9810b25a153e33",
+    "constant/triSurface/Ground_Water.stl": "2a1445078d005f92fb91b4a9236b3ea597be4a65b044b91451de8f70e8a91bc5",
+    "freeform.scad": "b52e7d902d4f3b858194a874faa87a422a5d09a9781fdf484424ff7a28b249d7",
+    "sources/building-height-inventory.json": "c43461f29c3b04144ed9d5b1bce88c50521053e1bdf6a557598096faf5deb9ce",
+    "sources/campus-cad-spec.json": "a44c7124f1499406bdda2d616bd95ebd8865c473af7af33c2e1fd133e1ca9048",
+    "sources/geometry-provenance.json": "8c34a7ff80f76c8949240fab28e150d763203de84c01631d89f58789288b430c",
+    "sources/gis/buildings.geojson": "beb3a442ecf14b545c1b73b0ea3c28ae61983741c0b1d5addee5e265ac919583",
+    "sources/gis/context-features.geojson": "b08ca0a5409fe17af180c94bee51d51257f6b527d10fc165afe337b1e7665207",
+    "sources/gis/source-roi.geojson": "bdce5939ac1c03b73847076d7fb29fde0452a24f21834d02210ebf946af815b4"
+  }
+}

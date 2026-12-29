@@ -1,0 +1,5 @@
+{
+  "carton_size": {"value": 1.0668, "unit": "m", "label": "Carton size"},
+  "horizontal_gap": {"value": 0.1524, "unit": "m", "label": "Horizontal gap"},
+  "tier_pitch": {"value": 1.524, "unit": "m", "label": "Tier pitch"}
+}

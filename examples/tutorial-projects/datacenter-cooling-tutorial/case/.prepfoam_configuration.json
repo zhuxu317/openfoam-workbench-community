@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "solver_profile": "buoyantPimpleFoam-v2206",
+  "parameters": {
+    "domain_min_m": {
+      "value": [
+        0,
+        0,
+        0
+      ],
+      "unit": "m",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    },
+    "domain_max_m": {
+      "value": [
+        12,
+        8,
+        3.5
+      ],
+      "unit": "m",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    },
+    "rack_heat_load": {
+      "value": 5000,
+      "unit": "W",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    },
+    "supply_temperature": {
+      "value": 291.15,
+      "unit": "K",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    },
+    "supply_speed": {
+      "value": 2,
+      "unit": "m/s",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    },
+    "return_pressure": {
+      "value": 0,
+      "unit": "Pa",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    }
+  },
+  "notes": [
+    "A six-rack room with a cooling unit: inspect thermal boundary intent, rack heat loads and supply/return conditions, then plan inlet-temperature and energy-balance reports.",
+    "Room 12 × 8 × 3.5 m; six racks, each 5 kW; 291.15 K supply at 2 m/s are illustrative assumptions.",
+    "Racks and the cooling unit are geometric envelopes; internal server fans, porous losses and heat-source mapping need a reviewed adapter.",
+    "Custom CAD thermal preparation is not covered by the existing laminar rectangular-box generator. No mesh or thermal result is supplied."
+  ],
+  "materials": [
+    {
+      "name": "air",
+      "target": "fluid_domain",
+      "parameters": {
+        "density": {
+          "value": 1.2,
+          "unit": "kg/m3",
+          "status": "example",
+          "note": "Teaching assumption; review before native preparation."
+        },
+        "specific_heat_cp": {
+          "value": 1005,
+          "unit": "J/(kg K)",
+          "status": "example",
+          "note": "Teaching assumption; review before native preparation."
+        }
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "name": "supply",
+      "target": "cooling_unit",
+      "parameters": {
+        "temperature": {
+          "value": 291.15,
+          "unit": "K",
+          "status": "example",
+          "note": "Teaching assumption; review before native preparation."
+        },
+        "speed": {
+          "value": 2,
+          "unit": "m/s",
+          "status": "example",
+          "note": "Teaching assumption; review before native preparation."
+        }
+      }
+    },
+    {
+      "name": "return",
+      "parameters": {
+        "pressure": {
+          "value": 0,
+          "unit": "Pa",
+          "status": "example",
+          "note": "Teaching assumption; review before native preparation."
+        }
+      }
+    }
+  ]
+}

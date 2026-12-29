@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "tutorial_id": "urban-heatwave-campus",
+  "title": "Urban heatwave · campus geometry",
+  "summary": "Explore the University of Aveiro campus, built from OpenStreetMap building envelopes and land cover.",
+  "layout": {
+    "positions": {
+      "simulation-plan": [
+        12,
+        8
+      ],
+      "geometry": [
+        12,
+        32
+      ],
+      "foam-generic": [
+        50,
+        3
+      ],
+      "report": [
+        84,
+        3
+      ]
+    },
+    "visibleSystems": [
+      "simulation-plan",
+      "geometry",
+      "foam-generic",
+      "report"
+    ],
+    "connections": [
+      {
+        "source": "simulation-plan-out",
+        "target": "foam-generic-simulation-plan-in"
+      },
+      {
+        "source": "geometry-out",
+        "target": "foam-generic-geometry-in"
+      },
+      {
+        "source": "foam-generic-results-out",
+        "target": "report-results-in"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Inspect buildings and ground",
+      "node": "geom_params",
+      "description": "Review the building compound and the four ground surfaces in Geometry."
+    },
+    {
+      "title": "Review building heights",
+      "node": "geom_params",
+      "description": "Use the height inventory to distinguish reported heights, floor-count conversions and illustrative estimates."
+    },
+    {
+      "title": "Plan a heatwave Case",
+      "node": "mesh_overview",
+      "description": "Choose the atmospheric domain, mesh targets and meteorological and thermal inputs before preparing a simulation."
+    }
+  ],
+  "assumptions": [
+    "180 building envelopes on flat terrain. Local approximate projection and no surveyed roof or facade detail.",
+    "76 included buildings use illustrative heights. Excluded footprints remain documented in the inventory.",
+    "The template supplies geometry. Thermal boundary conditions and a mesh need separate review."
+  ],
+  "sources": [
+    "© OpenStreetMap contributors (ODbL 1.0): https://www.openstreetmap.org/copyright"
+  ]
+}

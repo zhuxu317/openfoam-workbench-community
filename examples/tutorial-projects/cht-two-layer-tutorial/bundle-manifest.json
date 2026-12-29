@@ -1,0 +1,7 @@
+{
+  "tutorial_id": "cht-two-layer-tutorial",
+  "files": {
+    ".prepfoam_configuration.json": "71eb715934199e0a367341cf7d4f93e9dcb4e563573c7a7948fb8af33f9c1f99",
+    ".prepfoam/project.json": "4ff34ef1ef6c221235566f83292dba9a92c291dd344e0a785a0682a2cea017eb"
+  }
+}

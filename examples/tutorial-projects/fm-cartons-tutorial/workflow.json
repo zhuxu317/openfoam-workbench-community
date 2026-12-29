@@ -1,0 +1,33 @@
+{
+  "geometry": {
+    "case_path": "",
+    "success": true,
+    "mesh_kind": "snappyHexMesh",
+    "nodes": 0,
+    "tets": 0,
+    "params": {
+      "source": "geometry-studio",
+      "modules": []
+    }
+  },
+  "solverConfig": {
+    "profile": "fm-firefoam-v2306",
+    "application": "fireFoam",
+    "openfoam_version": "v2306",
+    "transient": true,
+    "simulation_type": "FM carton fire"
+  },
+  "physics": {
+    "enabledModels": [
+      "transport.newtonian",
+      "turbulence.les",
+      "combustion.edm",
+      "radiation.fvDOM"
+    ]
+  },
+  "configurationStatus": {
+    "saved": true,
+    "dictionaries": "not_prepared",
+    "runnable": false
+  }
+}

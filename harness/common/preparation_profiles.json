@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "version": "0.4.0",
+  "questions": [
+    {
+      "field": "predicted_quantities",
+      "question": "Which results do you need?",
+      "value_type": "string_list"
+    },
+    {
+      "field": "fluid",
+      "question": "What fluid or mixture is present?",
+      "value_type": "text"
+    },
+    {
+      "field": "time_mode",
+      "question": "Do you need a steady state or the transient evolution?",
+      "value_type": "choice",
+      "choices": [
+        "steady",
+        "transient"
+      ]
+    },
+    {
+      "field": "density_assumption",
+      "question": "Should density be constant or vary with temperature/composition/pressure?",
+      "value_type": "choice",
+      "choices": [
+        "constant",
+        "variable"
+      ]
+    },
+    {
+      "field": "velocity_scale",
+      "question": "What flow-speed range is expected?",
+      "value_type": "positive_number",
+      "unit": "m/s",
+      "required": false
+    },
+    {
+      "field": "pressure_scale",
+      "question": "What absolute pressure applies?",
+      "value_type": "positive_number",
+      "unit": "Pa",
+      "required": false
+    },
+    {
+      "field": "temperature_scale",
+      "question": "What absolute temperature range is expected?",
+      "value_type": "positive_number",
+      "unit": "K",
+      "required": false
+    },
+    {
+      "field": "length_scale",
+      "question": "What characteristic length matters to the flow?",
+      "value_type": "positive_number",
+      "unit": "m",
+      "required": false
+    },
+    {
+      "field": "accuracy_goal",
+      "question": "What comparison or accuracy target matters?",
+      "value_type": "text",
+      "required": false
+    },
+    {
+      "field": "resource_limit",
+      "question": "What compute or elapsed-time limit applies?",
+      "value_type": "text",
+      "required": false
+    },
+    {
+      "field": "heat_transfer",
+      "question": "Must temperature and heat transfer be solved?",
+      "value_type": "boolean"
+    },
+    {
+      "field": "buoyancy",
+      "question": "Does gravity-driven density variation affect the flow?",
+      "value_type": "boolean"
+    },
+    {
+      "field": "combustion",
+      "question": "Is chemical reaction or combustion required?",
+      "value_type": "boolean"
+    },
+    {
+      "field": "pyrolysis",
+      "question": "Must heated solids release pyrolysis gas?",
+      "value_type": "boolean"
+    },
+    {
+      "field": "droplets",
+      "question": "Is a liquid-droplet spray required?",
+      "value_type": "boolean"
+    },
+    {
+      "field": "surface_film",
+      "question": "Is a coupled wall liquid-film region required?",
+      "value_type": "boolean"
+    },
+    {
+      "field": "multi_region",
+      "question": "Are coupled solid or film regions required?",
+      "value_type": "boolean"
+    },
+    {
+      "field": "phase_change",
+      "question": "Is a phase-changing continuum required (apart from modeled spray evaporation)?",
+      "value_type": "boolean"
+    },
+    {
+      "field": "free_surface",
+      "question": "Is a resolved liquid free surface required?",
+      "value_type": "boolean"
+    },
+    {
+      "field": "particles",
+      "question": "Are additional dispersed solid particles required?",
+      "value_type": "boolean"
+    },
+    {
+      "field": "moving_boundaries",
+      "question": "Do any computational boundaries move?",
+      "value_type": "boolean"
+    }
+  ],
+  "profiles": [
+    {
+      "profile_id": "simpleFoam-v2206",
+      "distribution": "openfoam-com",
+      "version": "v2206",
+      "application": "simpleFoam",
+      "adapter": "simple-sst-backward-step-v1",
+      "matches": {
+        "time_mode": "steady",
+        "density_assumption": "constant",
+        "heat_transfer": false,
+        "combustion": false
+      },
+      "allowed_physics": [],
+      "required_libraries": [
+        "libfiniteVolume.so",
+        "libincompressibleTransportModels.so",
+        "libincompressibleTurbulenceModels.so"
+      ],
+      "reference_models": [
+        "kOmegaSST",
+        "Newtonian"
+      ],
+      "reference_boundary_types": [
+        "fixedValue",
+        "zeroGradient",
+        "noSlip",
+        "omegaWallFunction",
+        "nutUBlendedWallFunction"
+      ],
+      "rationale": "Steady Newtonian single-fluid RANS for the explicit stock-v2206 backwardFacingStep2D topology.",
+      "limitations": [
+        "Only kOmegaSST with source wall functions, direct k/omega inputs and +X uniform inlet.",
+        "Six source blocks and eight typed patches retained; uniform scale and compatible mesh counts only; uniform grading is a coarse teaching adaptation.",
+        "Preparation and bounded startup do not establish y+, convergence or reattachment validation; controlled solver execution stays disabled."
+      ]
+    },
+    {
+      "profile_id": "pimpleFoam-v2206",
+      "distribution": "openfoam-com",
+      "version": "v2206",
+      "application": "pimpleFoam",
+      "adapter": "pimple-laminar-box-v1",
+      "matches": {
+        "time_mode": "transient",
+        "density_assumption": "constant",
+        "heat_transfer": false,
+        "combustion": false
+      },
+      "allowed_physics": [],
+      "required_libraries": [
+        "libfiniteVolume.so",
+        "libincompressibleTransportModels.so",
+        "libincompressibleTurbulenceModels.so"
+      ],
+      "reference_models": [
+        "laminar",
+        "Newtonian"
+      ],
+      "reference_boundary_types": [
+        "fixedValue",
+        "zeroGradient",
+        "noSlip"
+      ],
+      "rationale": "Transient constant-density nonreacting flow with explicit transport properties.",
+      "limitations": [
+        "Initial native adapter: laminar rectangular domain with explicit inlet/outlet/wall/symmetry or paired empty faces.",
+        "Obstacles, turbulence, thermal and moving-boundary models need separately implemented adapters."
+      ]
+    },
+    {
+      "profile_id": "buoyantPimpleFoam-v2206",
+      "distribution": "openfoam-com",
+      "version": "v2206",
+      "application": "buoyantPimpleFoam",
+      "adapter": "buoyant-perfect-gas-box-v1",
+      "matches": {
+        "time_mode": "transient",
+        "density_assumption": "variable",
+        "heat_transfer": true,
+        "buoyancy": true,
+        "combustion": false
+      },
+      "allowed_physics": [
+        "heat_transfer",
+        "buoyancy"
+      ],
+      "required_libraries": [
+        "libfiniteVolume.so",
+        "libfluidThermophysicalModels.so",
+        "libcompressibleTurbulenceModels.so",
+        "libradiationModels.so"
+      ],
+      "reference_models": [
+        "heRhoThermo",
+        "pureMixture",
+        "const",
+        "hConst",
+        "perfectGas",
+        "sensibleEnthalpy",
+        "laminar",
+        "none"
+      ],
+      "reference_boundary_types": [
+        "fixedFluxPressure",
+        "prghPressure",
+        "fixedValue",
+        "zeroGradient"
+      ],
+      "rationale": "Transient nonreacting heat transfer with buoyancy and temperature-dependent gas density.",
+      "limitations": [
+        "Laminar rectangular perfect-gas domain, constant heat capacity and transport; explicit isothermal or adiabatic walls, optional inlet/outlet.",
+        "No Boussinesq approximation, radiation, turbulence or solid conduction is inferred from low speed."
+      ]
+    },
+    {
+      "profile_id": "fm-firefoam-v2306",
+      "distribution": "fm-firefoam",
+      "version": "v2306",
+      "application": "fireFoam",
+      "adapter": "fm-fuel-spray-v1",
+      "matches": {
+        "time_mode": "transient",
+        "density_assumption": "variable",
+        "heat_transfer": true,
+        "combustion": true
+      },
+      "allowed_physics": [
+        "heat_transfer",
+        "buoyancy",
+        "combustion",
+        "droplets",
+        "pyrolysis",
+        "surface_film",
+        "multi_region"
+      ],
+      "required_libraries": [
+        "libfiniteVolume.so",
+        "libfluidThermophysicalModels.so"
+      ],
+      "reference_models": [
+        "reactingOneDimFF",
+        "thermoSingleLayer",
+        "coneInjection"
+      ],
+      "reference_boundary_types": [
+        "fixedValue",
+        "zeroGradient"
+      ],
+      "rationale": "FM-specific reacting flow; fuel-inlet and spray objects require matching native model adapters.",
+      "limitations": [
+        "Declared FM model capabilities do not imply region generation or an available preparation executor.",
+        "Thermal-link activation, fuel properties and phase coupling require explicit inputs and validation."
+      ]
+    },
+    {
+      "profile_id": "chtMultiRegionSimpleFoam-v2306",
+      "distribution": "openfoam-com",
+      "version": "v2306",
+      "application": "chtMultiRegionSimpleFoam",
+      "adapter": "cht-two-layer-v1",
+      "matches": {
+        "time_mode": "steady",
+        "density_assumption": "variable",
+        "heat_transfer": true,
+        "multi_region": true,
+        "combustion": false
+      },
+      "allowed_physics": [
+        "heat_transfer",
+        "multi_region"
+      ],
+      "required_libraries": [
+        "libfiniteVolume.so",
+        "libfluidThermophysicalModels.so",
+        "libsolidThermo.so"
+      ],
+      "reference_models": [
+        "heRhoThermo",
+        "heSolidThermo",
+        "laminar",
+        "turbulentTemperatureCoupledBaffleMixed"
+      ],
+      "reference_boundary_types": [
+        "mappedWall",
+        "compressible::turbulentTemperatureCoupledBaffleMixed"
+      ],
+      "rationale": "Two stationary fluid/solid layers for thermal interface and conservation verification.",
+      "limitations": [
+        "Only the explicit 320-cell air/plate teaching topology and constant material values are qualified.",
+        "Zero gravity/velocity; this verifies conduction across a fluid/solid interface, not forced convection or mechanical FSI.",
+        "Native input preparation does not mesh or run. Execute bounded jobs explicitly; compare heat flux and interface temperature."
+      ]
+    }
+  ]
+}

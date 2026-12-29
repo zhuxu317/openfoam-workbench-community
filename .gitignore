@@ -1,0 +1,99 @@
+# --- prepFoam .gitignore ---
+
+# Project data and model artifacts (large, regenerable, or private)
+data/
+models/
+/database/
+
+# Vendored binaries (downloaded on demand; see tools/README.md)
+tools/*.AppImage
+tools/*.tar.*
+tools/*AppImage-SHA256.txt
+tools/freecad-*/
+
+# Secrets and local environment overrides
+.env
+.env.*
+!.env.example
+/.workbench-machine.json
+/.workbench-install-report.md
+/.workbench-unconfigured/
+/.prepfoam-plugin-services/
+/.venv-viz/
+/.venv-render/
+/.venv-test/
+tools/cloudflared
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Frontend (Vue.js / Node)
+node_modules
+frontend/dist/
+frontend/.vite/
+frontend/test-results/
+frontend/playwright-report/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OpenFOAM / CFD run artifacts
+benchmark_runs/
+openfoam/**/lnInclude
+openfoam/**/Make/linux*/
+*.foam
+processor*/
+postProcessing/
+constant/polyMesh/
+0/uniform/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+/log.snappySetup.customInterior
+/docs/evidence/
+
+# Local backend runtime state
+/backend/.prepfoam_jobs.sqlite
+/backend/.prepfoam_jobs.sqlite-shm
+/backend/.prepfoam_jobs.sqlite-wal
+
+# Claude Code session state
+.claude/
+
+# Private/licence-restricted RoomPlan capture data
+*.prepfoam-room.zip
+tests/fixtures/room_capture/public-cache/
+
+# Ephemeral machine-configuration lock
+/.workbench-config.lock
+
+/.workbench-web-installing

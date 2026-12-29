@@ -1,0 +1,148 @@
+{
+  "name": "prepfoam-vscode",
+  "displayName": "prepFOAM",
+  "description": "Remote-SSH workspace integration for the prepFOAM OpenFOAM pre-processor.",
+  "version": "0.1.0",
+  "publisher": "prepfoam",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./dist/src/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:prepfoam.workspace",
+    "onCommand:prepfoam.openWorkbench",
+    "onCommand:prepfoam.refreshCase",
+    "onCommand:prepfoam.openCodexTerminal",
+    "onWebviewPanel:prepfoam.workbench"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "prepfoam",
+          "title": "prepFOAM",
+          "icon": "media/prepfoam.svg"
+        }
+      ]
+    },
+    "views": {
+      "prepfoam": [
+        {
+          "id": "prepfoam.workspace",
+          "name": "Workspace"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "prepfoam.openWorkbench", "title": "prepFOAM: Open Workbench", "icon": "$(open-preview)" },
+      { "command": "prepfoam.refreshCase", "title": "prepFOAM: Refresh Case", "icon": "$(refresh)" },
+      { "command": "prepfoam.selectCase", "title": "prepFOAM: Select OpenFOAM Case" },
+      { "command": "prepfoam.createCaseHere", "title": "prepFOAM: Create Case Here" },
+      { "command": "prepfoam.newCase", "title": "prepFOAM: New Case…", "icon": "$(new-folder)" },
+      { "command": "prepfoam.openCaseFolder", "title": "prepFOAM: Load/Open Case Folder…" },
+      { "command": "prepfoam.createCaseInNewFolder", "title": "prepFOAM: Create Case in New Folder…" },
+      { "command": "prepfoam.checkBackend", "title": "prepFOAM: Check Backend" },
+      { "command": "prepfoam.startBackend", "title": "prepFOAM: Start Backend in Terminal" },
+      { "command": "prepfoam.openCaseTerminal", "title": "prepFOAM: Open Case Terminal" },
+      { "command": "prepfoam.openCodexTerminal", "title": "prepFOAM: Open Codex in Terminal", "icon": "$(terminal-cmd)" },
+      { "command": "prepfoam.showOutput", "title": "prepFOAM: Show Output" },
+      { "command": "prepfoam.revealCaseInExplorer", "title": "prepFOAM: Reveal Case in Explorer" },
+      { "command": "prepfoam.openControlDict", "title": "prepFOAM: Open controlDict" },
+      { "command": "prepfoam.openBoundaryField", "title": "prepFOAM: Open Boundary Field" },
+      { "command": "prepfoam.openCommonFile", "title": "prepFOAM: Open Common Case File" },
+      { "command": "prepfoam.navigate", "title": "prepFOAM: Open Case Status in Workbench" }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "prepfoam.newCase",
+          "when": "view == prepfoam.workspace",
+          "group": "navigation@0"
+        },
+        {
+          "command": "prepfoam.openWorkbench",
+          "when": "view == prepfoam.workspace && prepfoam.hasCase",
+          "group": "navigation@1"
+        },
+        {
+          "command": "prepfoam.refreshCase",
+          "when": "view == prepfoam.workspace",
+          "group": "navigation@2"
+        },
+        {
+          "command": "prepfoam.openCaseTerminal",
+          "when": "view == prepfoam.workspace && prepfoam.hasCase",
+          "group": "prepfoam@1"
+        },
+        {
+          "command": "prepfoam.openCodexTerminal",
+          "when": "view == prepfoam.workspace && prepfoam.hasCase",
+          "group": "prepfoam@2"
+        },
+        {
+          "command": "prepfoam.selectCase",
+          "when": "view == prepfoam.workspace && prepfoam.hasCase",
+          "group": "prepfoam@0"
+        },
+        {
+          "command": "prepfoam.openCaseFolder",
+          "when": "view == prepfoam.workspace",
+          "group": "prepfoam@1"
+        },
+        {
+          "command": "prepfoam.showOutput",
+          "when": "view == prepfoam.workspace",
+          "group": "prepfoam@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "prepFOAM",
+      "properties": {
+        "prepfoam.backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000",
+          "description": "FastAPI URL as seen by the remote workspace extension host."
+        },
+        "prepfoam.openfoamBashrc": {
+          "type": "string",
+          "default": "",
+          "description": "Optional OpenFOAM bashrc path exposed to prepFOAM commands. The backend's configured value is used when empty."
+        },
+        "prepfoam.backendStartCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Optional diagnostic command opened in an integrated terminal when Start Backend is requested. It is never run silently."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf dist media/workbench",
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "lint": "eslint src test",
+    "test": "npm run compile && NODE_PATH=./test/mocks node --test dist/test/*.test.js",
+    "test:integration": "npm run compile && NODE_PATH=./test/mocks node scripts/smoke-api-bridge.mjs",
+    "build:webview": "npm --prefix ../frontend run build && node scripts/sync-workbench.mjs",
+    "vscode:prepublish": "npm run compile && npm run build:webview",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.6.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

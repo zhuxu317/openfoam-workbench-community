@@ -1,0 +1,49 @@
+{
+  "openstreetmap": "https://www.openstreetmap.org/copyright",
+  "data_license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "interpretation": {
+    "height_inventory_sha256": "c43461f29c3b04144ed9d5b1bce88c50521053e1bdf6a557598096faf5deb9ce",
+    "height_status_counts": {
+      "illustrative_estimate": 76,
+      "official_levels_derived": 1,
+      "osm_levels_derived": 102,
+      "osm_reported_height_not_survey_verified": 1,
+      "unresolved": 15
+    },
+    "height_claim": "Observed source tags plus explicitly approved illustrative estimates; not surveyed heights",
+    "status": "independent_method_based_geometry_preview",
+    "source_sha256": "beb3a442ecf14b545c1b73b0ea3c28ae61983741c0b1d5addee5e265ac919583",
+    "projection": {
+      "method": "local equirectangular preview",
+      "origin_lon_lat": [
+        -8.658,
+        40.631
+      ]
+    },
+    "included_buildings": 180,
+    "omitted_missing_or_invalid_height": 15,
+    "omitted_osm_ids": [
+      "506423019",
+      "506423049",
+      "962977478",
+      "1182526276",
+      "1282212232",
+      "1282212422",
+      "1282212431",
+      "1282212432",
+      "1282212444",
+      "1282212445",
+      "1282212453",
+      "1282212456",
+      "1349880995",
+      "1349881037",
+      "1352438006"
+    ],
+    "required_attribution": "© OpenStreetMap contributors, ODbL",
+    "not_ready_for": [
+      "survey-grade projection",
+      "material assignment",
+      "thermal validation claim"
+    ]
+  }
+}

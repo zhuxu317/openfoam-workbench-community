@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "harness_id": "urban-microclimate",
+  "version": "1.0.0",
+  "title": "Urban Microclimate",
+  "case_type": "urban",
+  "detection": {
+    "minimum_score": 2,
+    "terms": [
+      "urban",
+      "campus",
+      "terrain",
+      "microclimate",
+      "heatwave",
+      "校园",
+      "地形"
+    ]
+  },
+  "stages": {
+    "geometry": {
+      "objective": "Prepare source-grounded urban microclimate geometry; illustrative estimates remain explicit.",
+      "rules": [
+        "Outdoor geometry has no room-scale size cap. Preserve georeferenced or explicitly defined local coordinates.",
+        "Separate building morphology, terrain, water, paved ground and vegetation semantics; trees are not automatically solid obstructions.",
+        "Distinguish measured heights, photo estimates and illustrative massing. Store missing elevations as unknown instead of silently flattening.",
+        "Retain important passages and roof forms; simplify small details only with explicit scale and purpose."
+      ],
+      "required_parameters": [
+        "coordinate_frame",
+        "horizontal_scale_m",
+        "building_heights_m",
+        "terrain_elevations_m",
+        "land_cover"
+      ]
+    },
+    "mesh": {
+      "objective": "Review geometry-resolving local refinement without changing input dimensions.",
+      "rules": [
+        "Prefer local building/ground refinement and a coarser outer atmosphere. Confirm boundary placement and domain sensitivity separately.",
+        "Terrain and water boundaries are not universally a flat floor; review fluid connectivity and surface intersections."
+      ],
+      "engineering_review_defaults": {
+        "mesh_backend": "snappy",
+        "mesh_backend_policy": "default",
+        "check_mesh_mode": "full"
+      }
+    },
+    "physics": {
+      "objective": "Collect physical inputs and select a compatible installed solver profile.",
+      "rules": [
+        "Wind direction, speed, reference height, roughness and stability require explicit inputs and compatible boundary models.",
+        "Do not infer atmospheric boundary layer profiles or plant drag coefficients from visual color."
+      ],
+      "required_parameters": [
+        "solver_profile",
+        "boundary_conditions",
+        "material_properties"
+      ]
+    },
+    "acceptance": {
+      "objective": "Separate geometry preparation from physical validation.",
+      "rules": [
+        "Check local resolution, geometric fidelity and mesh-quality diagnostics before running.",
+        "Assess inlet profiles, domain sensitivity and suitable wind/temperature observations before making validation claims."
+      ]
+    },
+    "boundary_labeling": {
+      "objective": "Use geometry metadata before requesting additional views.",
+      "rules": [
+        "Use declared material and surface roles where available.",
+        "Group geometry identity separately from CFD boundary roles.",
+        "Report ambiguous openings or incomplete assignments; request targeted views only when needed."
+      ]
+    }
+  },
+  "non_defaults": [
+    "No automatic fire solver, combustion, ignition, sprinkler or film configuration.",
+    "This is preparation guidance, not a validated numerical benchmark or experiment.",
+    "Mesh generation and solver execution still require the existing code-level checks."
+  ]
+}

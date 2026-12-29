@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "ren2017_rack_2x6x5_suppression": {
+      "title": "Ren et al. (2017) · 2×6×5 rack-storage suppression",
+      "reference": "Ren et al. (2017), Large-scale fire suppression modeling of corrugated cardboard boxes on wood pallets in rack-storage",
+      "variant": "five-tier suppression test",
+      "time_basis": "physical_seconds_after_ignition",
+      "required_models": [
+        {"name": "LES one-equation SGS", "implementation": "kEqn", "status": "available"},
+        {"name": "EDC infinitely-fast single-step combustion", "implementation": "EDM with CEDC=4", "status": "available_approximation"},
+        {"name": "fvDOM radiation with 16 directions", "implementation": "fvDOM nPhi=2 nTheta=2", "status": "available"},
+        {"name": "one-dimensional cardboard and wood pyrolysis", "implementation": "reactingOneDim", "status": "available"},
+        {"name": "RTI sprinkler activation", "implementation": "rti_runtime (FireFOAM runtime injection model)", "status": "available_requires_bundled_library"},
+        {"name": "Lagrangian spray heat, momentum and evaporation", "implementation": "reactingCloud1", "status": "available"},
+        {"name": "mapped thermodynamic surface film", "implementation": "thermoSingleLayer filmRegion", "status": "available_requires_region_mesh"}
+      ],
+      "series": [
+        {
+          "id": "total_hrr",
+          "label": "Total heat-release rate",
+          "unit": "W",
+          "source": "Fig. 9(a), FireFOAM five-tier curve; visually digitized",
+          "uncertainty_fraction": 0.12,
+          "dataset": "total_HRR",
+          "column_contains": "Qdot",
+          "points": [[0, 0], [30, 200000], [50, 1500000], [60, 2500000], [80, 5500000], [100, 9000000], [120, 12000000], [135, 15000000], [150, 12500000], [180, 8500000], [220, 5000000], [280, 2500000], [350, 1200000]]
+        },
+        {
+          "id": "rack_center_temperature",
+          "label": "Rack-centre gas temperature at z=3.71 m",
+          "unit": "K",
+          "source": "Fig. 7(a), FireFOAM curve; visually digitized",
+          "uncertainty_fraction": 0.1,
+          "dataset": "probes_T",
+          "column_contains": "rack_center",
+          "points": [[0, 293], [30, 350], [45, 900], [55, 1500], [75, 1350], [100, 1450], [150, 1300], [200, 1500], [300, 1400]]
+        },
+        {
+          "id": "rack_center_velocity",
+          "label": "Rack-centre gas-speed at z=3.71 m",
+          "unit": "m/s",
+          "source": "Fig. 7(b), FireFOAM curve; visually digitized",
+          "uncertainty_fraction": 0.12,
+          "dataset": "probes_U",
+          "column_contains": "rack_center_3p71m.magnitude",
+          "points": [[0, 0], [30, 1], [50, 11], [80, 10], [120, 12], [180, 13], [240, 14], [300, 16]]
+        }
+      ],
+      "events": [
+        {"id": "first_sprinkler_activation", "label": "First sprinkler activation", "target": 61, "unit": "s", "source": "Fig. 14"},
+        {"id": "second_sprinkler_activation", "label": "Second sprinkler activation", "target": 119, "unit": "s", "source": "Fig. 14"},
+        {"id": "peak_suppressed_hrr", "label": "Peak suppressed HRR", "target": 15000000, "unit": "W", "source": "Fig. 9(a)"}
+      ]
+    },
+    "ren2026_water_mist_685kw": {
+      "title": "Ren et al. (2026) · full-scale 685 kW water-mist enclosure",
+      "reference": "Numerical modeling of water mist fire suppression in enclosures",
+      "variant": "full-scale 685 kW, 41.4 bar, Dv50=88 µm",
+      "time_basis": "physical_seconds_from_burner_ignition; spray starts at 210 s",
+      "required_models": [
+        {"name": "LES dynamic Smagorinsky with Lagrangian averaging", "implementation": "dynamicLagrangian", "status": "available"},
+        {"name": "propane single-step chemistry", "implementation": "C3H8 singleStepReactingMixture", "status": "available"},
+        {"name": "modified EDM", "implementation": "EDM CEDC=4", "status": "available"},
+        {"name": "reactive-volume-fraction extinction and delayed re-ignition", "implementation": "author-modified FireFOAM RVF", "status": "unsupported_in_stock_v2206"},
+        {"name": "Lagrangian water-mist transport and evaporation", "implementation": "reactingCloud1", "status": "available"},
+        {"name": "mapped thermodynamic wall film", "implementation": "thermoSingleLayer filmRegion", "status": "available_requires_region_mesh"},
+        {"name": "one-dimensional effective enclosure-wall conduction", "implementation": "noPyrolysis solid region", "status": "available"}
+      ],
+      "series": [
+        {
+          "id": "total_hrr",
+          "label": "Total heat-release rate",
+          "unit": "W",
+          "source": "Fig. 6(b), 3 cm model curve; visually digitized",
+          "uncertainty_fraction": 0.1,
+          "dataset": "total_HRR",
+          "column_contains": "Qdot",
+          "points": [[0, 0], [20, 685000], [200, 685000], [210, 685000], [220, 560000], [230, 300000], [238, 80000], [242, 0], [270, 0], [300, 0]]
+        },
+        {
+          "id": "rear_low_wet_o2",
+          "label": "Rear-corner low wet O2 mass fraction",
+          "unit": "1",
+          "source": "Fig. 8(b), 685 kW model wet curve; visually digitized",
+          "uncertainty_fraction": 0.08,
+          "dataset": "probes_O2",
+          "column_contains": "rear_corner_low",
+          "points": [[0, 0.233], [100, 0.21], [200, 0.205], [210, 0.20], [225, 0.145], [240, 0.11], [270, 0.125], [300, 0.14]]
+        },
+        {
+          "id": "rear_high_wet_o2",
+          "label": "Rear-corner high wet O2 mass fraction",
+          "unit": "1",
+          "source": "Fig. 8(b), 685 kW model wet curve; visually digitized",
+          "uncertainty_fraction": 0.08,
+          "dataset": "probes_O2",
+          "column_contains": "rear_corner_high",
+          "points": [[0, 0.233], [50, 0.18], [100, 0.14], [180, 0.125], [210, 0.12], [225, 0.105], [240, 0.105], [270, 0.125], [300, 0.14]]
+        },
+        {
+          "id": "oxygen_inventory",
+          "label": "Enclosure oxygen inventory",
+          "unit": "kg",
+          "source": "Fig. 9(a); visually digitized",
+          "uncertainty_fraction": 0.08,
+          "dataset": "species_mass",
+          "column_contains": "O2",
+          "points": [[0, 8.3], [100, 6.5], [200, 5.7], [210, 5.6], [230, 5.9], [242, 6.5], [270, 7.0], [300, 7.3]]
+        },
+        {
+          "id": "water_vapour_inventory",
+          "label": "Enclosure water-vapour inventory",
+          "unit": "kg",
+          "source": "Fig. 9(a); visually digitized",
+          "uncertainty_fraction": 0.1,
+          "dataset": "species_mass",
+          "column_contains": "H2O",
+          "points": [[0, 0], [100, 0.35], [200, 0.65], [210, 0.7], [220, 3.8], [230, 6.2], [240, 7.5], [270, 6.6], [300, 5.8]]
+        }
+      ],
+      "events": [
+        {"id": "spray_start", "label": "Water-mist start", "target": 210, "unit": "s", "source": "Section 3"},
+        {"id": "model_extinction_3cm", "label": "Complete extinction on 3 cm grid", "target": 242, "unit": "s", "source": "Fig. 6(b)"},
+        {"id": "nominal_hrr", "label": "Pre-spray burner HRR", "target": 685000, "unit": "W", "source": "Table 1"}
+      ]
+    }
+  }
+}

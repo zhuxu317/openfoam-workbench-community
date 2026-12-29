@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="448" viewBox="0 0 320 320" role="img">
+<title>Runner passage concept · schematic</title>
+<defs>
+ <pattern id="dots" x="4" y="4" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#b3cadd"/></pattern>
+ <linearGradient id="air" x2="0" y2="1"><stop stop-color="#d7f4f6"/><stop offset="1" stop-color="#9cd0df"/></linearGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#ebf6fc"/><stop offset="1" stop-color="#93bade"/></linearGradient>
+ <linearGradient id="heat" x2="0" y2="1"><stop stop-color="#fdd391"/><stop offset="1" stop-color="#e27838"/></linearGradient>
+ <marker id="head" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#008a91"/></marker>
+</defs>
+<rect width="320" height="320" fill="#f1f7fc"/>
+<rect width="320" height="320" fill="url(#dots)"/>
+<g stroke="#264b6d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<circle cx="160" cy="160" r="118" fill="#ddebf6"/><circle cx="160" cy="160" r="107" fill="#f8fdff"/><g transform="rotate(0 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(30 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(60 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(90 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(120 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(150 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(180 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(210 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(240 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(270 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(300 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g>
+<g transform="rotate(330 160 160)"><path d="M153 122Q106 90 136 56L147 54Q121 93 167 120Z" fill="url(#steel)" /><path d="M140 81Q138 61 160 53L166 54Q147 62 145 83Z" fill="url(#air)" /></g><circle cx="160" cy="160" r="44" fill="url(#steel)"/><circle cx="160" cy="160" r="19" fill="#eef8ff"/><path d="M43 106A126 126 0 0 1 209 44" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Adapted from OpenFOAM v2206 tutorials/combustion/fireFoam/LES/smallPoolFire2D/0.orig/U.
+FoamFile { object U; }
+internalField uniform (0 0 0);
+boundaryField
+{
+    inlet
+    {
+        type fixedValue;
+        value uniform (0 0.05 0);
+    }
+    frontAndBack
+    {
+        type empty;
+    }
+}

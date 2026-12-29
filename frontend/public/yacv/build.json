@@ -1,0 +1,42 @@
+{
+  "upstream": "https://github.com/yeicor-3d/yet-another-cad-viewer",
+  "version": "0.12.1",
+  "revision": "5d2c0cd5fec8c94f0f5c245bfe18863cde4746c6",
+  "source_sha256": "6a9daf96a4b47857f3370947f4d12c127889ffb0262dc37ed7d684df50e8005f",
+  "gizmo_sha256": "477fa37684a1225c8ee69f747ee0b9e016fdac2b1bfaaf3deb3804b3cb960363",
+  "patch_sha256": "89bc7e5b0938f9856b16c1f3557e7f5630625e00183d3d0280cbfd82475e903d",
+  "source_files": {
+    "package.json": "0939c041d685812a34b2819fffba10958076e2f0e068ee108728f92f06273aae",
+    "yarn.lock": "636192bf073c76eff57a51230417d9e38df5e07643d89a645149d0d404cf7262",
+    "vite.config.ts": "e680710c1ebbd0bc9dfd1424129bdd951bfbcace78f741e1e86766f01ef16be3",
+    "frontend/misc/settings.ts": "2fa42a87a28071ca6e4ecfcd8d890df811534412f3947bf0756b3e454bb2bdb6",
+    "frontend/tools/Selection.vue": "96a084b91165c59177283f73461e3007cfc9ea8b776d7c24c548cefe3d3c6780",
+    "frontend/tools/Tools.vue": "710d1ba61a19bd82ea80e106c951ae77adb89a91ac25c0ff7924cfd7f2933f83",
+    "frontend/App.vue": "1be498b8583a4094fc05368d4a2944408c518d0ab1658d607431096da7b5821f",
+    "frontend/models/Model.vue": "a1113567d31803bc25ead55a8a269c3df5b6184e655c355be77aef34237446f4",
+    "frontend/misc/scene.ts": "02c17ec7729e71e90ee8b3ee34a1ebd4372a9d07664f95945f8256063c2947d0",
+    ".vendor/gizmo.tar.gz": "477fa37684a1225c8ee69f747ee0b9e016fdac2b1bfaaf3deb3804b3cb960363"
+  },
+  "small_build": true,
+  "status": "exported",
+  "command": [
+    "build"
+  ],
+  "node": "v24.22.0",
+  "artifacts": {
+    "YACV-LICENSE": "48d1ba88782e97d33cdf53e49ef7adab03156e8c2195502943745a23a85ca66a",
+    "ModelViewerWrapper-CE-zFLZv.js": "19abde9b0a8a1e4ead1561b865172548229e4d1249c9b3ad8d8de7a22cc436ff",
+    "Selection-9Tjx1u4-.js": "30aea25775114b88920a74b7c8076347d382a8282f002d28c9c26ed3663276d1",
+    "LineSegmentsGeometry-B0EAkkJN.js": "b52b68acb397c6134ba1d00457eaf8134494db86a7815eae0becd7fd6abf744f",
+    "LineSegments2-CYFJMn7F.js": "f08287c84ba3b1b0f87ee2a02850cd9c45acd70486189297e422ce18983b6834",
+    "style-BYPs4TV-.css": "9c23d6e53e06816f22086355a50b7e3d7866a572a145604493f30bf3c58f968b",
+    "qwantani_afternoon_1k_hdr-C71c9lSz.jpg": "36dedcd3d52ab7257e49e2bcf76569a992d59754b3edc5115d59576eace24f81",
+    "LineMaterial-C2TRWMXb.js": "1462bf3c3eb8048626b3222328d687bbeb3e61f8d029588e95a28c8de9caa21e",
+    "index-DV2gh7D6.js": "744cda266fd4293792063bed75865f864fbc4e8360d3b1828888fee76875bc92",
+    "index.html": "2e5b2e5682ee91867d70eab6102a9ea22449b390c5bd6f3d41b09745c4aa36e1",
+    "three.core-C5ltpHnR.js": "01e325b2621dfc092eec60f41181580727efd116504bfac07501ab2c54639b44",
+    "workbench-bridge.js": "b55937705bcd2ddcc26f769840f8c9163161bbb209eae1bc282c1fe421636e28",
+    "favicon-DkZp2Rhr.ico": "dfabf71a0956b528e305543ae18d2bd0f2368a34c5a01fe4ae93aa8212ad2d24",
+    "LicensesDialogContent-CrbaJ3Nd.js": "9601f807445d2fcc875deb86288f698cd03938415934e46f12abec9e6805d6f3"
+  }
+}

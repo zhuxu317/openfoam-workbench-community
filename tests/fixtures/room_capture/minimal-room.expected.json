@@ -1,0 +1,81 @@
+{
+  "room_bounds": [
+    [
+      -2,
+      -1.5,
+      -0.05
+    ],
+    [
+      2,
+      1.5,
+      2.6
+    ]
+  ],
+  "wall_count": 4,
+  "door_count": 1,
+  "window_count": 1,
+  "object_count": 2,
+  "opening_parent_map": {
+    "door-south": "wall-south",
+    "window-east": "wall-east"
+  },
+  "furniture_bounds": {
+    "bed-1": [
+      [
+        -1.6,
+        -0.4,
+        0
+      ],
+      [
+        0.4,
+        1.1,
+        0.6
+      ]
+    ],
+    "storage-1": [
+      [
+        1.05,
+        -1.15,
+        0
+      ],
+      [
+        1.65,
+        -0.15,
+        1.2
+      ]
+    ]
+  },
+  "openscad_bounds_tolerance_m": 0.02,
+  "openscad_bounds": [
+    [-2.06, -1.56, -0.05],
+    [2.06, 1.56, 2.72]
+  ],
+  "sprinkler_legal_region": {
+    "xy_bounds": [
+      [
+        -2,
+        -1.5
+      ],
+      [
+        2,
+        1.5
+      ]
+    ],
+    "z": 2.55
+  },
+  "ignition_legal_region": {
+    "bounds": [
+      [
+        -2,
+        -1.5,
+        0
+      ],
+      [
+        2,
+        1.5,
+        2.6
+      ]
+    ],
+    "geometry": false
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenFOAM"
+  short_description: "Open Workbench in the right panel of this chat"
+  default_prompt: "Use $openfoam to open Workbench in this chat."

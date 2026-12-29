@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "tutorial_id": "datacenter-cooling-tutorial",
+  "title": "Data-center cooling",
+  "summary": "A six-rack room with a cooling unit: inspect thermal boundary intent, rack heat loads and supply/return conditions, then plan inlet-temperature and energy-balance reports.",
+  "layout": {
+    "positions": {
+      "geometry": [
+        12,
+        32
+      ],
+      "parameters": [
+        12,
+        56
+      ],
+      "foam-generic": [
+        50,
+        3
+      ],
+      "report": [
+        84,
+        3
+      ],
+      "simulation-plan": [
+        12,
+        8
+      ]
+    },
+    "collapsed": {},
+    "connections": [
+      {
+        "source": "simulation-plan-out",
+        "target": "foam-generic-simulation-plan-in"
+      },
+      {
+        "source": "geometry-out",
+        "target": "foam-generic-geometry-in"
+      },
+      {
+        "source": "foam-generic-results-out",
+        "target": "report-results-in"
+      }
+    ],
+    "visibleSystems": [
+      "simulation-plan",
+      "geometry",
+      "foam-generic",
+      "report"
+    ]
+  },
+  "steps": [
+    {
+      "title": "Inspect rack layout",
+      "node": "geometry_parameters",
+      "description": "Open Studio to inspect two rows of three racks, cooling unit and floor."
+    },
+    {
+      "title": "Define cooling conditions",
+      "node": "bc_overview",
+      "description": "Review supply 291.15 K at 2 m/s, return pressure and six 5 kW rack loads; confirm physical boundary targets."
+    },
+    {
+      "title": "Review energy model",
+      "node": "solver_physics",
+      "description": "Review buoyancy, temperature, turbulence and thermal-source requirements for the selected version."
+    },
+    {
+      "title": "Plan rack mesh",
+      "node": "mesh_overview",
+      "description": "Resolve rack/aisle passages and thermal source regions; prepare and generate only after review."
+    },
+    {
+      "title": "Compare cooling",
+      "node": "plots_reports",
+      "description": "Plan rack-inlet temperatures, recirculation indicators and mass/energy balance. No computed cooling metric is provided."
+    }
+  ],
+  "assumptions": [
+    "Room 12 × 8 × 3.5 m; six racks, each 5 kW; 291.15 K supply at 2 m/s are illustrative assumptions.",
+    "Racks and the cooling unit are geometric envelopes; internal server fans, porous losses and heat-source mapping need a reviewed adapter.",
+    "Custom CAD thermal preparation is not covered by the existing laminar rectangular-box generator. No mesh or thermal result is supplied."
+  ],
+  "sources": [
+    "Workbench original teaching design; numeric values are examples."
+  ]
+}

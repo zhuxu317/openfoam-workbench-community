@@ -1,0 +1,20 @@
+{
+  "title": "Fluid–solid thermal verification",
+  "summary": "Two-layer CHT with an analytical conduction reference. Configuration only until explicitly prepared or run.",
+  "background": "Verify reciprocal temperature coupling and heat conservation before attempting more complex conjugate heat transfer.",
+  "objectives": "Compare native interface temperatures and flux integrals against a two-layer resistance solution.",
+  "modeling_plan": "OpenCFD2306 chtMultiRegionSimpleFoam; one air and one solid plate. Each 0.01 m thick, cross section 0.1 × 0.01 m. Hot wall 350 K, cold wall 300 K; laminar, gravity zero, stationary walls.",
+  "validation_plan": "Both region meshes must pass full checkMesh. Thermal checks: relative interface imbalance ≤1%, analytic heat-flux error ≤1%, interface temperature error ≤0.01 K. A completed run alone is insufficient.",
+  "geometry_scope": "The teaching adapter uses two fixed aligned boxes. CAD bodies, regions and mesh patches retain separate meanings.",
+  "external_geometry": "Use a separately reviewed native OpenFOAM Case for arbitrary CAD or different interface laws; retain explicit region and patch identities.",
+  "references": [
+    {
+      "title": "OpenCFD2306 coupled thermal boundary",
+      "kind": "tutorial",
+      "url": "https://doc.openfoam.com/2306/tools/processing/boundary-conditions/rtm/derived/thermal/turbulentTemperatureCoupledBaffleMixed/",
+      "version": "v2306",
+      "relevance": "Native paired temperature boundary semantics",
+      "differences": "This teaching fixture uses a stationary two-layer analytical reference."
+    }
+  ]
+}

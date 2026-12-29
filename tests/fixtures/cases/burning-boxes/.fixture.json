@@ -1,0 +1,7 @@
+{
+  "fixture_id": "burning-boxes",
+  "source_basename": "burningBoxesSuppression",
+  "template_identity": "FM-FireFOAM-v2306-burningBoxesSuppression",
+  "solver_profile": "fm-firefoam-v2306",
+  "application": "fireFoam"
+}

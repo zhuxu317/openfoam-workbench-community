@@ -1,0 +1,10 @@
+{
+  "units": "m",
+  "tolerance": 0.04,
+  "operations": [
+    {"type": "cylinder", "id": "inlet_leg", "origin": [0, 0, 0], "radius": 0.5, "height": 4, "direction": [1, 0, 0]},
+    {"type": "cylinder", "id": "outlet_leg", "origin": [3.5, 0, 0], "radius": 0.5, "height": 3, "direction": [0, 1, 0]},
+    {"type": "union", "id": "bent_pipe", "operands": ["inlet_leg", "outlet_leg"]}
+  ],
+  "patches": {}
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "tutorial_id": "cht-two-layer-tutorial",
+  "title": "Fluid–solid thermal verification",
+  "summary": "Two-layer CHT with an analytical conduction reference. Configuration only until explicitly prepared or run.",
+  "layout": {
+    "positions": {
+      "simulation-plan": [
+        16,
+        3
+      ],
+      "foam-generic": [
+        50,
+        3
+      ],
+      "report": [
+        84,
+        3
+      ]
+    },
+    "collapsed": {},
+    "connections": [
+      {
+        "source": "simulation-plan-out",
+        "target": "foam-generic-simulation-plan-in"
+      },
+      {
+        "source": "foam-generic-results-out",
+        "target": "report-results-in"
+      }
+    ],
+    "visibleSystems": [
+      "simulation-plan",
+      "foam-generic",
+      "report"
+    ]
+  },
+  "steps": [
+    {
+      "title": "Review assumptions",
+      "node": "solver_select",
+      "description": "OpenCFD2306 steady laminar fluid/solid teaching topology; this is a thermal verification, not a validated convection model."
+    },
+    {
+      "title": "Pair physical regions",
+      "node": "regions_interfaces",
+      "description": "Review air and plate materials, reciprocal thermal patches and native field evidence."
+    },
+    {
+      "title": "Preview and verify",
+      "node": "regions_interfaces",
+      "description": "Fields & checks → Preview verification inputs → Run two-layer verification. One CPU, 320 cells, 120 seconds total, at most 2000 iterations."
+    },
+    {
+      "title": "Freeze report and extract knowledge",
+      "node": "plots_reports",
+      "description": "Write a report, freeze actual saved evidence, then add applicability and reviewed knowledge with source report evidence."
+    }
+  ],
+  "assumptions": [
+    "Two 0.01 m layers; interface area 0.001 m2; zero gravity and initial velocity; fixed hot/cold walls.",
+    "Constant teaching properties: fluid conductivity 0.025 W/(m K), solid conductivity 1 W/(m K).",
+    "At 350/300 K the analytic interface temperature is 348.7804878 K and heat flux is 121.9512195 W/m2.",
+    "No general CAD multi-region mesher or mechanical FSI. Runs use an isolated regenerated teaching folder."
+  ],
+  "sources": [
+    "https://doc.openfoam.com/2306/tools/processing/boundary-conditions/rtm/derived/thermal/turbulentTemperatureCoupledBaffleMixed/",
+    "https://api.openfoam.com/2306/chtMultiRegionSimpleFoam_8C.html"
+  ]
+}

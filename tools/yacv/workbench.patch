@@ -1,0 +1,227 @@
+--- a/frontend/misc/settings.ts
++++ b/frontend/misc/settings.ts
+@@ -2,6 +2,8 @@
+ import { ungzip } from "pako";
+ import { b64UrlDecode } from "../tools/b64.ts";
+ import { retrieveFile } from "../tools/upload-file.ts";
++
++export const viewerContext = { lengthUnit: "mm", lengthScale: 1, workbench: false };
+ 
+ const firstTimeNames: Array<string> = []; // Needed for array values, which clear the array when overridden
+ export const settings = (async () => {
+@@ -19,6 +21,9 @@
+       "<auto>", // Get the default preload URL if not overridden
+     ],
+     loadHelpers: true,
++    lengthUnit: "mm",
++    lengthScale: 1,
++    workbench: false,
+     edgeWidth: 0 /* The default line size for edges, set to 0 to use basic gl.LINEs */,
+     displayLoadingEveryMs: 1000 /* How often to display partially loaded models */,
+     monitorEveryMs: 100,
+@@ -61,6 +66,11 @@
+       if (key in settings) (settings as any)[key] = parseSetting(key, value, settings);
+     });
+   }
++
++  if (!["m", "cm", "mm"].includes(settings.lengthUnit) || !Number.isFinite(settings.lengthScale) || settings.lengthScale <= 0 || settings.lengthScale > 1e12) {
++    throw new Error("Unsupported length unit or scale");
++  }
++  Object.assign(viewerContext, { lengthUnit: settings.lengthUnit, lengthScale: settings.lengthScale, workbench: settings.workbench });
+ 
+   // Get the default preload URL if not overridden (requires a fetch that is avoided if possible)
+   for (let i = 0; i < settings.preload.length; i++) {
+--- a/frontend/tools/Selection.vue
++++ b/frontend/tools/Selection.vue
+@@ -16,6 +16,12 @@
+ import {AxesColors} from "../misc/helpers";
+ import {distances} from "../misc/distances";
+ import {highlight, highlightUndo, hitToSelectionInfo, type SelectionInfo} from "./selection";
++
++import { viewerContext } from "../misc/settings";
++
++function formatLength(value: number): string {
++  return Number((value * viewerContext.lengthScale).toPrecision(6)) + " " + viewerContext.lengthUnit;
++}
+ 
+ export type MObject3D = Mesh & {
+   userData: { noHit?: boolean },
+@@ -364,7 +370,7 @@
+     let from = new Vector3(...cornerA);
+     let to = new Vector3(...cornerB);
+     let length = to.clone().sub(from).length();
+-    if (length < 0.05) continue; // Skip very small edges (e.g. a single point)
++    if (!Number.isFinite(length) || length <= 0) continue; // Do not hide sub-5cm dimensions in metre-based models
+     let colorArray = [AxesColors.x, AxesColors.y, AxesColors.z][parseInt(edgeI)];
+     let color = colorArray ? colorArray[1] : [255, 255, 255]; // Secondary colors
+     let lineCacheKey = JSON.stringify([from, to]);
+@@ -373,7 +379,7 @@
+       boundingBoxLinesToRemove = boundingBoxLinesToRemove.filter((l) => l !== lineCacheKey);
+     } else {
+       let newLineId = props.viewer?.addLine3D(from, to,
+-          length.toFixed(1) + "mm", {
++          formatLength(length), {
+             "stroke": "rgb(" + (color ?? [255, 255, 255]).join(',') + ")",
+             "stroke-width": "2"
+           });
+@@ -428,13 +434,13 @@
+   if (!selected.value[0] || !selected.value[1] || !props.viewer?.scene) return;
+   let {min, center, max} = distances(selected.value[0], selected.value[1], props.viewer.scene);
+   if (max[0] && max[1]) {
+-    ensureLine(max[0], max[1], max[1].distanceTo(max[0]).toFixed(1) + "mm", "orange");
++    ensureLine(max[0], max[1], formatLength(max[1].distanceTo(max[0])), "orange");
+   }
+   if (center[0] && center[1]) {
+-    ensureLine(center[0], center[1], center[1].distanceTo(center[0]).toFixed(1) + "mm", "green");
++    ensureLine(center[0], center[1], formatLength(center[1].distanceTo(center[0])), "green");
+   }
+   if (min[0] && min[1]) {
+-    ensureLine(min[0], min[1], min[1].distanceTo(min[0]).toFixed(1) + "mm", "cyan");
++    ensureLine(min[0], min[1], formatLength(min[1].distanceTo(min[0])), "cyan");
+   }
+ 
+   // Remove the lines that are no longer needed
+--- a/frontend/tools/Tools.vue
++++ b/frontend/tools/Tools.vue
+@@ -9,7 +9,7 @@
+ import type { ModelViewerElement } from "@google/model-viewer";
+ import Loading from "../misc/Loading.vue";
+ import type ModelViewerWrapper from "../viewer/ModelViewerWrapper.vue";
+-import { defineAsyncComponent, ref } from "vue";
++import { defineAsyncComponent, defineComponent, ref } from "vue";
+ import type { SelectionInfo } from "./selection";
+ import { settings } from "../misc/settings.ts";
+ import type { NetworkUpdateEvent } from "../misc/network.ts";
+@@ -28,7 +28,9 @@
+     delay: 0,
+ });
+ 
+-const PlaygroundDialogContent = defineAsyncComponent({
++const PlaygroundDialogContent =
++    // @ts-expect-error injected by Vite
++    __YACV_SMALL_BUILD__ ? defineComponent({ render: () => null }) : defineAsyncComponent({
+     loader: () => import("./PlaygroundDialogContent.vue"),
+     loadingComponent: Loading,
+     delay: 0,
+@@ -43,7 +45,7 @@
+ (async () => {
+     sett.value = await settings;
+     pg_model.value = { code: sett.value.pg_code, firstTime: true };
+-    showPlaygroundDialog.value = pg_model.value.code != "";
++    showPlaygroundDialog.value = !sett.value.workbench && pg_model.value.code != "";
+ })();
+ 
+ let selection = ref<Array<SelectionInfo>>([]);
+@@ -171,7 +173,7 @@
+     <v-divider />
+     <v-spacer></v-spacer>
+     <h5>Extras</h5>
+-    <v-dialog v-model="showPlaygroundDialog" persistent :scrim="false" attach="body">
++    <v-dialog v-if="!sett?.workbench" v-model="showPlaygroundDialog" persistent :scrim="false" attach="body">
+         <template v-slot:activator="{ props }">
+             <v-btn v-bind="props" style="width: 100%">
+                 <v-tooltip activator="parent">Open a python editor and build models directly in the browser!</v-tooltip>
+--- a/frontend/App.vue
++++ b/frontend/App.vue
+@@ -6,7 +6,7 @@
+ import Tools from "./tools/Tools.vue";
+ import Models from "./models/Models.vue";
+ import { VBtn, VLayout, VMain, VToolbarTitle } from "vuetify/lib/components/index.mjs";
+-import { settings } from "./misc/settings";
++import { settings, viewerContext } from "./misc/settings";
+ import { NetworkManager, NetworkUpdateEvent, NetworkUpdateEventModel } from "./misc/network";
+ import { SceneMgr } from "./misc/scene";
+ import { Document } from "@gltf-transform/core";
+@@ -149,7 +149,7 @@
+             <!-- A nice no model loaded alternative to avoid breaking model-viewer-wrapper -->
+             <div v-else style="height: 100%; overflow-y: auto">
+                 <v-toolbar-title class="text-center ma-16 text-h5">No model loaded</v-toolbar-title>
+-                <v-btn @click="() => tools?.openPlayground()" class="mx-auto d-block my-4">
++                <v-btn v-if="!viewerContext.workbench" @click="() => tools?.openPlayground()" class="mx-auto d-block my-4">
+                     <svg-icon :path="mdiScriptTextPlay" type="mdi" />&nbsp; Open playground...
+                 </v-btn>
+                 <v-btn @click="loadDemoModels" class="mx-auto d-block my-4">
+--- a/package.json
++++ b/package.json
+@@ -33,7 +33,7 @@
+     "tanmayo7lock": "^1.0.18",
+     "three": "^0.182.0",
+     "three-mesh-bvh": "^0.9.0",
+-    "three-orientation-gizmo": "https://github.com/jrj2211/three-orientation-gizmo/archive/master.tar.gz",
++    "three-orientation-gizmo": "file:.vendor/gizmo.tar.gz",
+     "vue": "^3.5.13",
+     "vuetify": "^4.0.0"
+   },
+--- a/yarn.lock
++++ b/yarn.lock
+@@ -2717,10 +2717,10 @@
+   resolved "https://registry.yarnpkg.com/three-mesh-bvh/-/three-mesh-bvh-0.9.15.tgz#0e070be254527155b4cc9285277cddaf531d8ef1"
+   integrity sha512-9xdEDkCzFoT8VPFH9DznwFSdbaIEjMvM106Iqq7TJurrIheUKDcdW4prfJTCxryih4XS/UxWs0H3K4MLMRFyOQ==
+ 
+-"three-orientation-gizmo@https://github.com/jrj2211/three-orientation-gizmo/archive/master.tar.gz":
++"three-orientation-gizmo@file:.vendor/gizmo.tar.gz":
+   version "1.1.0"
+-  uid "75e1107d80e70ea8400e4cbe1cc33c19479c9baa"
+-  resolved "https://github.com/jrj2211/three-orientation-gizmo/archive/master.tar.gz#75e1107d80e70ea8400e4cbe1cc33c19479c9baa"
++  uid "e6f2aa5ccaa8f2ffb986b075a62e81d90d4e759e"
++  resolved "file:.vendor/gizmo.tar.gz#e6f2aa5ccaa8f2ffb986b075a62e81d90d4e759e"
+   dependencies:
+     three "^0.125.0"
+ 
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -47,7 +47,7 @@
+     assetsDir: ".", // Support deploying to a subdirectory using relative URLs
+     cssCodeSplit: false, // Small enough to inline
+     chunkSizeWarningLimit: 1024, // KB. Three.js is big. Draco is even bigger but not likely to be used.
+-    sourcemap: true, // For debugging production
++    sourcemap: false, // For debugging production
+     rollupOptions: {
+       external: wantsSmallBuild
+         ? [
+@@ -68,7 +68,7 @@
+   define: {
+     __APP_NAME__: JSON.stringify(name),
+     __APP_VERSION__: JSON.stringify(version),
+-    __APP_GIT_SHA__: JSON.stringify(getGitInfo("git rev-parse HEAD", "unknown")),
++    __APP_GIT_SHA__: JSON.stringify(process.env.YACV_SOURCE_REVISION ?? getGitInfo("git rev-parse HEAD", "unknown")),
+     __APP_GIT_DIRTY__: JSON.stringify(getGitInfo("git diff --quiet || echo dirty", "")),
+     __YACV_SMALL_BUILD__: wantsSmallBuild,
+   },
+--- a/frontend/models/Model.vue
++++ b/frontend/models/Model.vue
+@@ -375,6 +375,10 @@
+           // The back of the material only writes to the stencil buffer the areas
+           // that should be covered by the plane, but does not render anything
+           let backChild = child.clone();
++          child.updateWorldMatrix(true, false);
++          sceneModel.updateWorldMatrix(true, false);
++          const relative = new Matrix4().copy(sceneModel.matrixWorld).invert().multiply(child.matrixWorld);
++          relative.decompose(backChild.position, backChild.quaternion, backChild.scale);
+           backChild.material = child.material.clone();
+           backChild.material.side = BackSide;
+           backChild.material.color = new Color(0.25, 0.25, 0.25)
+--- a/frontend/misc/scene.ts
++++ b/frontend/misc/scene.ts
+@@ -44,14 +44,16 @@
+         let bbMax: number[] = [-1e6, -1e6, -1e6];
+         document.getRoot().listNodes().forEach(node => {
+             if ((node.getExtras()[extrasNameKey] ?? extrasNameValueHelpers) === extrasNameValueHelpers) return;
+-            let transform = new Matrix4(...node.getWorldMatrix());
++            let transform = new Matrix4().fromArray(node.getWorldMatrix());
+             for (let prim of node.getMesh()?.listPrimitives() ?? []) {
+                 let accessor = prim.getAttribute('POSITION');
+                 if (!accessor) continue;
+-                let objMin = new Vector3(...accessor.getMin([0, 0, 0]))
+-                    .applyMatrix4(transform);
+-                let objMax = new Vector3(...accessor.getMax([0, 0, 0]))
+-                    .applyMatrix4(transform);
++                const bounds = new Box3(
++                    new Vector3(...accessor.getMin([0, 0, 0])),
++                    new Vector3(...accessor.getMax([0, 0, 0]))
++                ).applyMatrix4(transform);
++                const objMin = bounds.min;
++                const objMax = bounds.max;
+                 bbMin = bbMin.map((v, i) => Math.min(v, objMin.getComponent(i)));
+                 bbMax = bbMax.map((v, i) => Math.max(v, objMax.getComponent(i)));
+             }

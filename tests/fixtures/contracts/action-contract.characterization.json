@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "purpose": "PR 1 observation baseline; not an action catalog or runtime source of truth",
+  "action_kinds": [
+    "add_burner_source",
+    "add_cloud_monitor",
+    "add_cross_section",
+    "add_ic_region",
+    "add_probe",
+    "add_sprinkler",
+    "add_volume_monitor",
+    "assign_material",
+    "auto_assign_materials",
+    "auto_label_bcs",
+    "build_material_regions",
+    "create_pyrolysis_validation_case",
+    "edit_openscad_geometry",
+    "enable_volume_snapshots",
+    "evaluate_free_burn_gate",
+    "generate_blockmesh",
+    "generate_geometry",
+    "load_ic_defaults",
+    "narrate",
+    "navigate",
+    "pause_solver",
+    "pick_template",
+    "prepare_surface_film",
+    "remove_burner_source",
+    "remove_openscad_module",
+    "remove_probe",
+    "remove_sprinkler",
+    "report_patch_temperature",
+    "resume_solver",
+    "run_solver",
+    "set_blockmesh_dimensions",
+    "set_case_name",
+    "set_colormap",
+    "set_controldict",
+    "set_field",
+    "set_geometry_param",
+    "set_mesh_method",
+    "set_n_procs",
+    "set_openscad_parameters",
+    "set_physics_mesh_plan",
+    "set_solver",
+    "set_viewport_mode",
+    "toggle_flame",
+    "update_probe",
+    "update_sprinkler"
+  ],
+  "action_guide_duplicate_counts": {
+    "add_burner_source": 3,
+    "add_volume_monitor": 2,
+    "update_sprinkler": 2
+  },
+  "known_differences": {
+    "backend_section_missing": [
+      "generate_blockmesh",
+      "remove_probe",
+      "set_blockmesh_dimensions",
+      "update_probe"
+    ],
+    "frontend_node_missing": [
+      "narrate",
+      "navigate",
+      "set_viewport_mode"
+    ]
+  }
+}

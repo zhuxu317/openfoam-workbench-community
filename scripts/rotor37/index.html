@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rotor 37 · OpenFOAM Workbench</title>
+    <link rel="stylesheet" href="demo.css" />
+    <script type="importmap">
+      { "imports": { "three": "./three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <header>
+      <strong><span class="logo">O</span> OpenFOAM Workbench</strong><span id="version"></span>
+      <span class="spacer"></span><span id="state" role="status">读取本机数据</span>
+      <a id="openCase" hidden target="_blank" rel="noopener" class="linkButton" href="workspace">打开算例 ↗</a>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <span class="eyebrow">NASA &nbsp; / &nbsp; 轴流压气机</span>
+          <h1>Rotor 37 <span>单叶道</span></h1>
+        </div>
+        <div class="controls">
+          <button id="follow" type="button" hidden>跟随进度</button>
+          <button id="play" type="button">▶ 逐步回放</button
+          ><button id="next" type="button">下一步 →</button>
+        </div>
+      </div>
+      <div id="review" role="status" hidden></div>
+      <nav id="steps" aria-label="演示阶段"></nav>
+      <section id="layout">
+        <article>
+          <div class="bar">
+            <strong id="viewTitle"></strong><span class="spacer"></span>
+            <button id="fit">复位视角</button>
+          </div>
+          <div id="viewer">
+            <div id="stage"></div>
+            <span id="axis">X 轴向　Y 径向　Z 切向</span><span id="units">mm</span>
+            <div id="charts" hidden></div>
+            <div id="mach" hidden></div>
+          </div>
+          <div id="timeline" hidden>
+            <button id="historyPlay">▶ 回看迭代</button>
+            <input type="range" min="0" value="0" aria-label="查看写出的迭代步" id="seek" />
+            <output id="counter" for="seek"></output>
+          </div>
+          <div id="legend"></div>
+        </article>
+        <aside>
+          <h2 id="heading"></h2>
+          <div id="body"></div>
+          <div id="actions"></div>
+        </aside>
+      </section>
+      <div id="warning" role="alert" hidden></div>
+      <footer>
+        <details>
+          <summary>工况、方法与适用范围</summary>
+          <p>
+            截面来自
+            <a href="https://ntrs.nasa.gov/citations/19780025165" target="_blank" rel="noopener"
+              >NASA TP-1337</a
+            >
+            图 1 和附录 C。选取 7 个径向位置，按英寸换算，曲线插值重建。端部、圆角和尖隙均有近似。36
+            叶片，单通道 10°。沿 +X 进气，绕 +X 右手旋转。叶片、叶顶、轮毂随转，机匣静止。
+          </p>
+          <p>
+            入口总温 288.15 K，总压 101325 Pa。出口静压 120000 Pa 为本次试算选值。OpenFOAM
+            v2606，rhoPimpleFoam，MRF，k–ω
+            SST，理想气体。局部时间步用于稳态迭代，步数不代表物理秒。粗四面体网格没有专用棱柱层，未验证叶顶泄漏、激波或性能曲线。
+          </p>
+          <p>
+            质量流量为单通道有符号通量净和。绝对总压按各面静压、静温、绝对速度和 γ = 1.4
+            计算，按正向质量通量加权，再取出口与入口之比。计算面与试验测站有差异。所有数值仅作流程验证。
+          </p>
+        </details>
+        <span>本机独立演示 · 回放不会重算</span>
+      </footer>
+    </main>
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

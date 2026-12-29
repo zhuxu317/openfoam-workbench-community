@@ -1,0 +1,368 @@
+{
+  "schema_version": 2,
+  "solver_profile": "buoyantPimpleFoam-v2206",
+  "geometry": {
+    "units": "m",
+    "domain_min_m": [
+      0,
+      0,
+      0
+    ],
+    "domain_max_m": [
+      0.6,
+      0.4,
+      0.5
+    ],
+    "boxes": []
+  },
+  "geometry_groups": [],
+  "intent": {
+    "heat_transfer": {
+      "value": true,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "buoyancy": {
+      "value": true,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "combustion": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "pyrolysis": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "droplets": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "surface_film": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "multi_region": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "phase_change": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "free_surface": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "particles": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "moving_boundaries": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "fluid": {
+      "value": "air",
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "time_mode": {
+      "value": "transient",
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "density_assumption": {
+      "value": "variable",
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "predicted_quantities": {
+      "value": [
+        "velocity",
+        "pressure",
+        "temperature"
+      ],
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    }
+  },
+  "boundaries": [
+    {
+      "name": "boundary_xmin",
+      "target": "xmin",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        },
+        "thermal_condition": {
+          "value": "adiabatic",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        }
+      }
+    },
+    {
+      "name": "boundary_xmax",
+      "target": "xmax",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        },
+        "thermal_condition": {
+          "value": "adiabatic",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        }
+      }
+    },
+    {
+      "name": "boundary_ymin",
+      "target": "ymin",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        },
+        "thermal_condition": {
+          "value": "adiabatic",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        }
+      }
+    },
+    {
+      "name": "boundary_ymax",
+      "target": "ymax",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        },
+        "thermal_condition": {
+          "value": "adiabatic",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        }
+      }
+    },
+    {
+      "name": "boundary_zmin",
+      "target": "zmin",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        },
+        "thermal_condition": {
+          "value": "fixed_temperature",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        },
+        "temperature": {
+          "value": 323,
+          "unit": "K",
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        }
+      }
+    },
+    {
+      "name": "boundary_zmax",
+      "target": "zmax",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        },
+        "thermal_condition": {
+          "value": "adiabatic",
+          "unit": null,
+          "status": "example",
+          "source": "Properties acceptance: heated laminar air box"
+        }
+      }
+    }
+  ],
+  "materials": [],
+  "ignitors": [],
+  "sprinklers": [],
+  "monitors": [],
+  "surface_film": null,
+  "parameters": {
+    "initial_velocity": {
+      "value": [
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "initial_pressure": {
+      "value": 101325,
+      "unit": "Pa",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "initial_temperature": {
+      "value": 293,
+      "unit": "K",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "end_time": {
+      "value": 0.002,
+      "unit": "s",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "delta_t": {
+      "value": 0.001,
+      "unit": "s",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "write_interval": {
+      "value": 0.001,
+      "unit": "s",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "turbulence_model": {
+      "value": "laminar",
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "mesh_cells": {
+      "value": [
+        10,
+        4,
+        4
+      ],
+      "unit": "1",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "gravity": {
+      "value": [
+        0,
+        0,
+        -9.81
+      ],
+      "unit": "m/s2",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "reference_height": {
+      "value": 0,
+      "unit": "m",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "reference_pressure": {
+      "value": 101325,
+      "unit": "Pa",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "reference_cell": {
+      "value": 0,
+      "unit": "1",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "molecular_weight": {
+      "value": 28.97,
+      "unit": "kg/kmol",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "specific_heat_cp": {
+      "value": 1005,
+      "unit": "J/(kg K)",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "formation_enthalpy": {
+      "value": 0,
+      "unit": "J/kg",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "dynamic_viscosity": {
+      "value": 0.0000181,
+      "unit": "Pa s",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "prandtl_number": {
+      "value": 0.71,
+      "unit": "1",
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "radiation_model": {
+      "value": "none",
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    },
+    "thermodynamic_model": {
+      "value": "perfect_gas_constant_cp",
+      "unit": null,
+      "status": "example",
+      "source": "Properties acceptance: heated laminar air box"
+    }
+  },
+  "notes": [
+    "Closed heated-bottom air box. Short startup checks do not establish natural-convection convergence or heat-transfer accuracy."
+  ],
+  "editor_origin": "manual_box_v1"
+}

@@ -1,0 +1,26 @@
+digraph target_system {
+  graph [rankdir=LR, label="Target semantic Action resolution", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded", fontname="Arial"];
+  edge [fontname="Arial"];
+
+  semantic [label="Version-independent\nSemantic Action"];
+  catalog [label="ACTION_CATALOG\nimplemented", style="rounded,filled", fillcolor="#d9ead3"];
+  requirements [label="Required capabilities\nimplemented"];
+  profile [label="Selected Solver or Geometry\ncapability profile\nimplemented"];
+  adapter [label="Version adapter / executor\nplanned", style="rounded,dashed"];
+  explicit [label="Explicit frontend/backend handler\nimplemented"];
+  result [label="Validated UI or Case effect"];
+  topology [label="CAD preview/apply gate\nimplemented", style="rounded,filled", fillcolor="#fff2cc"];
+  error [label="Structured unsupported / missing error", shape=note, color="#a61c00"];
+
+  semantic -> catalog;
+  catalog -> requirements;
+  requirements -> profile [label="resolve"];
+  profile -> error [label="missing"];
+  profile -> adapter [label="future version mapping", style=dashed];
+  catalog -> explicit [label="current handler key"];
+  explicit -> topology [label="topology action"];
+  topology -> result [label="preview accepted"];
+  explicit -> result [label="non-topology action"];
+  adapter -> explicit [label="future", style=dashed];
+}

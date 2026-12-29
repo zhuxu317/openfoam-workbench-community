@@ -1,0 +1,4600 @@
+{
+  "geometry": {
+    "success": true,
+    "case_path": "",
+    "case_name": "",
+    "mesh_kind": "geometry-only",
+    "mesh_path": "",
+    "nodes": 0,
+    "tets": 0,
+    "patches": [],
+    "domain": [
+      1268.164245605469,
+      1003.768371582031,
+      97.0
+    ],
+    "params": {
+      "source": "openscad",
+      "modules": [
+        {
+          "name": "CampusBuildings",
+          "label": "Campus buildings",
+          "role": "Solid"
+        },
+        {
+          "name": "Ground_GeneralLand",
+          "label": "General land",
+          "role": "Solid"
+        },
+        {
+          "name": "Ground_Hardscape",
+          "label": "Hardscape",
+          "role": "Solid"
+        },
+        {
+          "name": "Ground_Green",
+          "label": "Green space",
+          "role": "Solid"
+        },
+        {
+          "name": "Ground_Water",
+          "label": "Water",
+          "role": "Solid"
+        }
+      ],
+      "mesh_pending": true,
+      "geometry_parameters": [],
+      "domain_bounds": {
+        "min": [
+          -621.380126953125,
+          -483.70037841796875,
+          -2.0
+        ],
+        "max": [
+          646.7841186523438,
+          520.0679931640625,
+          95.0
+        ]
+      },
+      "domain_bounds_mode": "fixed",
+      "dimension_evidence": [
+        {
+          "id": "OSM_1078577879:height",
+          "entity_name": "OSM 1078577879",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1078577879",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1078577880:height",
+          "entity_name": "OSM 1078577880",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1078577880",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1078577881:height",
+          "entity_name": "OSM 1078577881",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1078577881",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1078577882:height",
+          "entity_name": "OSM 1078577882",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1078577882",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1078577883:height",
+          "entity_name": "OSM 1078577883",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0
+              ],
+              "donor_osm_ids": [
+                "890211495"
+              ],
+              "donor_range_m": [
+                3.0,
+                3.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1078577884:height",
+          "entity_name": "OSM 1078577884",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1078577884",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1182526276:height",
+          "entity_name": "OSM 1182526276",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1182526276",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1182527682:height",
+          "entity_name": "Nave desportiva da UA",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1182527682",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1222182037:height",
+          "entity_name": "OSM 1222182037",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                6.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "962976708",
+                "1349881036",
+                "1349881018",
+                "702261937",
+                "1349881017"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1282212229:height",
+          "entity_name": "OSM 1282212229",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1282212229",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1282212232:height",
+          "entity_name": "OSM 1282212232",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1282212232",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1282212247:height",
+          "entity_name": "OSM 1282212247",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                3.0,
+                6.0
+              ],
+              "donor_osm_ids": [
+                "1282212264",
+                "1282212265",
+                "1349881036",
+                "962976708",
+                "1498247280"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1282212264:height",
+          "entity_name": "OSM 1282212264",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1282212264",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1282212265:height",
+          "entity_name": "OSM 1282212265",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1282212265",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1282212312:height",
+          "entity_name": "OSM 1282212312",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                3.0,
+                6.0
+              ],
+              "donor_osm_ids": [
+                "1282212264",
+                "1282212265",
+                "1349881036",
+                "962976708",
+                "1498247280"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1282212422:height",
+          "entity_name": "OSM 1282212422",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1282212422",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1282212431:height",
+          "entity_name": "OSM 1282212431",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1282212431",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1282212432:height",
+          "entity_name": "OSM 1282212432",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1282212432",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1282212444:height",
+          "entity_name": "OSM 1282212444",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1282212444",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1282212445:height",
+          "entity_name": "OSM 1282212445",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1282212445",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1282212453:height",
+          "entity_name": "OSM 1282212453",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1282212453",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1282212456:height",
+          "entity_name": "OSM 1282212456",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1282212456",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1349880942:height",
+          "entity_name": "OSM 1349880942",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                12.0,
+                6.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1282212265",
+                "1282212264",
+                "506437297",
+                "1498247280",
+                "1349881036"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1349880950:height",
+          "entity_name": "OSM 1349880950",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1349880950",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1349880951:height",
+          "entity_name": "OSM 1349880951",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                12.0,
+                6.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1282212265",
+                "1282212264",
+                "506437297",
+                "1498247280",
+                "1349881036"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1349880952:height",
+          "entity_name": "OSM 1349880952",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                12.0,
+                6.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1282212265",
+                "1282212264",
+                "506437297",
+                "1498247280",
+                "495734458"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1349880995:height",
+          "entity_name": "OSM 1349880995",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1349880995",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1349881017:height",
+          "entity_name": "OSM 1349881017",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1349881017",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1349881018:height",
+          "entity_name": "OSM 1349881018",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1349881018",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1349881030:height",
+          "entity_name": "OSM 1349881030",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                3.0,
+                6.0
+              ],
+              "donor_osm_ids": [
+                "1349881036",
+                "962976708",
+                "1282212264",
+                "1282212265",
+                "1498247280"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1349881036:height",
+          "entity_name": "OSM 1349881036",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1349881036",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1349881037:height",
+          "entity_name": "OSM 1349881037",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1349881037",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_1352438006:height",
+          "entity_name": "OSM 1352438006",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/1352438006",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_141793995:height",
+          "entity_name": "Departamento de Biologia - Herbário e Laboratórios",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                12.0,
+                3.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "145482891",
+                "145631188",
+                "243186671",
+                "145478316",
+                "145483194"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1419419584:height",
+          "entity_name": "OSM 1419419584",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                3.0,
+                6.0
+              ],
+              "donor_osm_ids": [
+                "962976708",
+                "1349881036",
+                "1282212264",
+                "1282212265",
+                "1498247280"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_142696009:height",
+          "entity_name": "Centro Comunitário de Fé e Cultura",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                6.0,
+                12.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1282212265",
+                "1282212264",
+                "1498247280",
+                "506437297",
+                "1349881036"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_142696012:height",
+          "entity_name": "Centro Comunitário de Fé e Cultura",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                6.0,
+                12.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1282212265",
+                "1282212264",
+                "1498247280",
+                "506437297",
+                "1349881036"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145459276:height",
+          "entity_name": "Departamento de Ciências Sociais Políticas e Território",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/145459276",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145477045:height",
+          "entity_name": "Departamento de Matemática",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/145477045",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145477175:height",
+          "entity_name": "Serviço de Tecnologias de Informação e Comunicação",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/145477175",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145478314:height",
+          "entity_name": "Cifop",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/145478314",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145478316:height",
+          "entity_name": "Mediateca da Universidade de Aveiro",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/145478316",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145481854:height",
+          "entity_name": "Residências Universitárias",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0
+              ],
+              "donor_osm_ids": [
+                "538527673"
+              ],
+              "donor_range_m": [
+                12.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145482742:height",
+          "entity_name": "Departamento de Biologia",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                12.0,
+                3.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "145482891",
+                "145631188",
+                "243186671",
+                "145478316",
+                "145483194"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145482890:height",
+          "entity_name": "Anfiteatros do Departamento de Electrónica e Telecomunicações",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                12.0,
+                9.0,
+                9.0,
+                6.0
+              ],
+              "donor_osm_ids": [
+                "145482891",
+                "145631188",
+                "145478316",
+                "145483194",
+                "145478314"
+              ],
+              "donor_range_m": [
+                6.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145482891:height",
+          "entity_name": "Departamento de Eletrónica, Telecomunicações e Informática",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/145482891",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145483194:height",
+          "entity_name": "Departamento de Educação e Psicologia",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/145483194",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145631186:height",
+          "entity_name": "Centro de Estudos de Ambiente e do Mar",
+          "parameter": "height",
+          "value": 15.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/145631186",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145631187:height",
+          "entity_name": "Departamento de Línguas e Culturas",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                15.0,
+                3.0,
+                9.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "145631186",
+                "243186671",
+                "145482891",
+                "145631188",
+                "145478316"
+              ],
+              "donor_range_m": [
+                3.0,
+                15.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145631188:height",
+          "entity_name": "Departamento de Ambiente e Ordenamento",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/145631188",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145634788:height",
+          "entity_name": "OSM 145634788",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                9.0,
+                9.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "179278976",
+                "179278974",
+                "179278969",
+                "179278979",
+                "240512026"
+              ],
+              "donor_range_m": [
+                9.0,
+                9.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145634793:height",
+          "entity_name": "Pavilhão Aristides Hall",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                9.0,
+                9.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "179278976",
+                "179278974",
+                "179278969",
+                "240512026",
+                "179278979"
+              ],
+              "donor_range_m": [
+                9.0,
+                9.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145636264:height",
+          "entity_name": "Centro de Infância Arte e Qualidade",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                9.0,
+                9.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "179278979",
+                "179278969",
+                "179278974",
+                "179278980",
+                "179278976"
+              ],
+              "donor_range_m": [
+                9.0,
+                9.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145636267:height",
+          "entity_name": "Residência Universitária - Universidade de Aveiro",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0
+              ],
+              "donor_osm_ids": [
+                "538527673"
+              ],
+              "donor_range_m": [
+                12.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_145636274:height",
+          "entity_name": "Restaurante Universitário / Snack-bar",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1282212264",
+                "1282212265",
+                "1349881036",
+                "962976708",
+                "495734458"
+              ],
+              "donor_range_m": [
+                3.0,
+                3.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1468986196:height",
+          "entity_name": "OSM 1468986196",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                3.0,
+                6.0
+              ],
+              "donor_osm_ids": [
+                "1282212264",
+                "1282212265",
+                "1349881036",
+                "962976708",
+                "1498247280"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1498247280:height",
+          "entity_name": "Instituto de Telecomunicações (IT)",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_reported_height_not_survey_verified",
+          "source": "https://www.openstreetmap.org/way/1498247280",
+          "details": {
+            "conversion": null,
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1500170534:height",
+          "entity_name": "Lavadouro",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1500170534",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1500272390:height",
+          "entity_name": "OSM 1500272390",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1500272390",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1500272391:height",
+          "entity_name": "OSM 1500272391",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1500272391",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501316239:height",
+          "entity_name": "OSM 1501316239",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501316239",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501316240:height",
+          "entity_name": "OSM 1501316240",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501316240",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501316241:height",
+          "entity_name": "OSM 1501316241",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501316241",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501316242:height",
+          "entity_name": "OSM 1501316242",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501316242",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501316243:height",
+          "entity_name": "OSM 1501316243",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501316243",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501316244:height",
+          "entity_name": "OSM 1501316244",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501316244",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501316245:height",
+          "entity_name": "OSM 1501316245",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501316245",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501316246:height",
+          "entity_name": "OSM 1501316246",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501316246",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501316247:height",
+          "entity_name": "OSM 1501316247",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501316247",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501316248:height",
+          "entity_name": "OSM 1501316248",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501316248",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501377959:height",
+          "entity_name": "OSM 1501377959",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501377959",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501377960:height",
+          "entity_name": "OSM 1501377960",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501377960",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501383225:height",
+          "entity_name": "OSM 1501383225",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501383225",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501383226:height",
+          "entity_name": "OSM 1501383226",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501383226",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501383227:height",
+          "entity_name": "OSM 1501383227",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501383227",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501383228:height",
+          "entity_name": "OSM 1501383228",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501383228",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501384247:height",
+          "entity_name": "OSM 1501384247",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501384247",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501384248:height",
+          "entity_name": "OSM 1501384248",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501384248",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501384249:height",
+          "entity_name": "OSM 1501384249",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501384249",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501384250:height",
+          "entity_name": "OSM 1501384250",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501384250",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501385245:height",
+          "entity_name": "OSM 1501385245",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501385245",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501385246:height",
+          "entity_name": "OSM 1501385246",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501385246",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501388642:height",
+          "entity_name": "OSM 1501388642",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501388642",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501388643:height",
+          "entity_name": "OSM 1501388643",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501388643",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501388644:height",
+          "entity_name": "OSM 1501388644",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501388644",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501461727:height",
+          "entity_name": "OSM 1501461727",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501461727",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501461728:height",
+          "entity_name": "OSM 1501461728",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501461728",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501461729:height",
+          "entity_name": "OSM 1501461729",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501461729",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501461730:height",
+          "entity_name": "OSM 1501461730",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501461730",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501461731:height",
+          "entity_name": "OSM 1501461731",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501461731",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501461732:height",
+          "entity_name": "OSM 1501461732",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501461732",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501461733:height",
+          "entity_name": "OSM 1501461733",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501461733",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1501461906:height",
+          "entity_name": "OSM 1501461906",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/1501461906",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_1537779617:height",
+          "entity_name": "OSM 1537779617",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                6.0,
+                6.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1501461906",
+                "1078577884",
+                "1501461731",
+                "1501461732",
+                "1501461733"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_176510343:height",
+          "entity_name": "Departamento de Economia, Gestão, Engenharia Industrial e Turismo",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/176510343",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_176510344:height",
+          "entity_name": "Edifício Central e da Reitoria",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/176510344",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_179278968:height",
+          "entity_name": "Bar do Departamento de Engenharia Mecânica",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                9.0,
+                9.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "179278972",
+                "179278970",
+                "145459276",
+                "179278971",
+                "145477045"
+              ],
+              "donor_range_m": [
+                9.0,
+                9.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_179278969:height",
+          "entity_name": "Complexo de Laboratórios Tecnológicos",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/179278969",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_179278970:height",
+          "entity_name": "Departamento de Engenharia Mecânica",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/179278970",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_179278971:height",
+          "entity_name": "Departamento de Geociências",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/179278971",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_179278972:height",
+          "entity_name": "Departamento de Engenharia Civil",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/179278972",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_179278974:height",
+          "entity_name": "Departamento de Química da Universidade de Aveiro",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/179278974",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_179278976:height",
+          "entity_name": "Complexo Pedagógico",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/179278976",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_179278979:height",
+          "entity_name": "Departamento de Física",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/179278979",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_179278980:height",
+          "entity_name": "Complexo Interdisciplinar de Ciências Físicas Aplicadas à Nanotecnologia e à Oceanografia",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/179278980",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_179279842:height",
+          "entity_name": "Instituto de Engenharia Eletrónica e Telemática de Aveiro",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                12.0,
+                9.0,
+                9.0,
+                6.0
+              ],
+              "donor_osm_ids": [
+                "145482891",
+                "145631188",
+                "145478316",
+                "145483194",
+                "145478314"
+              ],
+              "donor_range_m": [
+                6.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_182767930:height",
+          "entity_name": "Instituto da Juventude",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1500170534"
+              ],
+              "donor_range_m": [
+                3.0,
+                3.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_240512026:height",
+          "entity_name": "Departamento de Comunicação e Arte",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/240512026",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_243186671:height",
+          "entity_name": "Comunicações Óticas, Comunicações Rádio e Robótica",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/243186671",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_288508522:height",
+          "entity_name": "Residências Universitárias",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0
+              ],
+              "donor_osm_ids": [
+                "538527673"
+              ],
+              "donor_range_m": [
+                12.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_288796630:height",
+          "entity_name": "OSM 288796630",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                6.0,
+                3.0,
+                6.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1078577881",
+                "1078577880",
+                "890229755",
+                "1078577884",
+                "1078577879"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_288888892:height",
+          "entity_name": "OSM 288888892",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                6.0,
+                3.0,
+                3.0,
+                12.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "507429301",
+                "962976708",
+                "1349881036",
+                "538527673",
+                "1349881017"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_294806149:height",
+          "entity_name": "OSM 294806149",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                6.0,
+                9.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "538527673",
+                "1182527682",
+                "179278976",
+                "179278974",
+                "179278969"
+              ],
+              "donor_range_m": [
+                6.0,
+                12.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_294841299:height",
+          "entity_name": "OSM 294841299",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1500272390",
+                "1501385245"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_353906979:height",
+          "entity_name": "OSM 353906979",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                6.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1500170534",
+                "1501316242",
+                "1501316243",
+                "1501316239",
+                "1501316244"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_421972470:height",
+          "entity_name": "Fotossíntese",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                6.0,
+                9.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "145483194",
+                "145478314",
+                "145478316",
+                "176510344",
+                "145477045"
+              ],
+              "donor_range_m": [
+                6.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_486673698:height",
+          "entity_name": "OSM 486673698",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                6.0,
+                12.0,
+                9.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1182527682",
+                "538527673",
+                "179278976",
+                "179278974",
+                "240512026"
+              ],
+              "donor_range_m": [
+                6.0,
+                12.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_494422383:height",
+          "entity_name": "McDonald's",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "962976708",
+                "1349881036",
+                "1282212264",
+                "1282212265",
+                "495734458"
+              ],
+              "donor_range_m": [
+                3.0,
+                3.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_495734458:height",
+          "entity_name": "Rui Couto",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/495734458",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_495734459:height",
+          "entity_name": "OSM 495734459",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/495734459",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_495734460:height",
+          "entity_name": "OSM 495734460",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/495734460",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_506392657:height",
+          "entity_name": "OSM 506392657",
+          "parameter": "height",
+          "value": 4.5,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                6.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "890229759",
+                "1501388644"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_506423018:height",
+          "entity_name": "OSM 506423018",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                9.0,
+                9.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "179278969",
+                "179278979",
+                "179278974",
+                "179278980",
+                "176510343"
+              ],
+              "donor_range_m": [
+                9.0,
+                9.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_506423019:height",
+          "entity_name": "OSM 506423019",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/506423019",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        },
+        {
+          "id": "OSM_506423049:height",
+          "entity_name": "Depósito de Água",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/506423049",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "elevated_tank_and_supports_not_a_ground_extrusion"
+          }
+        },
+        {
+          "id": "OSM_506437295:height",
+          "entity_name": "Complexo das Ciências da Comunicação e Imagem",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/506437295",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_506437297:height",
+          "entity_name": "Biblioteca da Universidade de Aveiro",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "official_levels_derived",
+          "source": "https://api-portal.ua.pt/api/v1/file/76788",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_507407985:height",
+          "entity_name": "OSM 507407985",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                6.0,
+                12.0
+              ],
+              "donor_osm_ids": [
+                "1349880950",
+                "1282212265",
+                "1282212264",
+                "145478314",
+                "176510344"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_507407996:height",
+          "entity_name": "OSM 507407996",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1282212265",
+                "1282212264",
+                "507429302",
+                "1282212229",
+                "1349880950"
+              ],
+              "donor_range_m": [
+                3.0,
+                3.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_507429300:height",
+          "entity_name": "Pavilhão E",
+          "parameter": "height",
+          "value": 4.5,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                6.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "507429301",
+                "507429302"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_507429301:height",
+          "entity_name": "Pavilhão Principal",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/507429301",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_507429302:height",
+          "entity_name": "Pavilhão Gimnodesportivo",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/507429302",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538527665:height",
+          "entity_name": "Bloco 1",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1500272390",
+                "1501461906",
+                "1500272391",
+                "890225067"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538527666:height",
+          "entity_name": "Bloco 3",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1500272390",
+                "1501461906",
+                "1500272391",
+                "890225067"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538527667:height",
+          "entity_name": "Bloco 5",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272390",
+                "1500272391",
+                "890225067"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538527668:height",
+          "entity_name": "Bloco 7",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272390",
+                "1500272391",
+                "890225067"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538527669:height",
+          "entity_name": "Bloco 2",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1500272390",
+                "1501461906",
+                "1500272391",
+                "890225067"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538527670:height",
+          "entity_name": "Bloco 4",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272390",
+                "1500272391",
+                "890225067"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538527673:height",
+          "entity_name": "Residência de Santiago",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/538527673",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538527674:height",
+          "entity_name": "Bloco 1",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272390",
+                "1500272391",
+                "890225067"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702508:height",
+          "entity_name": "Bloco 9",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1500272390",
+                "1501385245"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702513:height",
+          "entity_name": "Bloco 17",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1500272390",
+                "1501385245"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702521:height",
+          "entity_name": "Bloco 25",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                12.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1500272390"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702531:height",
+          "entity_name": "Bloco 13",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1500272390",
+                "1501385245"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702536:height",
+          "entity_name": "Bloco 21",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1500272390",
+                "1501385245"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702562:height",
+          "entity_name": "Bloco 33",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1501385246"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702566:height",
+          "entity_name": "Bloco 35",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1501385246"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702569:height",
+          "entity_name": "Bloco 39",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1501385246"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702579:height",
+          "entity_name": "Bloco 31",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1501385246"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702582:height",
+          "entity_name": "Bloco 29",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1501385246"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702585:height",
+          "entity_name": "Bloco 27",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1501385246"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_538702597:height",
+          "entity_name": "Bloco 2",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1501385246"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_541359027:height",
+          "entity_name": "OSM 541359027",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/541359027",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_541359028:height",
+          "entity_name": "OSM 541359028",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/541359028",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_615272477:height",
+          "entity_name": "OSM 615272477",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                12.0,
+                6.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "495734458",
+                "506437297",
+                "1498247280",
+                "1282212265",
+                "1282212264"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_615272479:height",
+          "entity_name": "OSM 615272479",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                6.0,
+                6.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1501316242",
+                "891035081",
+                "1501316239",
+                "1501316243",
+                "1500170534"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_615272480:height",
+          "entity_name": "OSM 615272480",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                12.0,
+                6.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "495734458",
+                "506437297",
+                "1498247280",
+                "1282212265",
+                "1282212264"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_615272481:height",
+          "entity_name": "OSM 615272481",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                12.0,
+                6.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "495734458",
+                "506437297",
+                "1498247280",
+                "1282212265",
+                "1282212264"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_615272482:height",
+          "entity_name": "Monte Sal",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                12.0,
+                6.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "495734458",
+                "506437297",
+                "1498247280",
+                "1282212265",
+                "1282212264"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_615272502:height",
+          "entity_name": "OSM 615272502",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                9.0,
+                6.0,
+                12.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "506437297",
+                "890211168",
+                "891035081",
+                "890225066",
+                "890211495"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_615272503:height",
+          "entity_name": "OSM 615272503",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                9.0,
+                6.0,
+                12.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "506437297",
+                "890211168",
+                "891035081",
+                "890225066",
+                "890211495"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_652293975:height",
+          "entity_name": "Cantina de Santiago",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                9.0,
+                9.0,
+                9.0,
+                9.0,
+                6.0
+              ],
+              "donor_osm_ids": [
+                "145477175",
+                "145477045",
+                "145459276",
+                "145483194",
+                "145478314"
+              ],
+              "donor_range_m": [
+                6.0,
+                9.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_652293976:height",
+          "entity_name": "OSM 652293976",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1501385246"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_652293977:height",
+          "entity_name": "OSM 652293977",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1501385246"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_652293978:height",
+          "entity_name": "OSM 652293978",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                9.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1501385245",
+                "1501385246"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_652293979:height",
+          "entity_name": "OSM 652293979",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                12.0,
+                12.0,
+                12.0,
+                12.0,
+                9.0
+              ],
+              "donor_osm_ids": [
+                "1078577882",
+                "1501461906",
+                "1500272391",
+                "1500272390",
+                "1501385245"
+              ],
+              "donor_range_m": [
+                9.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_702242400:height",
+          "entity_name": "OSM 702242400",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                3.0,
+                6.0
+              ],
+              "donor_osm_ids": [
+                "962976708",
+                "1349881036",
+                "1349881018",
+                "1349881017",
+                "702261937"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "nearest_observed_median_fallback",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_702261934:height",
+          "entity_name": "OSM 702261934",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/702261934",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_702261935:height",
+          "entity_name": "OSM 702261935",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/702261935",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_702261936:height",
+          "entity_name": "OSM 702261936",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/702261936",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_702261937:height",
+          "entity_name": "OSM 702261937",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/702261937",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_702261938:height",
+          "entity_name": "OSM 702261938",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/702261938",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890211168:height",
+          "entity_name": "OSM 890211168",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890211168",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890211169:height",
+          "entity_name": "OSM 890211169",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                6.0,
+                3.0,
+                6.0,
+                6.0
+              ],
+              "donor_osm_ids": [
+                "890229751",
+                "891035081",
+                "890229755",
+                "891035082",
+                "891035083"
+              ],
+              "donor_range_m": [
+                3.0,
+                6.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890211495:height",
+          "entity_name": "OSM 890211495",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890211495",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890225066:height",
+          "entity_name": "OSM 890225066",
+          "parameter": "height",
+          "value": 12.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890225066",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890225067:height",
+          "entity_name": "OSM 890225067",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890225067",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890229751:height",
+          "entity_name": "OSM 890229751",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890229751",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890229753:height",
+          "entity_name": "OSM 890229753",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890229753",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890229754:height",
+          "entity_name": "OSM 890229754",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890229754",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890229755:height",
+          "entity_name": "OSM 890229755",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890229755",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890229758:height",
+          "entity_name": "OSM 890229758",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890229758",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890229759:height",
+          "entity_name": "OSM 890229759",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890229759",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890229765:height",
+          "entity_name": "OSM 890229765",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890229765",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_890229766:height",
+          "entity_name": "OSM 890229766",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/890229766",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_891035081:height",
+          "entity_name": "OSM 891035081",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/891035081",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_891035082:height",
+          "entity_name": "OSM 891035082",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/891035082",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_891035083:height",
+          "entity_name": "OSM 891035083",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/891035083",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_891035084:height",
+          "entity_name": "OSM 891035084",
+          "parameter": "height",
+          "value": 9.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/891035084",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_891035085:height",
+          "entity_name": "OSM 891035085",
+          "parameter": "height",
+          "value": 6.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/891035085",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_959729191:height",
+          "entity_name": "OSM 959729191",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "1349881017",
+                "1349881018",
+                "1349880950"
+              ],
+              "donor_range_m": [
+                3.0,
+                3.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_962976708:height",
+          "entity_name": "OSM 962976708",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "osm_levels_derived",
+          "source": "https://www.openstreetmap.org/way/962976708",
+          "details": {
+            "conversion": {
+              "status": "illustrative_conversion_not_measured",
+              "storey_height_m": 3.0
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_962977473:height",
+          "entity_name": "Repsol - Sprint Lavagem",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                12.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "495734458",
+                "1282212264",
+                "1282212265",
+                "506437297",
+                "1349881036"
+              ],
+              "donor_range_m": [
+                3.0,
+                12.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_962977477:height",
+          "entity_name": "Repsol",
+          "parameter": "height",
+          "value": 3.0,
+          "unit": "m",
+          "status": "illustrative_estimate",
+          "source": "height-policy.json",
+          "details": {
+            "conversion": {
+              "confidence": "low",
+              "donor_heights_m": [
+                3.0,
+                3.0,
+                3.0,
+                3.0,
+                3.0
+              ],
+              "donor_osm_ids": [
+                "495734458",
+                "1282212264",
+                "1282212265",
+                "1349881036",
+                "962976708"
+              ],
+              "donor_range_m": [
+                3.0,
+                3.0
+              ],
+              "method": "same_type_nearest_median",
+              "range_is_not_confidence_interval": true,
+              "status": "illustrative_user_approved_not_measured"
+            },
+            "excluded_reason": null
+          }
+        },
+        {
+          "id": "OSM_962977478:height",
+          "entity_name": "OSM 962977478",
+          "parameter": "height",
+          "value": null,
+          "unit": "m",
+          "status": "excluded",
+          "source": "https://www.openstreetmap.org/way/962977478",
+          "details": {
+            "conversion": null,
+            "excluded_reason": "non_enclosed_structure_requires_separate_geometry"
+          }
+        }
+      ]
+    }
+  }
+}

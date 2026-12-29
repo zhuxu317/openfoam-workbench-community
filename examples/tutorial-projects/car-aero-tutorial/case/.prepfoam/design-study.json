@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "design_variables": [
+    {
+      "name": "source.body_length",
+      "label": "Body length",
+      "unit": "m",
+      "min": 4.2,
+      "max": 4.8,
+      "step": 0.1
+    },
+    {
+      "name": "source.cabin_height",
+      "label": "Cabin height",
+      "unit": "m",
+      "min": 0.5,
+      "max": 0.8,
+      "step": 0.05
+    }
+  ],
+  "objectives": [
+    {
+      "name": "Cd",
+      "goal": "minimize",
+      "status": "not_computed"
+    }
+  ],
+  "execution": "manual_variants_only"
+}

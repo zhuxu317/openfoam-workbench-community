@@ -1,0 +1,92 @@
+{
+  "units": "m",
+  "tolerance": 0.04,
+  "operations": [
+    {
+      "type": "box",
+      "id": "wind_tunnel",
+      "origin": [
+        -8,
+        -4,
+        0
+      ],
+      "size": [
+        16,
+        8,
+        3
+      ]
+    },
+    {
+      "type": "box",
+      "id": "chassis",
+      "origin": [
+        0,
+        -0.9,
+        0.25
+      ],
+      "size": [
+        4.5,
+        1.8,
+        0.65
+      ]
+    },
+    {
+      "type": "cut",
+      "id": "fluid_after_chassis",
+      "operands": [
+        "wind_tunnel",
+        "chassis"
+      ]
+    },
+    {
+      "type": "box",
+      "id": "cabin",
+      "origin": [
+        1.0,
+        -0.65,
+        0.9
+      ],
+      "size": [
+        2.0,
+        1.3,
+        0.8
+      ]
+    },
+    {
+      "type": "cut",
+      "id": "fluid_after_cabin",
+      "operands": [
+        "fluid_after_chassis",
+        "cabin"
+      ]
+    },
+    {
+      "type": "box",
+      "id": "nose",
+      "origin": [
+        3.2,
+        -0.75,
+        0.9
+      ],
+      "size": [
+        1.1,
+        1.5,
+        0.25
+      ]
+    },
+    {
+      "type": "cut",
+      "id": "fluid_domain",
+      "operands": [
+        "fluid_after_cabin",
+        "nose"
+      ]
+    }
+  ],
+  "patches": {},
+  "groups": {
+    "walls": "wall",
+    "inlet": "inlet",
+    "outlet": "outlet"
+  }
+}

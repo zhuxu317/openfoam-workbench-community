@@ -1,0 +1,10 @@
+{
+  "units": "m",
+  "tolerance": 0.03,
+  "operations": [
+    {"type": "box", "id": "inlet_channel", "origin": [0, 0.5, 0], "size": [1, 1, 0.2]},
+    {"type": "box", "id": "expanded_channel", "origin": [1, 0, 0], "size": [4, 2, 0.2]},
+    {"type": "union", "id": "fluid_domain", "operands": ["inlet_channel", "expanded_channel"]}
+  ],
+  "patches": {}
+}

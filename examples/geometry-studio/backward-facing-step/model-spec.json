@@ -1,0 +1,10 @@
+{
+  "units": "m",
+  "tolerance": 0.04,
+  "operations": [
+    {"type": "box", "id": "channel", "origin": [0, 0, 0], "size": [6, 2, 0.2]},
+    {"type": "box", "id": "step_block", "origin": [0, 1, 0], "size": [1.5, 1, 0.2]},
+    {"type": "cut", "id": "fluid_domain", "operands": ["channel", "step_block"]}
+  ],
+  "patches": {}
+}

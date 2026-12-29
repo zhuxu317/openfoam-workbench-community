@@ -1,0 +1,7 @@
+{
+  "fixture_id": "rack-case",
+  "source_basename": "rack_case",
+  "harness_id": "rack-fire-engineering",
+  "solver_profile": "fm-firefoam-v2306",
+  "application": "fireFoam"
+}

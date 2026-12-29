@@ -1,0 +1,10 @@
+{
+  "units": "m",
+  "tolerance": 0.05,
+  "operations": [
+    {"type": "box", "id": "wind_tunnel", "origin": [0, 0, 0], "size": [8, 3, 3]},
+    {"type": "sphere", "id": "sphere", "origin": [2.5, 1.5, 1.5], "radius": 0.5},
+    {"type": "cut", "id": "fluid_domain", "operands": ["wind_tunnel", "sphere"]}
+  ],
+  "patches": {}
+}

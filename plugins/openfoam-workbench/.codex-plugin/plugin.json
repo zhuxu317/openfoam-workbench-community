@@ -1,0 +1,25 @@
+{
+  "name": "openfoam-workbench",
+  "version": "0.12.7",
+  "description": "Bring exact OpenFOAM Workbench references into a Codex conversation to inspect or update the selected Case.",
+  "author": {
+    "name": "OpenFOAM Workbench contributors"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "OpenFOAM Workbench",
+    "shortDescription": "Inspect and edit the Workbench target you reference in Codex.",
+    "longDescription": "Right-click an engineering item in Workbench to reference it in Codex. Resolve the exact Case, selected target and input revision, then inspect saved inputs or make a supported change from the conversation.",
+    "developerName": "OpenFOAM Workbench contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "/openfoam",
+      "Read my Workbench reference and explain the saved configuration.",
+      "Preview the change I requested for the referenced Workbench item."
+    ]
+  }
+}

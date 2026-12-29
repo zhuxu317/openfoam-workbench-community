@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="448" viewBox="0 0 320 320" role="img">
+<title>Pool fire with roof and probes · schematic</title>
+<defs>
+ <pattern id="dots" x="4" y="4" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#b3cadd"/></pattern>
+ <linearGradient id="air" x2="0" y2="1"><stop stop-color="#d7f4f6"/><stop offset="1" stop-color="#9cd0df"/></linearGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#ebf6fc"/><stop offset="1" stop-color="#93bade"/></linearGradient>
+ <linearGradient id="heat" x2="0" y2="1"><stop stop-color="#fdd391"/><stop offset="1" stop-color="#e27838"/></linearGradient>
+ <marker id="head" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#008a91"/></marker>
+</defs>
+<rect width="320" height="320" fill="#f1f7fc"/>
+<rect width="320" height="320" fill="url(#dots)"/>
+<g stroke="#264b6d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M50 82h188v14h-188Z" fill="url(#steel)" />
+<path d="M238 82l30 -22.5v14l-30 22.5Z" fill="#6398c2" />
+<path d="M50 82l30 -22.5h188l-30 22.5Z" fill="#d8e8f4" /><path d="M86 236h124v13h-124Z" fill="url(#steel)" />
+<path d="M210 236l24 -18v13l-24 18Z" fill="#6398c2" />
+<path d="M86 236l24 -18h124l-24 18Z" fill="#d8e8f4" /><path d="M157 229C90 220 136 165 122 152C139 157 149 168 149 181C176 147 158 132 172 113C201 175 234 215 157 229Z" fill="url(#heat)" /><circle cx="78" cy="118" r="4" fill="#1a9ba0"/>
+<circle cx="160" cy="118" r="4" fill="#1a9ba0"/>
+<circle cx="242" cy="118" r="4" fill="#1a9ba0"/><path d="M20 191h69" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/><path d="M284 191h-69" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/>
+</g>
+</svg>

@@ -1,0 +1,345 @@
+{
+  "schema_version": 5,
+  "materials": [
+    {
+      "id": "ceramic_fiberboard_steckler",
+      "name": "Ceramic fiberboard — Steckler Test 11",
+      "family": "ceramic_fiberboard",
+      "behaviour": "inert_solid",
+      "target_hints": ["ceramicfiber", "ceramic fiber", "fiberboard", "Steckler"],
+      "default_region": "ceramicFiberRegion",
+      "calibration": "benchmark_reference_model",
+      "provenance": "NIST Steckler Test 11 reference input Steckler_011.fds, INSULATION material and 13 mm FIBER BOARD surface.",
+      "thermal": {
+        "rho": 200.0,
+        "cp": 1000.0,
+        "kappa": 0.1,
+        "absorptivity": 0.9,
+        "emissivity": 0.9
+      },
+      "solid": {
+        "default_thickness": 0.013,
+        "default_layers": 4,
+        "normal_cell_size": 0.00325,
+        "mapping_note": "Constant-property one-dimensional conjugate wall matching the repository's Steckler FDS reference; temperature dependence is not reported in that reference input."
+      }
+    },
+    {
+      "id": "pmma_umd_2021",
+      "name": "Black cast PMMA — MaCFP UMD 2021",
+      "family": "pmma",
+      "behaviour": "pyrolyzing",
+      "target_hints": ["pmma", "acrylic", "black cast pmma", "聚甲基丙烯酸甲酯"],
+      "default_region": "pmmaRegion",
+      "calibration": "benchmark_reference_model",
+      "provenance": "MaCFP matl-db Material_Properties/2021/MaCFP_PMMA_UMD.json, commit 7c22a22eb6ab566585f5c63612524f6520c97421; MMA Cp points from the repository NIST parallel-panel FDS reference.",
+      "thermal": {
+        "rho": 1210.0,
+        "cp": 1109.0,
+        "kappa": 0.16,
+        "absorptivity": 0.96,
+        "emissivity": 0.96
+      },
+      "pyrolysis": {
+        "solid": "PMMA",
+        "char": "PMMA_CHAR",
+        "char_rho": 1210.0,
+        "char_cp": 1109.0,
+        "char_kappa": 0.16,
+        "pre_exponential_factor": 4.95e16,
+        "activation_energy": 164000.0,
+        "activation_temperature": 19724.581,
+        "critical_temperature": 1e-09,
+        "reaction_order": 1.0,
+        "heat_of_pyrolysis": 5000.0,
+        "gas_surrogate": "MMA",
+        "gas_species": "MMA",
+        "reaction_equation": "PMMA = PMMA_INT + MMA",
+        "default_thickness": 0.006,
+        "default_layers": 6,
+        "mapping_note": "The two UMD reactions are mapped directly. FireFOAM v2206 obtains solid yield from component density ratios, so the writer records and uses effective densities 1210, 1185.8 and 2.3716 kg/m3. UMD piecewise Cp/k are evaluated at 300 K because the registered v2206 reacting solid chemistry uses hConst/constIso. MMA transport is a documented numerical closure, not measured MMA transport.",
+        "reaction_network": {
+          "name": "UMD_PMMA_2021",
+          "topology": "series",
+          "components": [
+            {
+              "name": "PMMA",
+              "molecular_weight": 100.0,
+              "density": 1210.0,
+              "heat_capacity": 1109.0,
+              "conductivity": 0.16,
+              "initial_mass_fraction": 1.0,
+              "formation_enthalpy": 0.0,
+              "absorptivity": 0.96,
+              "emissivity": 0.96
+            },
+            {
+              "name": "PMMA_INT",
+              "molecular_weight": 100.0,
+              "density": 1210.0,
+              "heat_capacity": 1109.0,
+              "conductivity": 0.16,
+              "initial_mass_fraction": 0.0,
+              "formation_enthalpy": 0.0,
+              "absorptivity": 0.96,
+              "emissivity": 0.96
+            },
+            {
+              "name": "PMMA_CHAR",
+              "molecular_weight": 100.0,
+              "density": 1210.0,
+              "heat_capacity": 1109.0,
+              "conductivity": 0.16,
+              "initial_mass_fraction": 0.0,
+              "formation_enthalpy": 0.0,
+              "absorptivity": 0.96,
+              "emissivity": 0.96
+            }
+          ],
+          "gas_species": [
+            {
+              "name": "MMA",
+              "molecular_weight": 100.1179,
+              "low_temperature": 114.0,
+              "high_temperature": 1000.0,
+              "common_temperature": 300.0,
+              "high_cp_coefficients": [14.721601671159, 0.0271902933240403, 0.0, 0.0, 0.0, 0.0, 0.0],
+              "low_cp_coefficients": [14.721601671159, 0.0271902933240403, 0.0, 0.0, 0.0, 0.0, 0.0],
+              "sutherland_as": 1.67212e-06,
+              "sutherland_ts": 170.672,
+              "formation_enthalpy": 0.0,
+              "provenance": "MMA molecular formula and Cp(114 K)=1.48, Cp(300 K)=1.90 kJ/kg/K from the repository NIST parallel-panel FDS reference; linear Cp fit. Sutherland As/Ts are the stock FireFOAM simplePMMApanel numerical transport closure, not measured MMA transport."
+            }
+          ],
+          "reactions": [
+            {
+              "name": "pmmaToIntermediate",
+              "reactant": "PMMA",
+              "solid_product": "PMMA_INT",
+              "gas_product": "MMA",
+              "solid_yield": 0.98,
+              "pre_exponential_factor": 4.95e16,
+              "activation_energy": 164000.0,
+              "reaction_order": 1.0,
+              "critical_temperature": 0.0,
+              "heat_of_reaction": 5000.0
+            },
+            {
+              "name": "intermediateToChar",
+              "reactant": "PMMA_INT",
+              "solid_product": "PMMA_CHAR",
+              "gas_product": "MMA",
+              "solid_yield": 0.002,
+              "pre_exponential_factor": 1.35e11,
+              "activation_energy": 164000.0,
+              "reaction_order": 1.0,
+              "critical_temperature": 0.0,
+              "heat_of_reaction": 817000.0
+            }
+          ],
+          "provenance": "MaCFP matl-db 2021 UMD PMMA; kinetics and condensed-phase properties imported without calibration.",
+          "source_property_model": "UMD piecewise Cp/k evaluated at 300 K for FireFOAM v2206 hConst/constIso reacting chemistry."
+        }
+      }
+    },
+    {
+      "id": "corrugated_cardboard_ren2017",
+      "name": "Corrugated cardboard — Ren et al. rack storage",
+      "family": "cardboard",
+      "behaviour": "pyrolyzing",
+      "target_hints": ["cardboard", "carton", "corrugated", "paperboard", "纸箱", "纸板"],
+      "default_region": "cardboardRegion",
+      "calibration": "paper_inverse_model",
+      "provenance": "Ren et al., Large-scale fire suppression modeling of corrugated cardboard boxes on wood pallets in rack-storage configurations, Table 1.",
+      "thermal": {
+        "rho": 183.7,
+        "cp": 2697.0,
+        "kappa": 0.42,
+        "absorptivity": 0.9,
+        "emissivity": 0.9
+      },
+      "pyrolysis": {
+        "solid": "cardboard",
+        "char": "cardboardChar",
+        "char_rho": 23.6,
+        "char_cp": 1450.0,
+        "char_kappa": 0.33,
+        "pre_exponential_factor": 33000000000.0,
+        "activation_energy": 131000.0,
+        "activation_temperature": 15756.8,
+        "critical_temperature": 400.0,
+        "reaction_order": 1.26,
+        "heat_of_pyrolysis": 292000.0,
+        "char_heat_of_combustion": 32800000.0,
+        "pyrolysate_heat_of_combustion": 14200000.0,
+        "virgin_heat_of_combustion": 16600000.0,
+        "gas_surrogate": "CH4",
+        "gas_species": "CH4",
+        "reaction_equation": "cardboard^1.26 = cardboardChar + CH4",
+        "default_thickness": 0.012,
+        "default_layers": 2,
+        "mapping_note": "Thermal and Arrhenius values are paper-specific. CH4 is still a single-gas surrogate and the three reported heats of combustion are retained as provenance metadata rather than an exact multi-product mechanism."
+      }
+    },
+    {
+      "id": "hardwood_pallet_ren2017",
+      "name": "Hardwood pallet — Ren et al. rack storage",
+      "family": "wood",
+      "behaviour": "pyrolyzing",
+      "target_hints": ["wood", "timber", "pallet", "hardwood", "木", "托盘"],
+      "default_region": "woodRegion",
+      "calibration": "paper_inverse_model",
+      "provenance": "Ren et al., Large-scale fire suppression modeling of corrugated cardboard boxes on wood pallets in rack-storage configurations, Table 1.",
+      "thermal": {
+        "rho": 660.0,
+        "cp": 2533.0,
+        "kappa": 0.26,
+        "absorptivity": 0.9,
+        "emissivity": 0.9
+      },
+      "pyrolysis": {
+        "solid": "wood",
+        "char": "woodChar",
+        "char_rho": 100.0,
+        "char_cp": 1450.0,
+        "char_kappa": 0.36,
+        "pre_exponential_factor": 513000000000000.0,
+        "activation_energy": 159000.0,
+        "activation_temperature": 19124.4,
+        "critical_temperature": 400.0,
+        "reaction_order": 6.02,
+        "heat_of_pyrolysis": 292000.0,
+        "char_heat_of_combustion": 32800000.0,
+        "pyrolysate_heat_of_combustion": 8300000.0,
+        "virgin_heat_of_combustion": 12000000.0,
+        "gas_surrogate": "CH4",
+        "gas_species": "CH4",
+        "reaction_equation": "wood^6.02 = woodChar + CH4",
+        "default_thickness": 0.025,
+        "default_layers": 2,
+        "mapping_note": "Thermal and Arrhenius values are paper-specific. CH4 is still a single-gas surrogate and the reported heats are retained for audit until a calibrated multi-product mechanism is available."
+      }
+    },
+    {
+      "id": "effective_enclosure_wall_ren2026",
+      "name": "Effective enclosure wall — Ren et al. water mist",
+      "family": "effective_wall",
+      "behaviour": "inert_solid",
+      "target_hints": ["effective wall", "enclosure wall", "burner shield", "drywall", "围护墙", "墙板"],
+      "default_region": "enclosureWallRegion",
+      "calibration": "paper_effective_property",
+      "provenance": "Ren et al., Numerical modeling of water mist fire suppression in enclosures, effective 60 mm homogeneous wall described in Section 3.",
+      "thermal": {
+        "rho": 780.0,
+        "cp": 1050.0,
+        "kappa": 0.019,
+        "absorptivity": 0.9,
+        "emissivity": 0.9
+      },
+      "solid": {
+        "default_thickness": 0.06,
+        "default_layers": 60,
+        "normal_cell_size": 0.001,
+        "mapping_note": "Paper-specific effective one-dimensional wall. The installed stock fireFoam workflow does not yet reproduce the paper's mapped two-dimensional thermodynamic water film on arbitrary generated walls."
+      }
+    },
+    {
+      "id": "corrugated_cardboard_demo",
+      "name": "Corrugated cardboard — demo baseline",
+      "family": "cardboard",
+      "behaviour": "pyrolyzing",
+      "target_hints": ["cardboard", "carton", "corrugated", "paperboard", "纸箱", "纸板"],
+      "default_region": "cardboardRegion",
+      "calibration": "demonstration_baseline",
+      "provenance": "Existing prepFoam coupled reactingOneDim warehouse validation setup; calibrate against the target product before predictive use.",
+      "thermal": {
+        "rho": 180.0,
+        "cp": 1400.0,
+        "kappa": 0.08,
+        "absorptivity": 0.85,
+        "emissivity": 0.85
+      },
+      "pyrolysis": {
+        "solid": "cardboard",
+        "char": "cardboardChar",
+        "char_rho": 55.0,
+        "char_cp": 1000.0,
+        "char_kappa": 0.12,
+        "pre_exponential_factor": 1200000.0,
+        "activation_temperature": 11300.57,
+        "critical_temperature": 400.0,
+        "gas_surrogate": "CH4",
+        "gas_species": "CH4",
+        "reaction_equation": "cardboard = cardboardChar + CH4",
+        "default_thickness": 0.012,
+        "default_layers": 2
+      }
+    },
+    {
+      "id": "wood_pallet_demo",
+      "name": "Wood pallet — demo baseline",
+      "family": "wood",
+      "behaviour": "pyrolyzing",
+      "target_hints": ["wood", "timber", "pallet", "木", "托盘"],
+      "default_region": "woodRegion",
+      "calibration": "demonstration_baseline",
+      "provenance": "Existing prepFoam coupled reactingOneDim warehouse validation setup; species, kinetics, moisture and heat of combustion require product-specific calibration.",
+      "thermal": {
+        "rho": 500.0,
+        "cp": 1500.0,
+        "kappa": 0.13,
+        "absorptivity": 0.9,
+        "emissivity": 0.9
+      },
+      "pyrolysis": {
+        "solid": "wood",
+        "char": "woodChar",
+        "char_rho": 120.0,
+        "char_cp": 1100.0,
+        "char_kappa": 0.2,
+        "pre_exponential_factor": 78300000000.0,
+        "activation_temperature": 15274.57,
+        "critical_temperature": 400.0,
+        "gas_surrogate": "CH4",
+        "gas_species": "CH4",
+        "reaction_equation": "wood^4.86 = woodChar + CH4",
+        "default_thickness": 0.025,
+        "default_layers": 2
+      }
+    },
+    {
+      "id": "structural_steel_generic",
+      "name": "Structural steel — generic thermal",
+      "family": "steel",
+      "behaviour": "inert_solid",
+      "target_hints": ["steel", "rack", "shelf", "frame", "钢", "货架"],
+      "default_region": "steelRegion",
+      "calibration": "generic_engineering_estimate",
+      "provenance": "Generic constant-property engineering baseline; replace with grade- and temperature-dependent data for predictive heat-transfer work.",
+      "thermal": {
+        "rho": 7850.0,
+        "cp": 500.0,
+        "kappa": 45.0,
+        "absorptivity": 0.7,
+        "emissivity": 0.7
+      }
+    },
+    {
+      "id": "concrete_generic",
+      "name": "Concrete — generic thermal",
+      "family": "concrete",
+      "behaviour": "inert_solid",
+      "target_hints": ["concrete", "ceiling", "floor", "slab", "wall", "混凝土", "顶板"],
+      "default_region": "concreteRegion",
+      "calibration": "generic_engineering_estimate",
+      "provenance": "Generic dry-concrete constant-property baseline; moisture, aggregate and temperature dependence are not represented.",
+      "thermal": {
+        "rho": 2300.0,
+        "cp": 880.0,
+        "kappa": 1.4,
+        "absorptivity": 0.9,
+        "emissivity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+dist/
+dist-test/
+media/workbench/
+node_modules/
+*.vsix

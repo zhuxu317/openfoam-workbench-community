@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="448" viewBox="0 0 320 320" role="img">
+<title>Plate-fin heat sink · schematic</title>
+<defs>
+ <pattern id="dots" x="4" y="4" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#b3cadd"/></pattern>
+ <linearGradient id="air" x2="0" y2="1"><stop stop-color="#d7f4f6"/><stop offset="1" stop-color="#9cd0df"/></linearGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#ebf6fc"/><stop offset="1" stop-color="#93bade"/></linearGradient>
+ <linearGradient id="heat" x2="0" y2="1"><stop stop-color="#fdd391"/><stop offset="1" stop-color="#e27838"/></linearGradient>
+ <marker id="head" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#008a91"/></marker>
+</defs>
+<rect width="320" height="320" fill="#f1f7fc"/>
+<rect width="320" height="320" fill="url(#dots)"/>
+<g stroke="#264b6d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M40 208h190v22h-190Z" fill="url(#heat)" />
+<path d="M230 208l50 -37.5v22l-50 37.5Z" fill="#bd6027" />
+<path d="M40 208l50 -37.5h190l-50 37.5Z" fill="#ffe0a7" /><path d="M44 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M48.5 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M44 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M57.5 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M62 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M57.5 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M71 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M75.5 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M71 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M84.5 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M89 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M84.5 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M98 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M102.5 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M98 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M111.5 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M116 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M111.5 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M125 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M129.5 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M125 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M138.5 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M143 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M138.5 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M152 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M156.5 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M152 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M165.5 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M170 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M165.5 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M179 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M183.5 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M179 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M192.5 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M197 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M192.5 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M206 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M210.5 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M206 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" />
+<path d="M219.5 129h4.5v79h-4.5Z" fill="url(#steel)" />
+<path d="M224 129l50 -37.5v79l-50 37.5Z" fill="#6398c2" />
+<path d="M219.5 129l50 -37.5h4.5l-50 37.5Z" fill="#d8e8f4" /><path d="M85 170l-62 46" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/>
+<path d="M133 170l-62 46" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/>
+<path d="M181 170l-62 46" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/>
+</g>
+</svg>

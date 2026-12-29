@@ -1,0 +1,5 @@
+{
+  "source": "server-tutorial-copy",
+  "source_path": "OpenFOAM-v2206/tutorials/combustion/fireFoam/LES/smallPoolFire2D",
+  "openfoam_version": "OpenFOAM-v2206"
+}

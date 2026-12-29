@@ -1,0 +1,54 @@
+{
+  "paper": {
+    "doi": "10.3390/en9080608",
+    "geometry": "Table 1 and Section 3.1",
+    "experiment": "Table 2, lowest-flow row",
+    "source_area": "Section 3.1",
+    "properties": "Section 3.1"
+  },
+  "runtime": "OpenCFD v2306",
+  "geometry_m": {
+    "L": 0.0572,
+    "W": 0.0414,
+    "H": 0.0218,
+    "base_thickness": 0.0084,
+    "fin_thickness": 0.001,
+    "fin_count": 14,
+    "duct_width": 0.0747,
+    "duct_height": 0.1307
+  },
+  "inputs": {
+    "power_W": 56.64,
+    "flow_m3_s": 0.054,
+    "ambient_K": 296.95,
+    "inlet_speed_m_s": 5.530922465685235,
+    "rho": 1.1794,
+    "Cp": 1013.4,
+    "mu": 1.8415e-05,
+    "k_air": 0.0259,
+    "k_aluminium": 209,
+    "source_area_m2": 0.00015549999999999999
+  },
+  "reference": {
+    "Tj_C": 98.1,
+    "Ta_C": 23.8,
+    "Rja_K_W": 1.31,
+    "printed_vd_m_s": 5.6
+  },
+  "assumptions": {
+    "inlet": "Uniform flow matching reported volume rate; pilot development length 2L, outlet 5L. Domain independence remains untested.",
+    "turbulence": "kOmegaSST; inlet intensity 5%, length .007m; not provided by original analytical paper",
+    "source_footprint": "Centered 10mm flowwise x 15.55mm spanwise rectangle. Paper gives area but not exact footprint dimensions/orientation. Sensitivity remains required.",
+    "fin_gap": "2.107692mm derived to match full reported width; printed 2.1mm is rounded",
+    "thermal_losses": "Adiabatic duct/holder/base outside source; no radiation, matching first-order theoretical omission",
+    "junction_temperature": "Report heat-source surface T separately; Tj_proxy = surface T + 0.5 K/W * P, not a resolved semiconductor junction",
+    "discretization": "First-order pilot; structured mesh; not mesh-independent.",
+    "solid_rho_Cp": "rho=2700kg/m3 and Cp=897J/kg/K are adopted aluminium defaults. This steady pilot does not validate transient properties."
+  },
+  "predicted_cells": {
+    "air": 1407580,
+    "aluminium": 33234
+  },
+  "status": "input_definition",
+  "mesh_variant": "pilot"
+}

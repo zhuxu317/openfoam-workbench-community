@@ -1,0 +1,396 @@
+{
+  "schema_version": 2,
+  "solver_profile": "simpleFoam-v2206",
+  "editor_origin": "backward_step_v1",
+  "backward_step": {
+    "template": "backwardFacingStep2D-v2206",
+    "step_height_m": 0.0127,
+    "cells": [
+      4,
+      44,
+      32,
+      42,
+      16,
+      8
+    ]
+  },
+  "geometry": null,
+  "geometry_groups": [],
+  "intent": {
+    "buoyancy": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "combustion": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "density_assumption": {
+      "value": "constant",
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "droplets": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "fluid": {
+      "value": "air",
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "free_surface": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "heat_transfer": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "moving_boundaries": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "multi_region": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "particles": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "phase_change": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "predicted_quantities": {
+      "value": [
+        "velocity",
+        "kinematic pressure"
+      ],
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "pyrolysis": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "surface_film": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "time_mode": {
+      "value": "steady",
+      "unit": null,
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    }
+  },
+  "boundaries": [
+    {
+      "name": "inlet",
+      "target": "inlet",
+      "parameters": {
+        "role": {
+          "value": "inlet",
+          "unit": null,
+          "status": "example",
+          "source": "Declared editable teaching value; review before use.",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "outlet",
+      "target": "outlet",
+      "parameters": {
+        "role": {
+          "value": "outlet",
+          "unit": null,
+          "status": "example",
+          "source": "Declared editable teaching value; review before use.",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "lowerWallStartup",
+      "target": "lowerWallStartup",
+      "parameters": {
+        "role": {
+          "value": "symmetry",
+          "unit": null,
+          "status": "example",
+          "source": "Declared editable teaching value; review before use.",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "upperWallStartup",
+      "target": "upperWallStartup",
+      "parameters": {
+        "role": {
+          "value": "symmetry",
+          "unit": null,
+          "status": "example",
+          "source": "Declared editable teaching value; review before use.",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "upperWall",
+      "target": "upperWall",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Declared editable teaching value; review before use.",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "lowerWall",
+      "target": "lowerWall",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Declared editable teaching value; review before use.",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "front",
+      "target": "front",
+      "parameters": {
+        "role": {
+          "value": "empty",
+          "unit": null,
+          "status": "example",
+          "source": "Declared editable teaching value; review before use.",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "back",
+      "target": "back",
+      "parameters": {
+        "role": {
+          "value": "empty",
+          "unit": null,
+          "status": "example",
+          "source": "Declared editable teaching value; review before use.",
+          "page": null,
+          "note": ""
+        }
+      }
+    }
+  ],
+  "materials": [],
+  "ignitors": [],
+  "sprinklers": [],
+  "monitors": [],
+  "surface_film": null,
+  "parameters": {
+    "initial_k": {
+      "value": 0.00109,
+      "unit": "m2/s2",
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "initial_omega": {
+      "value": 181728,
+      "unit": "1/s",
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "initial_pressure": {
+      "value": 0,
+      "unit": "m2/s2",
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "initial_velocity": {
+      "value": 1e-8,
+      "unit": "m/s",
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "inlet_k": {
+      "value": 0.00109,
+      "unit": "m2/s2",
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "inlet_omega": {
+      "value": 181728,
+      "unit": "1/s",
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "inlet_velocity": {
+      "value": 44.2,
+      "unit": "m/s",
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "kinematic_viscosity": {
+      "value": 0.0000156,
+      "unit": "m2/s",
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "max_iterations": {
+      "value": 50,
+      "unit": "iterations",
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "outlet_pressure": {
+      "value": 0,
+      "unit": "m2/s2",
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "residual_tolerance": {
+      "value": 0.000001,
+      "unit": "1",
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "turbulence_model": {
+      "value": "kOmegaSST",
+      "unit": null,
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "turbulence_relaxation": {
+      "value": 0.7,
+      "unit": "1",
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "velocity_relaxation": {
+      "value": 0.7,
+      "unit": "1",
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    },
+    "wall_treatment": {
+      "value": "source_blended_wall_functions",
+      "unit": null,
+      "status": "example",
+      "source": "OpenCFD OpenFOAM v2206 tutorials/incompressible/simpleFoam/backwardFacingStep2D",
+      "page": null,
+      "note": ""
+    },
+    "write_interval": {
+      "value": 50,
+      "unit": "iterations",
+      "status": "example",
+      "source": "Declared editable teaching value; review before use.",
+      "page": null,
+      "note": ""
+    }
+  },
+  "notes": [
+    "Source geometry retained; uniform grading and coarse cells are teaching adaptations. Direct k/omega inputs, no inferred intensity/length. Not convergence, y+ or reattachment validation."
+  ]
+}

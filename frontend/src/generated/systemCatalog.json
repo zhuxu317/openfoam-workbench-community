@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "planning",
+      "label": "Planning"
+    },
+    {
+      "id": "geometry",
+      "label": "Geometry & Generators"
+    },
+    {
+      "id": "solvers",
+      "label": "Solvers"
+    },
+    {
+      "id": "reports",
+      "label": "Reports & Results"
+    },
+    {
+      "id": "tools",
+      "label": "Tools"
+    }
+  ],
+  "systems": [
+    {
+      "id": "simulation-plan",
+      "label": "Simulation Plan",
+      "category": "planning",
+      "icon": "plan",
+      "accent": "indigo",
+      "entry": "document",
+      "ports": [
+        {
+          "id": "simulation-plan-out",
+          "kind": "out",
+          "data_type": "document",
+          "row": "Document"
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "label": "Geometry",
+      "category": "geometry",
+      "icon": "geometry",
+      "accent": "violet",
+      "entry": "geom_params",
+      "ports": [
+        {
+          "id": "geometry-out",
+          "kind": "out",
+          "data_type": "geometry",
+          "row": "Source"
+        }
+      ]
+    },
+    {
+      "id": "parameters",
+      "label": "Parameter Set",
+      "category": "geometry",
+      "icon": "parameters",
+      "accent": "slate",
+      "entry": "geom_params",
+      "ports": [
+        {
+          "id": "parameters-out",
+          "kind": "out",
+          "data_type": "parameters",
+          "row": "Parameters"
+        }
+      ]
+    },
+    {
+      "id": "simplefoam",
+      "label": "SimpleFOAM",
+      "category": "solvers",
+      "icon": "flow",
+      "accent": "blue",
+      "entry": "solver_select",
+      "application": "simpleFoam",
+      "ports": [
+        {
+          "id": "simplefoam-simulation-plan-in",
+          "kind": "in",
+          "data_type": "document",
+          "row": "Plan"
+        },
+        {
+          "id": "simplefoam-geometry-in",
+          "kind": "in",
+          "data_type": "geometry",
+          "row": "Geometry"
+        },
+        {
+          "id": "simplefoam-parameters-in",
+          "kind": "in",
+          "data_type": "parameters",
+          "row": "Setup"
+        },
+        {
+          "id": "simplefoam-results-out",
+          "kind": "out",
+          "data_type": "results",
+          "row": "Results"
+        },
+        {
+          "id": "simplefoam-case-out",
+          "kind": "out",
+          "data_type": "case",
+          "row": "Setup"
+        }
+      ]
+    },
+    {
+      "id": "firefoam",
+      "label": "FireFOAM",
+      "category": "solvers",
+      "icon": "fire",
+      "accent": "orange",
+      "entry": "solver_select",
+      "application": "fireFoam",
+      "ports": [
+        {
+          "id": "firefoam-simulation-plan-in",
+          "kind": "in",
+          "data_type": "document",
+          "row": "Plan"
+        },
+        {
+          "id": "firefoam-geometry-in",
+          "kind": "in",
+          "data_type": "geometry",
+          "row": "Geometry"
+        },
+        {
+          "id": "firefoam-parameters-in",
+          "kind": "in",
+          "data_type": "parameters",
+          "row": "Setup"
+        },
+        {
+          "id": "firefoam-results-out",
+          "kind": "out",
+          "data_type": "results",
+          "row": "Results"
+        },
+        {
+          "id": "firefoam-case-out",
+          "kind": "out",
+          "data_type": "case",
+          "row": "Setup"
+        }
+      ]
+    },
+    {
+      "id": "foam-generic",
+      "label": "FOAM Analysis",
+      "category": "solvers",
+      "icon": "analysis",
+      "accent": "cyan",
+      "entry": "solver_select",
+      "application": null,
+      "ports": [
+        {
+          "id": "foam-generic-simulation-plan-in",
+          "kind": "in",
+          "data_type": "document",
+          "row": "Plan"
+        },
+        {
+          "id": "foam-generic-geometry-in",
+          "kind": "in",
+          "data_type": "geometry",
+          "row": "Geometry"
+        },
+        {
+          "id": "foam-generic-parameters-in",
+          "kind": "in",
+          "data_type": "parameters",
+          "row": "Setup"
+        },
+        {
+          "id": "foam-generic-results-out",
+          "kind": "out",
+          "data_type": "results",
+          "row": "Results"
+        },
+        {
+          "id": "foam-generic-case-out",
+          "kind": "out",
+          "data_type": "case",
+          "row": "Setup"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "label": "Report",
+      "category": "reports",
+      "icon": "report",
+      "accent": "teal",
+      "entry": "results_fields",
+      "ports": [
+        {
+          "id": "report-results-in",
+          "kind": "in",
+          "data_type": "results",
+          "row": "Reports"
+        }
+      ]
+    }
+  ]
+}

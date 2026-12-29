@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "openfoam-workbench",
+  "version": "0.12.7",
+  "description": "Bring exact OpenFOAM Workbench references into a Codex conversation to inspect or update the selected Case.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "OpenFOAM Workbench",
+        "shortDescription": "Inspect and edit the Workbench target you reference in Codex.",
+        "developerName": "OpenFOAM Workbench contributors",
+        "category": "Productivity"
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "FM FireFOAM v2306 burningBoxesSuppression",
+  "scope": "tutorial capability regression, not product defaults",
+  "provenance": {
+    "openfoam_version": "2306",
+    "openfoam_commit": "c423ebecc1cd1b4bb878e51705a59a1875d9d608",
+    "firefoam_commit": "3868e9c5a440b76945d169d86437fbe82e0e1063"
+  },
+  "required_tokens": {
+    "constant/pyrolysisZones": [
+      "pyrolysisModel      reactingOneDimFF",
+      "filmCoupled         true",
+      "region              solidFuelRegion"
+    ],
+    "0/U": [
+      "type            pyrolysisVelocityCoupled",
+      "hocVirgin",
+      "hocChar",
+      "charring        true"
+    ],
+    "0/T": [
+      "compressible::filmPyrolysisTemperatureCoupledFF",
+      "filmRegion          filmRegion"
+    ],
+    "0/solidFuelRegion/T": [
+      "compressible::filmPyrolysisTemperatureCoupledFF",
+      "filmRegion          filmRegion",
+      "qExtra"
+    ],
+    "constant/surfaceFilmProperties": [
+      "surfaceFilmModel thermoSingleLayer",
+      "region           filmRegion"
+    ],
+    "constant/suppressionCloudProperties": [
+      "surfaceFilmModel thermoSurfaceFilm",
+      "#include \"coneInjectionDict\""
+    ],
+    "constant/coneInjectionDict": [
+      "type coneInjection",
+      "SOI             30.000",
+      "massTotal    30.0"
+    ],
+    "system/controlDict": [
+      "application     fireFoam",
+      "adjustTimeStep  yes",
+      "maxCo           2.0",
+      "maxDi           0.25",
+      "maxDeltaT       0.005"
+    ]
+  },
+  "required_film_fields": [
+    "Tf",
+    "Twf",
+    "Uf",
+    "charFrac",
+    "deltaf",
+    "omega",
+    "p",
+    "qemPyro"
+  ],
+  "mesh_logs": {
+    "log.checkMesh": 115352,
+    "log.checkMesh.filmRegion": 18800,
+    "log.checkMesh.solidFuelRegion": 376000
+  },
+  "runtime": {
+    "end_time": 60.0,
+    "hrr_peak_w_range": [160000.0, 185000.0],
+    "hrr_final_w_range": [45000.0, 75000.0],
+    "minimum_spray_mass_introduced_kg": 5.9,
+    "minimum_film_mass_added_kg": 5.7,
+    "minimum_pyrolysate_kg": 0.12
+  }
+}

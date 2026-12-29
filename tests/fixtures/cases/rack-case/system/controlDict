@@ -1,0 +1,2 @@
+FoamFile { object controlDict; }
+application fireFoam;

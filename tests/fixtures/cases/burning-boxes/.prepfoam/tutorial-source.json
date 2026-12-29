@@ -1,0 +1,5 @@
+{
+  "source": "server-tutorial-copy",
+  "source_path": "OpenFOAM-v2306/tutorials/fireFoam/burningBoxesSuppression",
+  "openfoam_version": "OpenFOAM-v2306"
+}

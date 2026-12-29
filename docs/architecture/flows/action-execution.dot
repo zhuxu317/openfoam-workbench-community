@@ -1,0 +1,45 @@
+digraph action_execution {
+  graph [rankdir=TB, label="Action execution flow", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded", fontname="Arial"];
+  edge [fontname="Arial"];
+
+  ai [label="AI / provider output"];
+  proposed [label="Proposed Action\n(no direct mutation)", shape=note];
+  pydantic [label="Pydantic discriminator + payload validation"];
+  lookup [label="ACTION_CATALOG lookup"];
+  capability [label="Resolve required capabilities\nagainst solver or geometry profile", shape=diamond];
+  unsupported [label="action_errors[]\nunsupported_action", shape=note, color="#a61c00"];
+  missing [label="action_errors[]\nmissing_capability + profile_id", shape=note, color="#a61c00"];
+  dispatch [label="Explicit AgentDispatcher handler"];
+  target [label="execution_target", shape=diamond];
+  narration [label="narration\nappend chat message"];
+  navigation [label="frontend_navigation\nselect tree / viewport"];
+  ui [label="frontend_ui\nmutate workflow/component state"];
+  backend [label="backend_case\nexplicit HTTP adapter"];
+  boundary [label="FastAPI request and Case-path validation"];
+  topology [label="Topology or parameter operation?\nreal preview + revision/hash gates", shape=diamond];
+  case [label="Case mutation / solver / report", shape=cylinder];
+  gallery [label="Local gallery metadata\n(no Case deletion)", shape=cylinder];
+  adapter [label="Version adapter\nnot implemented", style="rounded,dashed"];
+
+  ai -> proposed;
+  proposed -> pydantic;
+  pydantic -> unsupported [label="unknown discriminator"];
+  pydantic -> lookup [label="valid payload"];
+  lookup -> unsupported [label="not catalogued"];
+  lookup -> capability;
+  capability -> missing [label="requirement absent"];
+  capability -> dispatch [label="supported"];
+  capability -> adapter [label="future profile mapping", style=dashed];
+  dispatch -> target;
+  target -> narration;
+  target -> navigation;
+  target -> ui;
+  target -> backend;
+  backend -> boundary;
+  boundary -> topology [label="CAD boolean / parameter"];
+  topology -> case [label="validated apply"];
+  topology -> missing [label="stale / invalid / unresolved"];
+  boundary -> case [label="non-topology mutation"];
+  boundary -> gallery [label="gallery Actions"];
+}

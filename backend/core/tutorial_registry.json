@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "templates": [
+    {
+      "key": "incompressible_simplefoam_pitzdailyexptinlet",
+      "title": "Pitz Daily Expt Inlet",
+      "source_path": "incompressible/simpleFoam/pitzDailyExptInlet",
+      "solver": "simpleFoam",
+      "category": "Incompressible",
+      "description": "Pitz Daily Expt Inlet OpenFOAM tutorial using simpleFoam. Auto-discovered as a complex case because it uses decomposePar.",
+      "run_sequence": [
+        "blockMesh",
+        "decomposePar",
+        "simpleFoam",
+        "reconstructPar",
+        "foamToVTK"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "U",
+      "skills": [
+        "simpleFoam",
+        "Incompressible",
+        "decomposePar"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "compressible_rhocentralfoam_ladenburgjet60psi",
+      "title": "Ladenburg Jet60Psi",
+      "source_path": "compressible/rhoCentralFoam/LadenburgJet60psi",
+      "solver": "rhoCentralFoam",
+      "category": "Compressible",
+      "description": "Ladenburg Jet60Psi OpenFOAM tutorial using rhoCentralFoam. Auto-discovered as a complex case because it uses decomposePar.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "rhoCentralFoam",
+        "foamToVTK"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "U",
+      "skills": [
+        "rhoCentralFoam",
+        "Compressible"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "combustion_reactingfoam_ras_sandiad_lts",
+      "title": "Sandia D Lts",
+      "source_path": "combustion/reactingFoam/RAS/SandiaD_LTS",
+      "solver": "reactingFoam",
+      "category": "Combustion",
+      "description": "Sandia D Lts OpenFOAM tutorial using reactingFoam. Auto-discovered as a complex case because it uses advanced solver: reactingFoam, setFields.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "setFields",
+        "reactingFoam",
+        "foamToVTK"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "T",
+      "skills": [
+        "reactingFoam",
+        "Combustion",
+        "setFields",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "combustion_reactingfoam_ras_dlr_a_lts",
+      "title": "Dlr A Lts",
+      "source_path": "combustion/reactingFoam/RAS/DLR_A_LTS",
+      "solver": "reactingFoam",
+      "category": "Combustion",
+      "description": "Dlr A Lts OpenFOAM tutorial using reactingFoam. Auto-discovered as a complex case because it uses advanced solver: reactingFoam, setFields, decomposePar.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "setFields",
+        "decomposePar",
+        "reactingFoam",
+        "reconstructPar",
+        "foamToVTK"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "T",
+      "skills": [
+        "reactingFoam",
+        "Combustion",
+        "setFields",
+        "decomposePar",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "combustion_reactingfoam_laminar_counterflowflame2d_gri_tdac",
+      "title": "Counter Flow Flame2 D Gri Tdac",
+      "source_path": "combustion/reactingFoam/laminar/counterFlowFlame2D_GRI_TDAC",
+      "solver": "reactingFoam",
+      "category": "Combustion",
+      "description": "Counter Flow Flame2 D Gri Tdac OpenFOAM tutorial using reactingFoam. Auto-discovered as a complex case because it uses advanced solver: reactingFoam, decomposePar.",
+      "run_sequence": [
+        "blockMesh",
+        "decomposePar",
+        "reactingFoam",
+        "reconstructPar",
+        "foamToVTK"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "T",
+      "skills": [
+        "reactingFoam",
+        "Combustion",
+        "decomposePar",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "combustion_firefoam_les_flamespreadwatersuppressionpanel",
+      "title": "Flame Spread Water Suppression Panel",
+      "source_path": "combustion/fireFoam/LES/flameSpreadWaterSuppressionPanel",
+      "solver": "fireFoam",
+      "category": "Combustion",
+      "description": "Flame Spread Water Suppression Panel OpenFOAM tutorial using fireFoam. Auto-discovered as a complex case because it uses advanced solver: fireFoam.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "topoSet",
+        "createPatch -overwrite",
+        "extrudeToRegionMesh -dict system/extrudeToRegionMeshDictFilm -overwrite",
+        "extrudeToRegionMesh -dict system/extrudeToRegionMeshDictPyr -overwrite",
+        "changeDictionary -region filmRegion -constant",
+        "topoSet -region filmRegion",
+        "createPatch -region filmRegion -overwrite",
+        "fireFoam",
+        "foamToVTK",
+        "foamToVTK -region pyrolysisRegion -name VTK_pyrolysisRegion",
+        "foamToVTK -region filmRegion -name VTK_filmRegion"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "T",
+      "skills": [
+        "fireFoam",
+        "Combustion",
+        "topoSet",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "combustion_firefoam_les_smallpoolfire2d",
+      "title": "Small Pool Fire2 D",
+      "source_path": "combustion/fireFoam/LES/smallPoolFire2D",
+      "solver": "fireFoam",
+      "category": "Combustion",
+      "description": "Small Pool Fire2 D OpenFOAM tutorial using fireFoam. Auto-discovered as a complex case because it uses advanced solver: fireFoam.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "topoSet",
+        "createPatch -overwrite",
+        "fireFoam",
+        "foamToVTK -fields '(T U p p_rgh Qdot)'"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "T",
+      "skills": [
+        "fireFoam",
+        "Combustion",
+        "topoSet",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "combustion_firefoam_les_smallpoolfire3d",
+      "title": "Small Pool Fire3 D",
+      "source_path": "combustion/fireFoam/LES/smallPoolFire3D",
+      "solver": "fireFoam",
+      "category": "Combustion",
+      "description": "Small Pool Fire3 D OpenFOAM tutorial using fireFoam. Auto-discovered as a complex case because it uses advanced solver: fireFoam, decomposePar.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "topoSet",
+        "createPatch -overwrite",
+        "decomposePar -force",
+        "fireFoam",
+        "reconstructPar",
+        "foamToVTK -fields '(T U p p_rgh Qdot)'"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "T",
+      "skills": [
+        "fireFoam",
+        "Combustion",
+        "decomposePar",
+        "topoSet",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "combustion_firefoam_les_oppositeburningpanels",
+      "title": "Opposite Burning Panels",
+      "source_path": "combustion/fireFoam/LES/oppositeBurningPanels",
+      "solver": "fireFoam",
+      "category": "Combustion",
+      "description": "Opposite Burning Panels OpenFOAM tutorial using fireFoam. Auto-discovered as a complex case because it uses advanced solver: fireFoam, decomposePar.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "topoSet -dict system/cRefine.topoSetDict",
+        "refineMesh -overwrite -dict system/refineMeshDict",
+        "topoSet -dict system/f.topoSetDict",
+        "extrudeToRegionMesh -overwrite",
+        "topoSet -dict system/fBurner.topoSetDict",
+        "createPatch -overwrite",
+        "decomposePar -force",
+        "decomposePar -region panelRegion",
+        "decomposePar -fields",
+        "fireFoam",
+        "reconstructPar",
+        "reconstructPar -region panelRegion",
+        "foamToVTK",
+        "foamToVTK -region panelRegion -name VTK_panelRegion"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "T",
+      "skills": [
+        "fireFoam",
+        "Combustion",
+        "decomposePar",
+        "topoSet",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "multiphase_interfoam_laminar_dambreak_dambreak",
+      "title": "Dam Break",
+      "source_path": "multiphase/interFoam/laminar/damBreak/damBreak",
+      "solver": "interFoam",
+      "category": "Multiphase",
+      "description": "Dam Break OpenFOAM tutorial using interFoam. Auto-discovered as a complex case because it uses advanced solver: interFoam, setFields, decomposePar.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "setFields",
+        "interFoam",
+        "foamToVTK"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "alpha.water",
+      "skills": [
+        "interFoam",
+        "Multiphase",
+        "setFields",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "multiphase_interfoam_laminar_dambreakwithobstacle",
+      "title": "Dam Break With Obstacle",
+      "source_path": "multiphase/interFoam/laminar/damBreakWithObstacle",
+      "solver": "interFoam",
+      "category": "Multiphase",
+      "description": "Dam Break With Obstacle OpenFOAM tutorial using interFoam. Auto-discovered as a complex case because it uses advanced solver: interFoam, setFields, decomposePar.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "topoSet",
+        "setFields",
+        "interFoam",
+        "foamToVTK"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "alpha.water",
+      "skills": [
+        "interFoam",
+        "Multiphase",
+        "setFields",
+        "topoSet",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "multiphase_interfoam_ras_floatingobject",
+      "title": "Floating Object",
+      "source_path": "multiphase/interFoam/RAS/floatingObject",
+      "solver": "interFoam",
+      "category": "Multiphase",
+      "description": "Floating Object OpenFOAM tutorial using interFoam. Auto-discovered as a complex case because it uses advanced solver: interFoam, setFields, decomposePar.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "topoSet",
+        "setFields",
+        "interFoam",
+        "foamToVTK"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "alpha.water",
+      "skills": [
+        "interFoam",
+        "Multiphase",
+        "setFields",
+        "topoSet",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "multiphase_multiphaseinterfoam_laminar_dambreak4phasefine",
+      "title": "Dam Break4Phase Fine",
+      "source_path": "multiphase/multiphaseInterFoam/laminar/damBreak4phaseFine",
+      "solver": "multiphaseInterFoam",
+      "category": "Multiphase",
+      "description": "Dam Break4Phase Fine OpenFOAM tutorial using multiphaseInterFoam. Auto-discovered as a complex case because it uses advanced solver: multiphaseInterFoam, setFields, decomposePar.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "setFields",
+        "decomposePar",
+        "multiphaseInterFoam",
+        "reconstructPar",
+        "foamToVTK"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "alpha.water",
+      "skills": [
+        "multiphaseInterFoam",
+        "Multiphase",
+        "setFields",
+        "decomposePar",
+        "advanced solver"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    },
+    {
+      "key": "lagrangian_sprayfoam_aachenbomb",
+      "title": "Aachen Bomb",
+      "source_path": "lagrangian/sprayFoam/aachenBomb",
+      "solver": "sprayFoam",
+      "category": "Lagrangian",
+      "description": "Aachen Bomb OpenFOAM tutorial using sprayFoam. Auto-discovered as a complex case because it uses decomposePar.",
+      "run_sequence": [
+        "restore0Dir",
+        "blockMesh",
+        "sprayFoam",
+        "foamToVTK"
+      ],
+      "geometry_editable": false,
+      "geometry_control_mode": "readonly",
+      "primary_field": "U",
+      "skills": [
+        "sprayFoam",
+        "Lagrangian"
+      ],
+      "patches": {},
+      "seed_policy": {
+        "enabled": true,
+        "timeout_seconds": 1200,
+        "skip_on_failure": true
+      }
+    }
+  ],
+  "selection_policy": {
+    "name": "elite_demo_set_20260711",
+    "generated_at": "2026-07-11T01:22:50",
+    "criteria": [
+      "only successfully seeded case directories with template.json remain at gallery root",
+      "retain all successful overnight fireFoam cases",
+      "retain representative reactingFoam chemistry, interFoam multiphase, snappyHexMesh, and 1-2 basic cases",
+      "move repeated, one-dimensional, failed, or low-visual-value cases into the archive directory"
+    ],
+    "archive_dir": "data/cases/Templates/OpenFOAM/_archive_pruned_20260711",
+    "original_template_count": 349,
+    "elite_template_count": 19,
+    "moved_root_directories": 336
+  }
+}

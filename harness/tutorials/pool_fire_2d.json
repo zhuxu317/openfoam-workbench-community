@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "pool-fire-2d-roof",
+  "version": "2.0.0",
+  "instruction_revision": 1,
+  "agent_scope": "These are explicit scenario values for the saved learning Case, not system defaults. Apply only the constraints for the user's requested task; never execute later steps implicitly. Marks are placement guides for the lesson dimensions. If the user explicitly asks for different dimensions or locations, explain that the lesson gates no longer match and ask before substituting either target. Do not claim an external program succeeded without actual evidence. Geometry edits retain the existing preview, rejection and recovery path; this Harness grants no new actions or permissions.",
+  "title": "Pool fire 2D: roof and temperature probes",
+  "summary": "Follow the fire plume, add a roof, and compare point temperatures with a wall maximum.",
+  "qualification": "Illustrative learning exercise, not an experimental validation or a solved reference result.",
+  "source": {
+    "tutorial_name": "smallPoolFire2D",
+    "relative_path": "combustion/fireFoam/LES/smallPoolFire2D",
+    "application": "fireFoam",
+    "version": "OpenFOAM-v2206"
+  },
+  "units": "m",
+  "bounds": {"min": [-0.5, 0, -0.01], "max": [0.5, 1, 0.01]},
+  "roof": {"patch": "ceilingBlockWall", "min": [-0.25, 0.5, -0.01], "max": [0.25, 0.6, 0.01], "width": 0.5, "thickness": 0.1},
+  "probes": [
+    {"name": "plume_T", "position": [0, 0.25, 0], "fields": ["T"]},
+    {"name": "below_roof_T", "position": [0, 0.45, 0], "fields": ["T"]},
+    {"name": "beside_roof_T", "position": [0.3, 0.55, 0], "fields": ["T"]}
+  ],
+  "patch_monitor": {"name": "roof_Tmax", "patch": "ceilingBlockWall", "operation": "max", "fields": ["T"]},
+  "run": {"end_time_s": 3, "write_interval_s": 0.1},
+  "walkthrough": [
+    {"id":"workspace","section":"geometry","title":"Meet your workspace","node":"geom_params","panel":"Geometry and BC","interaction":"review","gate":"review","tip":"Left: select the setup section. Centre: inspect and annotate the model. Right: review AI proposals. This is your own editable practice Case."},
+    {"id":"roof","section":"geometry","title":"Draw a roof above the fire","node":"geom_params","panel":"Geometry and BC","interaction":"annotation","tool":"rectangle","prompt_step":"roof","gate":"roof","tip":"Draw a rectangle above the inlet, then submit the prepared request. The stated 0.50 x 0.10 m dimensions control; your mark is a placement guide."},
+    {"id":"boundary","section":"geometry","title":"Inspect the new wall","node":"bc_ceilingBlockWall","panel":"Geometry and BC","interaction":"review","gate":"review","tip":"Select ceilingBlockWall and inspect its boundary settings below the tree. This is a gas-side wall, not a heat-conducting roof solid."},
+    {"id":"mesh","section":"mesh","title":"Regenerate the solver mesh","node":"mesh_overview","panel":"Mesh","interaction":"draft","prompt_step":"mesh","gate":"mesh","tip":"Send the prepared mesh request in Co-Pilot, then inspect the new wall and inlet. A temporary preview is not the solver mesh."},
+    {"id":"solver","section":"solver","title":"Inspect the solver","node":"solver_select","panel":"Solver","interaction":"review","gate":"review","tip":"Keep the copied stock v2206 fireFoam profile. Inspect controlDict, fvSchemes and fvSolution; do not switch to the FM v2306 fork for this lesson."},
+    {"id":"initial","section":"ics","title":"Inspect the initial fields","node":"ic_defaults","panel":"Initial Conditions","interaction":"review","gate":"review","tip":"Inspect temperature and species in Uniform defaults. Preserve the Tutorial's ignition and fuel settings; a uniform ambient field alone does not demonstrate ignition."},
+    {"id":"probes","section":"monitor","title":"Mark three temperature probes","node":"monitor_overview","panel":"Monitor","interaction":"annotation","tool":"circle","prompt_step":"probes","gate":"probes","tip":"Circle the plume, the gas below the roof and the gas beside it. Submit the prepared coordinates to AI, then inspect the new entries under Monitor."},
+    {"id":"run","section":"solver","title":"Run the short transient","node":"solver_controlDict","panel":"Solver / Monitor","interaction":"draft","prompt_step":"run","gate":"samples","tip":"Review and send the request for 3 s with T written every 0.1 s. This step is explicit: opening the lesson never starts a solver."},
+    {"id":"results","section":"results","title":"Inspect temperatures and report","node":"results_vtk","panel":"Results","interaction":"draft","prompt_step":"results","gate":"report","tip":"View the saved T field, compare actual probe samples, then send the report request. An all-ambient result requires investigation; this lesson is not a validated fire prediction."}
+  ],
+  "steps": [
+    {
+      "id": "inspect", "title": "Open the pool fire", "eyebrow": "01 / Inspect", "node": "geom_params", "panel": "Geometry and BC",
+      "instruction": "Create an editable copy of smallPoolFire2D. Inspect the inlet, open boundaries and empty front/back patches. In this lesson +Y is up and Z is the thin direction.",
+      "observe": "A 1 m by 1 m XY domain, one cell through Z, and the original fuel inlet. Keep the Tutorial's own solver profile and combustion inputs.",
+      "check": "If the installed Tutorial or dimensions differ, stop and adapt the lesson; do not substitute another fireFoam distribution automatically.",
+      "prompt": "Show me the inlet, walls and axes of this pool-fire Case.",
+      "agent_instruction": "Inspect this Case as the smallPoolFire2D roof tutorial. Confirm the source Tutorial, selected solver profile, bounds {{bounds.min}} to {{bounds.max}} m, +Y up, one cell through Z, empty front/back patches, gravity and the actual fuel inlet. Check the existing ignition/combustion setup. Report missing information. Do not edit files, generate a mesh or run the solver."
+    },
+    {
+      "id": "roof", "title": "Add the roof", "eyebrow": "02 / Geometry", "node": "geom_params", "panel": "Geometry parameters",
+      "instruction": "Add a centered ceiling obstacle above the fuel inlet. Its lower face is 0.50 m above the inlet; its width is 0.50 m and thickness is 0.10 m. The diagram is a dimensioned target, not a screenshot of the current Case.",
+      "observe": "A separate ceilingBlockWall patch around an excluded rectangular volume. Gas must flow around the obstacle, not through it.",
+      "check": "This is a gas-region wall obstacle, not a heat-conducting solid. An adiabatic boundary temperature is not the temperature inside a real roof.",
+      "prompt": "Add a wall here, {{roof.width}} m wide and {{roof.thickness}} m thick.",
+      "agent_instruction": "For this illustrative smallPoolFire2D exercise, preview a conformal blockMesh edit that excludes the rectangular roof volume from {{roof.min}} to {{roof.max}} m (width {{roof.width}} m, thickness {{roof.thickness}} m), with wall patch {{roof.patch}}. Preserve the outer bounds, original inlet/topoSet/createPatch recipe, all existing patches, one cell through Z and empty front/back conditions. Keep the existing resolution. Inspect existing wall field and radiation conditions; include the new patch in every required field and boundaryRadiationProperties without imposing fixed ambient T. Explain the chosen wall thermal assumption. Add or reuse the maximum-T patch monitor {{patch_monitor.name}} on {{roof.patch}}. Do not add a solid region, fabricate material data, or run the solver. If an edit is unsupported, report it rather than claiming success."
+    },
+    {
+      "id": "probes", "title": "Place three probes", "eyebrow": "03 / Monitor", "node": "monitor_probes", "panel": "Temperature probes",
+      "instruction": "Sample the plume, the gas just below the roof, and the gas beside it. Add the lesson probes to the current setup, then validate their positions against the formal fluid mesh.",
+      "observe": "plume_T, below_roof_T and beside_roof_T appear under Monitor. Keep all points inside fluid cells, away from the roof volume and empty planes.",
+      "check": "Adding a probe to the setup does not write any samples. Apply monitors before solving; a point probe samples gas T, not a physical thermocouple response.",
+      "prompt": "Add temperature probes at these three marks: in the plume, below the wall and beside it.",
+      "agent_instruction": "Add or reuse these temperature probes in metres:\n{{probe_table}}\nPreserve other monitors and do not overwrite any same-name probe with different settings. Validate these points against the final fluid mesh, reporting points that cannot be mapped. Verify {{patch_monitor.name}} on {{roof.patch}} with operation max and field T. Apply the monitors before any solver run. Do not run the solver yet."
+    },
+    {
+      "id": "mesh", "title": "Check the formal mesh", "eyebrow": "04 / Mesh", "node": "mesh_overview", "panel": "Mesh overview",
+      "instruction": "Regenerate the formal mesh after the roof edit. Inspect its wall patch and the preserved fuel inlet, then validate and apply the probes and wall monitor.",
+      "observe": "The mesh excludes the roof and has a nonempty inlet. Read the actual checkMesh log and probe mapping results, not just the preview.",
+      "check": "A temporary preview is not the solver mesh. Report strict quality failures, stale mesh state or missing fuel-inlet faces before proceeding.",
+      "prompt": "Regenerate the mesh around the wall and check its quality. Do not run the solver yet.",
+      "agent_instruction": "Regenerate the formal mesh for the accepted roof edit using the registered smallPoolFire2D mesh recipe, including topoSet/createPatch for its fuel inlet. Run checkMesh with allGeometry and allTopology and report the real result. Verify nonempty inlet and {{roof.patch}}, empty front/back patches and one cell through Z. Check initial and radiation fields cover the new wall. Keep {{patch_monitor.name}} if present; the three point probes will be added in the next lesson step. Do not run the solver; stop on failed checks."
+    },
+    {
+      "id": "run", "title": "Run a short transient", "eyebrow": "05 / Solver", "node": "solver_controlDict", "panel": "Solver controlDict",
+      "instruction": "After mesh, physics and monitor checks pass, request a 3 s transient with fields written every 0.1 s. Review the run settings and resource use before sending the request.",
+      "observe": "Time advances beyond a startup step; saved T fields and monitor samples appear throughout the requested time window.",
+      "check": "Prepare & Validate is not a completed transient. A constant ambient temperature needs investigation of ignition, heat release, boundary conditions and sampling.",
+      "prompt": "Run for {{run.end_time_s}} s and save temperatures every {{run.write_interval_s}} s.",
+      "agent_instruction": "For the current smallPoolFire2D roof exercise, first confirm the formal mesh and required fields are ready and the three lesson probes plus {{patch_monitor.name}} are applied. Retain the Tutorial's profile, fuel and ignition physics. Set endTime to {{run.end_time_s}} s, writeControl adjustableRunTime and writeInterval {{run.write_interval_s}} s. If results already exist, inspect their start/end times and ask before resetting or overwriting them. Run the configured solver only after checks pass, through the requested endTime, with live saved temperature fields. Report the actual terminal time and failures; do not equate a one-step validation with completion."
+    },
+    {
+      "id": "results", "title": "Read temperatures", "eyebrow": "06 / Results", "node": "results_vtk", "panel": "Temperature results",
+      "instruction": "View T at several saved times. Compare the three probe histories and the roof wall maximum. Use the actual monitor name when generating the plot and report.",
+      "observe": "Timestamped samples, units in kelvin, and a report that states the maximum, its time and the quantity being measured.",
+      "check": "Never replace missing samples with a predicted number. Three seconds is a teaching horizon, not proof of steady state, convergence or a safe roof design.",
+      "prompt": "Plot the recorded temperatures and report the wall maximum and the three probe histories.",
+      "agent_instruction": "Without rerunning or modifying the Case, inspect saved T fields and real samples for plume_T, below_roof_T, beside_roof_T and {{patch_monitor.name}}. Check the sample time coverage against {{run.end_time_s}} s. Generate the supported patch-temperature PNG and Markdown report using the exact recorded monitor name. Compare probe trends only if real samples can be parsed. Report gas-region wall-boundary temperature separately from gas point temperatures; do not claim a solid roof temperature or thermocouple accuracy. Investigate an all-ambient result and report missing/unsupported outputs explicitly."
+    }
+  ]
+}

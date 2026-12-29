@@ -1,0 +1,47 @@
+{
+  "name": "prepfoam-frontend",
+  "private": true,
+  "version": "0.12.7",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:unit": "node --test tests/*.test.js",
+    "test:ui": "playwright test tests/measurement-ui.spec.js",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.app.json",
+    "test:ui:core": "playwright test --config playwright.core.config.js",
+    "test:ui:entry": "playwright test --config playwright.entry.config.js",
+    "test:ui:measurement": "playwright test tests/measurement-ui.spec.js",
+    "diagrams:render": "node scripts/renderProjectDiagrams.mjs",
+    "test:fast": "npm run test:unit && npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@kitware/vtk.js": "^36.2.0",
+    "@lucide/vue": "^1.33.0",
+    "axios": "^1.6.0",
+    "dompurify": "^3.4.14",
+    "konva": "10.9.0",
+    "marked": "^15.0.12",
+    "three": "^0.160.0",
+    "three-mesh-bvh": "0.9.18",
+    "vue": "^3.4.0",
+    "vue-i18n": "11.4.17"
+  },
+  "devDependencies": {
+    "@intlify/message-compiler": "11.4.17",
+    "@playwright/test": "^1.62.1",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.7.3",
+    "vite": "^5.0.0",
+    "vite-plugin-node-polyfills": "^0.28.0",
+    "vue-tsc": "^3.3.9"
+  }
+}

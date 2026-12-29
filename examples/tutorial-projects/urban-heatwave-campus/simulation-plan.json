@@ -1,0 +1,16 @@
+{
+  "title": "Urban heatwave · campus geometry",
+  "background": "University of Aveiro campus massing derived from OpenStreetMap footprints and an explicitly documented height inventory.",
+  "objectives": "Inspect building and land-cover surfaces and plan a future campus microclimate study.",
+  "modeling_plan": "Choose a meteorological event, atmospheric inflow, ground and building thermal properties, and a radiation strategy. Define the intended air- and surface-temperature outputs before choosing a solver.",
+  "validation_plan": "Review illustrative heights, check the domain extent and near-ground resolution, and assess mesh quality before solving. Compare later thermal predictions against measured conditions.",
+  "geometry_scope": "180 extruded buildings, flat ground, four land-cover surfaces, and a reviewable height inventory. Buildings are grouped as one surface.",
+  "references": [
+    {
+      "title": "OpenStreetMap building and land-cover data",
+      "kind": "other",
+      "url": "https://www.openstreetmap.org/copyright",
+      "relevance": "Footprints and observed building tags. Heights and local projection assumptions are recorded separately."
+    }
+  ]
+}

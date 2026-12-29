@@ -1,0 +1,20 @@
+{
+  "title": "简化汽车几何变体研究",
+  "summary": "教学 demo：用简化车体说明项目规划、有限尺寸编辑和外部 CAD 交接。气动阻力比较是后续计算目标，目前没有计算结果。",
+  "background": "希望研究几何变化对汽车外流场的影响，同时明确哪些变化能在 Workbench 内完成。当前模型由底盘、车头和车舱的简化构造组成，外加四个独立静止车轮；它不是实车精细模型，也不是已验证的气动基准。\n本 demo 先验收方案文档和几何操作的可追溯性，后续再建立适用的外流场计算与结果比较。",
+  "objectives": "1. 明确基准车体、候选变体及每次修改的意图。\n2. 验证车舱高度修改只影响预期部位，四个车轮保持原位。\n3. 后续记录阻力、参考面积和尾流观察量；在定义力统计、地面运动和车轮条件之前，不给出 Cd 优劣结论。",
+  "modeling_plan": "保留教程保存的 solver/物理设置作为待审查的起点。按外流场问题检查计算域、入口、出口、地面和车体边界。基准与变体应使用可比较的来流、参考面积、离散方法与网格分辨率。\n每次采用新几何修订后检查表面、边界映射和网格状态；本 demo 不自动准备原生输入、划分网格或运行求解器。",
+  "validation_plan": "几何验收：先只修改 Cabin height，比较 Saved/Draft，检查四个车轮的包围盒保持不变；Undo/Redo 后变化可恢复。\n后续 CFD 检查：质量守恒、残差与力的稳定性、网格敏感性、域尺寸影响，以及具有匹配条件的参考资料。当前这些工程验证均未完成。",
+  "geometry_scope": "当前公开参数只有 Body length 和 Cabin height。Body length 调整底盘基础块的长度，轴距、车头位置与车舱长度不随之联动。Cabin height 调整车舱高度。\n四个车轮为独立实体，可分别平移、旋转或缩放；没有现成的左右轮成对联动或轮胎旋转工况设置。车头、底盘和车舱融合为一个 car_body，不能用整实体 Transform 单独抬高引擎盖。局部曲面、后视镜、复杂细节交给外部 CAD。",
+  "external_geometry": "复杂几何可在用户电脑已有的 NX/UG、CATIA、FreeCAD 等 CAD 工具中修改。先确认实际安装的软件、可打开的原始工程文件，以及 Codex 当前是否具有可用的自动化或桌面控制接口；没有控制接口时，由用户在 CAD 中完成编辑。\n保留原始 CAD 工程及其版本，导出 Workbench 已支持的 STEP 等交换格式。通过 Geometry Studio 的 Replace geometry 或 Append geometry 导入，在草稿中检查单位、零件数、朝向和尺寸，比较 Saved/Draft，再 Apply to Workbench。重新导入不会自动重建外部 CAD 的特征历史。采用后复核边界映射并按需重新生成网格。STL 等三角网格仅用于检查和放置，不能代替精确 CAD 编辑。",
+  "references": [
+    {
+      "title": "motorBike 外流场教程",
+      "kind": "tutorial",
+      "url": "https://www.openfoam.com/documentation/tutorial-guide",
+      "version": "选用与目标 OpenFOAM 发行版匹配的教程；路径 incompressible/simpleFoam/motorBike",
+      "relevance": "参考外流域布置、表面加密和力报告的组织方式。",
+      "differences": "摩托车与本简化车体的几何不同；地面、车轮、湍流、参考面积和网格条件需要单独定义。"
+    }
+  ]
+}

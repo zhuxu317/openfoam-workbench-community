@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "default_preset": "water_mist",
+  "presets": [
+    {
+      "id": "water_mist",
+      "label": "Paper water mist (illustrative)",
+      "profile_id": "ren2017-water-mist-nozzle-a",
+      "version": "1.0.0",
+      "classification": "illustrative_preset",
+      "reference_status": "unverified_legacy_attribution",
+      "reference": "Existing code attributed this to Ren et al., enclosure paper, nozzle A; original citation not independently verified.",
+      "provenance": "Migrated from the historical Properties array preset. Attribution and non-source fields need engineering review; not a validated experiment configuration.",
+      "layout": {
+        "rows": 3,
+        "columns": 3,
+        "spacing_x": 0.91,
+        "spacing_y": 0.91,
+        "center_x": 0,
+        "center_y": 0,
+        "z": null,
+        "ceiling_clearance_m": 0.032
+      },
+      "defaults": {
+        "enabled": true,
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "activation_mode": "scheduled",
+        "activation_time": 210,
+        "duration": 60,
+        "response_time_index": 50,
+        "activation_temperature": 341.15,
+        "ambient_temperature": 293.15,
+        "conduction_factor": 0,
+        "predicted_activation_time": null,
+        "feedback_interval": 1,
+        "triggered_activation_time": null,
+        "flow_input_mode": "mass_flow",
+        "operating_pressure_bar": 41.4,
+        "k_factor_lpm_bar_sqrt": null,
+        "mass_flow_rate": 0.04644444444444444,
+        "injection_velocity": 80,
+        "cone_inner_angle": 0,
+        "cone_outer_angle": 55,
+        "volume_median_diameter": 0.000088,
+        "droplet_min_diameter": 0.000030799999999999996,
+        "droplet_mean_diameter": 0.000088,
+        "droplet_max_diameter": 0.000264,
+        "distribution_spread": 2.5,
+        "parcels_per_injector": 4000,
+        "water_temperature": 298
+      },
+      "derivations": {
+        "mass_flow_rate": "0.418 kg/s / 9 reference heads; adding more heads does not conserve that reference total.",
+        "droplet_min_diameter": "Dv50 * 0.35 (illustrative)",
+        "droplet_max_diameter": "Dv50 * 3 (illustrative)"
+      }
+    },
+    {
+      "id": "rack_k160",
+      "label": "Rack K160 (illustrative)",
+      "profile_id": "ren2017-rack-k160",
+      "version": "1.0.0",
+      "classification": "illustrative_preset",
+      "reference_status": "unverified_legacy_attribution",
+      "reference": "Existing code attributed K160, 1.31 bar, RTI 112 and C 0.57 to Ren et al., rack-storage paper; original citation not independently verified.",
+      "provenance": "Migrated from the historical Properties array preset. Attribution and non-source fields need engineering review; not a validated experiment configuration.",
+      "layout": {
+        "rows": 3,
+        "columns": 3,
+        "spacing_x": 0.91,
+        "spacing_y": 0.91,
+        "center_x": 0,
+        "center_y": 0,
+        "z": null,
+        "ceiling_clearance_m": 0.032
+      },
+      "defaults": {
+        "enabled": true,
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "activation_mode": "scheduled",
+        "activation_time": 0,
+        "duration": 120,
+        "response_time_index": 112,
+        "activation_temperature": 342,
+        "ambient_temperature": 293.15,
+        "conduction_factor": 0.57,
+        "predicted_activation_time": null,
+        "feedback_interval": 1,
+        "triggered_activation_time": null,
+        "flow_input_mode": "k_factor",
+        "operating_pressure_bar": 1.31,
+        "k_factor_lpm_bar_sqrt": 160,
+        "mass_flow_rate": 3.0521395046025592,
+        "injection_velocity": 8,
+        "cone_inner_angle": 0,
+        "cone_outer_angle": 55,
+        "volume_median_diameter": null,
+        "droplet_min_diameter": 0.0002,
+        "droplet_mean_diameter": 0.0005,
+        "droplet_max_diameter": 0.0012,
+        "distribution_spread": 2.5,
+        "parcels_per_injector": 30000,
+        "water_temperature": 298
+      },
+      "derivations": {
+        "mass_flow_rate": "K * sqrt(pressure_bar) / 60; historical water-density approximation of 1 kg/L."
+      }
+    },
+    {
+      "id": "generic",
+      "label": "Generic water spray (illustrative)",
+      "profile_id": "prepfoam-generic-sprinkler-default",
+      "version": "1.0.0",
+      "classification": "illustrative_preset",
+      "reference_status": "unverified_legacy_attribution",
+      "reference": "No experiment reference.",
+      "provenance": "Migrated from the historical Properties array preset. Attribution and non-source fields need engineering review; not a validated experiment configuration.",
+      "layout": {
+        "rows": 3,
+        "columns": 3,
+        "spacing_x": 0.91,
+        "spacing_y": 0.91,
+        "center_x": 0,
+        "center_y": 0,
+        "z": null,
+        "ceiling_clearance_m": 0.032
+      },
+      "defaults": {
+        "enabled": true,
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "activation_mode": "scheduled",
+        "activation_time": 0,
+        "duration": 120,
+        "response_time_index": 50,
+        "activation_temperature": 341.15,
+        "ambient_temperature": 293.15,
+        "conduction_factor": 0,
+        "predicted_activation_time": null,
+        "feedback_interval": 1,
+        "triggered_activation_time": null,
+        "flow_input_mode": "mass_flow",
+        "operating_pressure_bar": null,
+        "k_factor_lpm_bar_sqrt": null,
+        "mass_flow_rate": 0.1,
+        "injection_velocity": 8,
+        "cone_inner_angle": 0,
+        "cone_outer_angle": 55,
+        "volume_median_diameter": null,
+        "droplet_min_diameter": 0.0002,
+        "droplet_mean_diameter": 0.0005,
+        "droplet_max_diameter": 0.0012,
+        "distribution_spread": 2.5,
+        "parcels_per_injector": 4000,
+        "water_temperature": 298
+      },
+      "derivations": {}
+    }
+  ]
+}

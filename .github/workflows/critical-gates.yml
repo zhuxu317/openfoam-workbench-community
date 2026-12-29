@@ -1,0 +1,66 @@
+name: Critical regression gates
+on:
+  pull_request:
+  push:
+    branches: [main, master, feat/engineering-baseline]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: critical-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            plugins/openfoam-workbench/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements-ci.txt
+      - name: Install portable dependencies from lockfiles
+        run: |
+          python -m pip install -r backend/requirements-ci.txt
+          npm ci --prefix frontend
+          npm ci --prefix plugins/openfoam-workbench
+      - name: Install isolated Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Fast gates
+        run: python scripts/regression_gates.py fast --artifacts "${RUNNER_TEMP}/prepfoam-fast"
+      - name: Core UI gates (mock APIs and independent Vite)
+        id: core
+        run: python scripts/regression_gates.py core --artifacts "${RUNNER_TEMP}/prepfoam-core"
+      - name: Upload gate logs and summaries
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: critical-gate-logs
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/prepfoam-fast/*.log
+            ${{ runner.temp }}/prepfoam-fast/results.json
+            ${{ runner.temp }}/prepfoam-core/*.log
+            ${{ runner.temp }}/prepfoam-core/results.json
+          if-no-files-found: ignore
+      - name: Upload browser failure evidence
+        uses: actions/upload-artifact@v4
+        if: ${{ failure() && steps.core.outcome == 'failure' }}
+        with:
+          name: critical-gate-browser-failure
+          retention-days: 3
+          path: |
+            ${{ runner.temp }}/prepfoam-core/ui/playwright/**/test-failed-*.png
+            ${{ runner.temp }}/prepfoam-core/ui/playwright/**/trace.zip
+          if-no-files-found: ignore

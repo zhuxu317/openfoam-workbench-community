@@ -1,0 +1,14 @@
+{
+  "units": "mm",
+  "tolerance": 0.4,
+  "operations": [
+    {"type": "box", "id": "base", "origin": [0, 0, 0], "size": [80, 50, 8]},
+    {"type": "box", "id": "fin_1", "origin": [8, 4, 8], "size": [4, 42, 28]},
+    {"type": "box", "id": "fin_2", "origin": [22, 4, 8], "size": [4, 42, 28]},
+    {"type": "box", "id": "fin_3", "origin": [36, 4, 8], "size": [4, 42, 28]},
+    {"type": "box", "id": "fin_4", "origin": [50, 4, 8], "size": [4, 42, 28]},
+    {"type": "box", "id": "fin_5", "origin": [64, 4, 8], "size": [4, 42, 28]},
+    {"type": "union", "id": "heat_sink", "operands": ["base", "fin_1", "fin_2", "fin_3", "fin_4", "fin_5"]}
+  ],
+  "patches": {}
+}

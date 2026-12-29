@@ -1,0 +1,17 @@
+{
+  "title": "Electronics cooling · Ventola heat sink",
+  "background": "Steady conjugate heat transfer through a 14-fin aluminium heat sink in a test duct. The reconstruction uses the lowest reported flow condition.",
+  "objectives": "Review source-surface temperature, aluminium-to-air heat transfer, and the balance of mass and energy in the air region.",
+  "modeling_plan": "OpenCFD v2306 chtMultiRegionSimpleFoam. Use 0.054 m³/s of air at 296.95 K and 56.64 W at the underside heat source. Use the paired thermal patches and review the native structured mesh and interface split.",
+  "validation_plan": "Check both meshes and interface coverage. Compare integrated source power and air sensible gain, then review residuals, mesh and domain sensitivity before comparison with the reported thermal resistance.",
+  "geometry_scope": "The preview is the saved external surface of the heat sink. The duct and two-region structured topology are defined by the original blockMeshDict.",
+  "references": [
+    {
+      "title": "Ventola et al., Energies 2016, 9(8), 608",
+      "kind": "paper",
+      "url": "https://doi.org/10.3390/en9080608",
+      "relevance": "Heat-sink dimensions, airflow and source power for the reference condition.",
+      "differences": "The original paper used an analytical model and experiments. This is an independent OpenFOAM reconstruction."
+    }
+  ]
+}

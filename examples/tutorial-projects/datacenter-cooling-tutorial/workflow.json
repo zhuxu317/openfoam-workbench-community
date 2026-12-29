@@ -1,0 +1,32 @@
+{
+  "geometry": {
+    "case_path": "",
+    "success": true,
+    "mesh_kind": "snappyHexMesh",
+    "nodes": 0,
+    "tets": 0,
+    "params": {
+      "source": "geometry-studio",
+      "modules": []
+    }
+  },
+  "solverConfig": {
+    "profile": "buoyantPimpleFoam-v2206",
+    "application": "buoyantPimpleFoam",
+    "openfoam_version": "v2206",
+    "transient": true,
+    "simulation_type": "Data-center cooling"
+  },
+  "physics": {
+    "enabledModels": [
+      "transport.newtonian",
+      "turbulence.kOmegaSST",
+      "thermo.heRhoThermo"
+    ]
+  },
+  "configurationStatus": {
+    "saved": true,
+    "dictionaries": "not_prepared",
+    "runnable": false
+  }
+}

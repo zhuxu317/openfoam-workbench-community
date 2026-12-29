@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "solver_profile": "chtMultiRegionSimpleFoam-v2306",
+  "intent": {
+    "heat_transfer": {
+      "value": true,
+      "unit": "",
+      "status": "example",
+      "source": "Ventola low-flow reconstruction"
+    },
+    "multi_region": {
+      "value": true,
+      "unit": "",
+      "status": "example",
+      "source": "Ventola low-flow reconstruction"
+    },
+    "time_mode": {
+      "value": "steady",
+      "unit": "",
+      "status": "example",
+      "source": "Ventola low-flow reconstruction"
+    }
+  },
+  "parameters": {
+    "inlet_flow_rate": {
+      "value": 0.054,
+      "unit": "m³/s",
+      "status": "example",
+      "source": "Ventola low-flow reconstruction"
+    },
+    "heat_source_power": {
+      "value": 56.64,
+      "unit": "W",
+      "status": "example",
+      "source": "Ventola low-flow reconstruction"
+    },
+    "ambient_temperature": {
+      "value": 296.95,
+      "unit": "K",
+      "status": "example",
+      "source": "Ventola low-flow reconstruction"
+    }
+  },
+  "region_model": {
+    "regions": [
+      {
+        "name": "air",
+        "kind": "fluid",
+        "material": "Air",
+        "physics": [
+          "kOmegaSST",
+          "energy"
+        ]
+      },
+      {
+        "name": "aluminium",
+        "kind": "solid",
+        "material": "Aluminium",
+        "physics": [
+          "heat_conduction"
+        ]
+      }
+    ],
+    "interfaces": [
+      {
+        "name": "thermal_contact",
+        "kind": "thermal",
+        "side_a": {
+          "region": "air",
+          "patch": "air_to_aluminium"
+        },
+        "side_b": {
+          "region": "aluminium",
+          "patch": "aluminium_to_air"
+        }
+      }
+    ]
+  },
+  "notes": [
+    "The surface preview is for inspection. Use system/blockMeshDict for the original structured mesh, then split and check both regions."
+  ]
+}

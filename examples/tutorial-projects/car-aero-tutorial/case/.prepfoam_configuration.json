@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "solver_profile": "simpleFoam-v2206",
+  "parameters": {
+    "domain_min_m": {
+      "value": [
+        -7,
+        -4,
+        0
+      ],
+      "unit": "m",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    },
+    "domain_max_m": {
+      "value": [
+        12,
+        4,
+        5
+      ],
+      "unit": "m",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    },
+    "inlet_speed": {
+      "value": 20,
+      "unit": "m/s",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    },
+    "density": {
+      "value": 1.225,
+      "unit": "kg/m3",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    },
+    "kinematic_viscosity": {
+      "value": 1.5e-05,
+      "unit": "m2/s",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    },
+    "reference_area": {
+      "value": 2.2,
+      "unit": "m2",
+      "status": "example",
+      "note": "Teaching assumption; review before native preparation."
+    }
+  },
+  "notes": [
+    "A small editable car shape with two explicit design variables. Review an external-flow setup and use a manual baseline/variant/drag-comparison workflow.",
+    "Simplified teaching body and four stationary wheels; this is not a DrivAer model or validated aerodynamic benchmark.",
+    "20 m/s inlet; moving-ground and wheel-rotation choices require review. Forces and reference area must be defined before comparing Cd.",
+    "The two variables are declared for review and manual variants. Automated parameter sweeps, optimization and external-flow mesh qualification are not implemented."
+  ],
+  "boundaries": [
+    {
+      "name": "inlet",
+      "parameters": {
+        "velocity": {
+          "value": [
+            20,
+            0,
+            0
+          ],
+          "unit": "m/s",
+          "status": "example",
+          "note": "Teaching assumption; review before native preparation."
+        }
+      }
+    },
+    {
+      "name": "outlet",
+      "parameters": {
+        "pressure": {
+          "value": 0,
+          "unit": "m2/s2",
+          "status": "example",
+          "note": "Teaching assumption; review before native preparation."
+        }
+      }
+    }
+  ]
+}

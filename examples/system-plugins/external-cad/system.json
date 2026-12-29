@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "community.external-cad",
+  "version": "1.0.0",
+  "name": "External CAD",
+  "description": "Exchange a CAD export with Workbench using explicit dimensions and source units.",
+  "category": "geometry",
+  "icon": "geometry",
+  "adapter": "file_exchange",
+  "software": "NX, SolidWorks or another installed CAD tool",
+  "min_workbench": "0.11.9",
+  "ports": [
+    {"id":"source","label":"Source geometry","direction":"in","data_type":"geometry"},
+    {"id":"geometry","label":"Exported geometry","direction":"out","data_type":"geometry"}
+  ],
+  "parameters": [
+    {"name":"length","label":"Length","kind":"number","unit":"mm","minimum":0.01,"description":"Requested dimension; set a value only when its CAD meaning is known.","binding":""}
+  ],
+  "agent_notes": "Read the exact saved instance request. Confirm the available CAD tool and identify the native parameter binding. Preserve the original native model. Export STEP with explicit units and register the export. Do not claim a requested dimension was applied without checking the exported model. Opening a Studio draft does not adopt active geometry or regenerate a mesh.",
+  "license": "MIT"
+}

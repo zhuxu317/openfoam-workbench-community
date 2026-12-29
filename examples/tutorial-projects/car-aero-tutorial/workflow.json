@@ -1,0 +1,31 @@
+{
+  "geometry": {
+    "case_path": "",
+    "success": true,
+    "mesh_kind": "snappyHexMesh",
+    "nodes": 0,
+    "tets": 0,
+    "params": {
+      "source": "geometry-studio",
+      "modules": []
+    }
+  },
+  "solverConfig": {
+    "profile": "simpleFoam-v2206",
+    "application": "simpleFoam",
+    "openfoam_version": "v2206",
+    "transient": false,
+    "simulation_type": "Car aerodynamics study"
+  },
+  "physics": {
+    "enabledModels": [
+      "transport.newtonian",
+      "turbulence.kOmegaSST"
+    ]
+  },
+  "configurationStatus": {
+    "saved": true,
+    "dictionaries": "not_prepared",
+    "runnable": false
+  }
+}

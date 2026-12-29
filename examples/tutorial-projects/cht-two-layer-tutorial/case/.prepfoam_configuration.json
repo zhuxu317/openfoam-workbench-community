@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "solver_profile": "chtMultiRegionSimpleFoam-v2306",
+  "intent": {
+    "buoyancy": {
+      "value": false,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "combustion": {
+      "value": false,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "pyrolysis": {
+      "value": false,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "droplets": {
+      "value": false,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "surface_film": {
+      "value": false,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "phase_change": {
+      "value": false,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "free_surface": {
+      "value": false,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "particles": {
+      "value": false,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "moving_boundaries": {
+      "value": false,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "heat_transfer": {
+      "value": true,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "multi_region": {
+      "value": true,
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "predicted_quantities": {
+      "value": [
+        "temperature",
+        "heat flux"
+      ],
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "fluid": {
+      "value": "air",
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "time_mode": {
+      "value": "steady",
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "density_assumption": {
+      "value": "variable",
+      "unit": "",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    }
+  },
+  "parameters": {
+    "hot_temperature": {
+      "value": 350,
+      "unit": "K",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "cold_temperature": {
+      "value": 300,
+      "unit": "K",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    },
+    "end_time": {
+      "value": 1000,
+      "unit": "iterations",
+      "status": "example",
+      "source": "Two-layer teaching model; review assumptions"
+    }
+  },
+  "region_model": {
+    "schema_version": 1,
+    "regions": [
+      {
+        "name": "air",
+        "kind": "fluid",
+        "material": "Teaching air",
+        "physics": [
+          "laminar",
+          "energy"
+        ],
+        "properties": {
+          "Cp": {
+            "value": 1000,
+            "unit": "J/(kg K)",
+            "source": "Two-layer teaching assumption"
+          },
+          "mu": {
+            "value": 1.8e-05,
+            "unit": "Pa s",
+            "source": "Two-layer teaching assumption"
+          },
+          "Pr": {
+            "value": 0.72,
+            "unit": "1",
+            "source": "Two-layer teaching assumption"
+          }
+        }
+      },
+      {
+        "name": "plate",
+        "kind": "solid",
+        "material": "Teaching solid",
+        "physics": [
+          "heat_conduction"
+        ],
+        "properties": {
+          "Cp": {
+            "value": 1000,
+            "unit": "J/(kg K)",
+            "source": "Two-layer teaching assumption"
+          },
+          "rho": {
+            "value": 1000,
+            "unit": "kg/m3",
+            "source": "Two-layer teaching assumption"
+          },
+          "kappa": {
+            "value": 1,
+            "unit": "W/(m K)",
+            "source": "Two-layer teaching assumption"
+          }
+        }
+      }
+    ],
+    "interfaces": [
+      {
+        "name": "thermal_contact",
+        "kind": "thermal",
+        "side_a": {
+          "region": "air",
+          "patch": "air_to_plate"
+        },
+        "side_b": {
+          "region": "plate",
+          "patch": "plate_to_air"
+        }
+      }
+    ]
+  },
+  "notes": [
+    "OpenCFD2306 only. Two 0.01 m layers; 0.1 m × 0.01 m interface. 320 cells total; zero gravity/velocity, fixed 350/300 K walls, laminar constant properties. This verifies thermal coupling and conservation, not forced convection or mechanical FSI. Analytical heat flux: (Th-Tc)/(0.01/0.025+0.01/1)."
+  ]
+}

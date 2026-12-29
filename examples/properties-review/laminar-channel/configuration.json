@@ -1,0 +1,361 @@
+{
+  "schema_version": 2,
+  "solver_profile": "pimpleFoam-v2206",
+  "editor_origin": "manual_box_v1",
+  "inlet_function": {
+    "patch": "boundary_xmin",
+    "field": "U",
+    "direction": "positive_x",
+    "spatial_profile": "parabolic_y",
+    "temporal_profile": "table",
+    "time_values_s_mps": [
+      [
+        0,
+        0
+      ],
+      [
+        0.01,
+        0
+      ],
+      [
+        0.02,
+        0.02
+      ],
+      [
+        0.04,
+        0.02
+      ]
+    ],
+    "origin_y_m": 0,
+    "height_m": 0.04,
+    "source": "example"
+  },
+  "geometry": {
+    "units": "m",
+    "boxes": [],
+    "domain_min_m": [
+      0,
+      0,
+      0
+    ],
+    "domain_max_m": [
+      0.3,
+      0.04,
+      0.01
+    ]
+  },
+  "geometry_groups": [],
+  "intent": {
+    "buoyancy": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "combustion": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "density_assumption": {
+      "value": "constant",
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "droplets": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "fluid": {
+      "value": "water",
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "free_surface": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "heat_transfer": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "moving_boundaries": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "multi_region": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "particles": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "phase_change": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "predicted_quantities": {
+      "value": [
+        "velocity",
+        "pressure"
+      ],
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "pyrolysis": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "surface_film": {
+      "value": false,
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "time_mode": {
+      "value": "transient",
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    }
+  },
+  "boundaries": [
+    {
+      "name": "boundary_xmin",
+      "target": "xmin",
+      "parameters": {
+        "role": {
+          "value": "inlet",
+          "unit": null,
+          "status": "example",
+          "source": "Workbench laminar channel teaching example",
+          "page": null,
+          "note": ""
+        },
+        "velocity": {
+          "value": [
+            0.02,
+            0,
+            0
+          ],
+          "unit": "m/s",
+          "status": "example",
+          "source": "Workbench laminar channel teaching example",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "boundary_xmax",
+      "target": "xmax",
+      "parameters": {
+        "pressure": {
+          "value": 0,
+          "unit": "m2/s2",
+          "status": "example",
+          "source": "Workbench laminar channel teaching example",
+          "page": null,
+          "note": ""
+        },
+        "role": {
+          "value": "outlet",
+          "unit": null,
+          "status": "example",
+          "source": "Workbench laminar channel teaching example",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "boundary_ymin",
+      "target": "ymin",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Workbench laminar channel teaching example",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "boundary_ymax",
+      "target": "ymax",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Workbench laminar channel teaching example",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "boundary_zmin",
+      "target": "zmin",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Workbench laminar channel teaching example",
+          "page": null,
+          "note": ""
+        }
+      }
+    },
+    {
+      "name": "boundary_zmax",
+      "target": "zmax",
+      "parameters": {
+        "role": {
+          "value": "wall",
+          "unit": null,
+          "status": "example",
+          "source": "Workbench laminar channel teaching example",
+          "page": null,
+          "note": ""
+        }
+      }
+    }
+  ],
+  "materials": [],
+  "ignitors": [],
+  "sprinklers": [],
+  "monitors": [],
+  "surface_film": null,
+  "parameters": {
+    "delta_t": {
+      "value": 0.005,
+      "unit": "s",
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "end_time": {
+      "value": 0.04,
+      "unit": "s",
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "initial_pressure": {
+      "value": 0,
+      "unit": "m2/s2",
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "initial_velocity": {
+      "value": [
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s",
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "kinematic_viscosity": {
+      "value": 0.000001,
+      "unit": "m2/s",
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "mesh_cells": {
+      "value": [
+        24,
+        12,
+        2
+      ],
+      "unit": "1",
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "turbulence_model": {
+      "value": "laminar",
+      "unit": null,
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    },
+    "write_interval": {
+      "value": 0.005,
+      "unit": "s",
+      "status": "example",
+      "source": "Workbench laminar channel teaching example",
+      "page": null,
+      "note": ""
+    }
+  },
+  "notes": [
+    "Laminar teaching example; inlet curves are boundary definitions, not a solved velocity field."
+  ]
+}

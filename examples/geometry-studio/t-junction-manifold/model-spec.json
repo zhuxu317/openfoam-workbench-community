@@ -1,0 +1,11 @@
+{
+  "units": "m",
+  "tolerance": 0.02,
+  "operations": [
+    {"type": "cylinder", "id": "main", "origin": [0, 0, 0], "radius": 0.5, "height": 4, "direction": [1, 0, 0]},
+    {"type": "cylinder", "id": "branch_a", "origin": [1.5, 0, 0], "radius": 0.35, "height": 2, "direction": [0, 1, 0]},
+    {"type": "cylinder", "id": "branch_b", "origin": [2.5, 0, 0], "radius": 0.35, "height": 2, "direction": [0, -1, 0]},
+    {"type": "union", "id": "manifold", "operands": ["main", "branch_a", "branch_b"]}
+  ],
+  "patches": {}
+}

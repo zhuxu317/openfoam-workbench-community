@@ -1,0 +1,7 @@
+{
+  "fixture_id": "small-pool-fire-2d",
+  "source_basename": "smallPoolFire2D",
+  "template_key": "combustion_firefoam_les_smallpoolfire2d",
+  "openfoam_version": "OpenFOAM-v2206",
+  "application": "fireFoam"
+}

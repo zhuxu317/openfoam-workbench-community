@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="448" viewBox="0 0 320 320" role="img">
+<title>Separated flow · schematic</title>
+<defs>
+ <pattern id="dots" x="4" y="4" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#b3cadd"/></pattern>
+ <linearGradient id="air" x2="0" y2="1"><stop stop-color="#d7f4f6"/><stop offset="1" stop-color="#9cd0df"/></linearGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#ebf6fc"/><stop offset="1" stop-color="#93bade"/></linearGradient>
+ <linearGradient id="heat" x2="0" y2="1"><stop stop-color="#fdd391"/><stop offset="1" stop-color="#e27838"/></linearGradient>
+ <marker id="head" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#008a91"/></marker>
+</defs>
+<rect width="320" height="320" fill="#f1f7fc"/>
+<rect width="320" height="320" fill="url(#dots)"/>
+<g stroke="#264b6d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M30 92H286V232H79V183H30Z" fill="url(#air)" /><path d="M46 92V183" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M62 92V183" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M78 92V183" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M94 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M110 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M126 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M142 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M158 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M174 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M190 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M206 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M222 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M238 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M254 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M270 92V232" fill="none" stroke="#5c8dae" stroke-width=".75"/><path d="M30 108H286" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M30 126H286" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M30 144H286" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M30 162H286" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M30 180H286" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M79 198H286" fill="none" stroke="#5c8dae" stroke-width=".75"/>
+<path d="M79 216H286" fill="none" stroke="#5c8dae" stroke-width=".75"/><path d="M18 114H295" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/><path d="M18 142H79C119 142 213 178 292 178" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/><path d="M105 212c41 22 58-20 27-24c-19-3-29 9-28 16" fill="none" stroke="#008a91" stroke-width="2.4" marker-end="url(#head)"/>
+</g>
+</svg>

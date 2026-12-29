@@ -1,0 +1,12 @@
+{
+  "body_length": {
+    "value": 4.5,
+    "unit": "m",
+    "label": "Body length"
+  },
+  "cabin_height": {
+    "value": 0.65,
+    "unit": "m",
+    "label": "Cabin height"
+  }
+}

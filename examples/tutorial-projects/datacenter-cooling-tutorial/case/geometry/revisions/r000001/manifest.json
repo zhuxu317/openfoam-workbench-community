@@ -1,0 +1,1817 @@
+{
+  "schema_version": 3,
+  "revision": "r000001",
+  "parent_revision": null,
+  "adapter": "build123d",
+  "source_format": "build123d",
+  "geometry_hash": "3941563ddd87ed661cb2f8502f55d3891cff1dbe6b1bbb9ce04ac29ee7e194a5",
+  "artifact_hashes": {
+    "body-06b655a71566d213.stl": "ad0e309dc5d3d569742105c8b94724448a78da35e9799cadd1a9d9a14e8eff8a",
+    "geometry-fingerprints.json": "06a411094a1adb4639c2433345713033d40c7c678be1f6e0720ca6425fff46db",
+    "source-9690c9ae89ea77eebbef1776ee2b1bb0b4eceb5f598fc82298836a5fdab76513.cad.py": "9690c9ae89ea77eebbef1776ee2b1bb0b4eceb5f598fc82298836a5fdab76513",
+    "patch-map.json": "62fe4749bf066c2b623a5ee173efc0e078cc8753a7a131e2352f3a911312b89b",
+    "body-0580f37926cdbb64.stl": "f2a07ecd9d067ab6641082775e714d2e07b43aebfa21dc7d44cdcbbd2a0edfcf",
+    "body-b27b7bb4bbf759de.stl": "d7349a84b3b49867e10941a493812518ff685debcc7b7041f46c23dd021b9fdb",
+    "body-7fd404722456a682.stl": "a04e062d6bc292060143e263c7a9fbb4b410e5233a31a2edb8af3cd0f26364a1",
+    "validation.json": "6061d879da5a8685edd34888f0e4cab19cd7ee52380eca4726eaf20270f7f3e6",
+    "model.usda": "f8b575fe85a5084b6b0efc5c475652527bb4b98c671e151cb5c9d6df4dd7de29",
+    "model.brep": "d1eee5db6bf47974f116d6ce3de8a6c4b99556ffd6cf22af95fc7cd96b846bd6",
+    "body-ea1479e04915a07b.stl": "b358899498e99fb76b91cc8038c4a3dfcf806726dd084d84175a9e5a517dbbc1",
+    "preview.json": "2c6da121767a50593a5dd7fdeff0932568346bdac99c8b0aec1db1ce5f770597",
+    "model.glb": "2591234dd1f14254ff13e727e5f9b574aab67a46ec8fef98c601313ad0e2a09d",
+    "entity-map.json": "54cf7f6aea0affb732ed32193c070698b7dc937fed0de0cddd174075fbd9071c",
+    "body-1edeea0fa3a21e09.stl": "180c94965547e779cbaf3ca9d2c64fcfe45e183984d2b41b6ea9bd2671415722",
+    "surface.stl": "609ac09953c8e93483baa2e1ef9d63f1a420a0b4e9f6383b120b481e243c1d16",
+    "model-spec.json": "370d92d8093dfae8c822dcb77fe237fea49c3d16927a939eff1152e0dabbec3f",
+    "body-2797f5677d68be7f.stl": "fa55756635fee7240100fefc490ccb7fda2e82915935d627130b15d64919bc25",
+    "body-6306c9fd8ffb8174.stl": "4b9b80d34ced87232f71f4cf6cde68bd876acf7e35c0f4edf62e72c4bcfed526"
+  },
+  "units": "m",
+  "export_units": "m",
+  "coordinate_system": "right-handed",
+  "solid_count": 8,
+  "face_count": 48,
+  "watertight": true,
+  "validation_report": {
+    "watertight": true,
+    "normals_consistent": true,
+    "invalid_faces": 0,
+    "empty": false,
+    "bounds": {
+      "min": [
+        0.0,
+        0.0,
+        -0.1
+      ],
+      "max": [
+        12.0,
+        8.0,
+        2.0
+      ]
+    },
+    "units": "m",
+    "coordinate_system": "right-handed",
+    "surface_area": 263.84000000000003,
+    "volume": 22.239999999999995,
+    "centroid": [
+      4.676258992805756,
+      4.000000000000001,
+      0.5467625899280575
+    ],
+    "non_manifold_edges": 0,
+    "self_intersection": null,
+    "region_connectivity": 8,
+    "meshability": "requires-native-mesh-check",
+    "errors": [],
+    "warnings": [],
+    "status": "passed",
+    "body_count": 8,
+    "solid_count": 8,
+    "mesh_body_count": 0,
+    "checked": [
+      "surface closure",
+      "triangle degeneracy",
+      "edge incidence",
+      "winding consistency"
+    ],
+    "not_checked": [
+      "CFD volume mesh quality",
+      "boundary condition compatibility",
+      "solver readiness",
+      "surface self-intersection"
+    ],
+    "patch_coverage": 0.0,
+    "boundary_review_required": true
+  },
+  "patches": [
+    {
+      "name": "walls",
+      "face_ids": [
+        "room_floor:face:0000",
+        "room_floor:face:0001",
+        "room_floor:face:0002",
+        "room_floor:face:0003",
+        "room_floor:face:0004",
+        "room_floor:face:0005",
+        "rack_0_0:face:0000",
+        "rack_0_0:face:0001",
+        "rack_0_0:face:0002",
+        "rack_0_0:face:0003",
+        "rack_0_0:face:0004",
+        "rack_0_0:face:0005",
+        "rack_1_0:face:0000",
+        "rack_1_0:face:0001",
+        "rack_1_0:face:0002",
+        "rack_1_0:face:0003",
+        "rack_1_0:face:0004",
+        "rack_1_0:face:0005",
+        "rack_0_1:face:0000",
+        "rack_0_1:face:0001",
+        "rack_0_1:face:0002",
+        "rack_0_1:face:0003",
+        "rack_0_1:face:0004",
+        "rack_0_1:face:0005",
+        "rack_1_1:face:0000",
+        "rack_1_1:face:0001",
+        "rack_1_1:face:0002",
+        "rack_1_1:face:0003",
+        "rack_1_1:face:0004",
+        "rack_1_1:face:0005",
+        "rack_0_2:face:0000",
+        "rack_0_2:face:0001",
+        "rack_0_2:face:0002",
+        "rack_0_2:face:0003",
+        "rack_0_2:face:0004",
+        "rack_0_2:face:0005",
+        "rack_1_2:face:0000",
+        "rack_1_2:face:0001",
+        "rack_1_2:face:0002",
+        "rack_1_2:face:0003",
+        "rack_1_2:face:0004",
+        "rack_1_2:face:0005",
+        "cooling_unit:face:0000",
+        "cooling_unit:face:0001",
+        "cooling_unit:face:0002",
+        "cooling_unit:face:0003",
+        "cooling_unit:face:0004",
+        "cooling_unit:face:0005"
+      ],
+      "triangle_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ]
+    }
+  ],
+  "impact": {
+    "base_revision": null,
+    "geometry_changed": true,
+    "shape_changed": null,
+    "discretization_changed": null,
+    "semantic_changed": null,
+    "changed_parameters": [
+      "geometry.tolerance",
+      "source.rack_height"
+    ],
+    "added_groups": [
+      "walls"
+    ],
+    "removed_groups": [],
+    "changed_groups": [],
+    "bodies_added": 8,
+    "bodies_removed": 0,
+    "mesh": "stale",
+    "boundary_conditions": "stale",
+    "solver_setup": "valid"
+  },
+  "assets": [],
+  "tessellation_tolerance": 0.003,
+  "tessellation_semantics": "chord-height",
+  "body_count": 8,
+  "bounds": {
+    "min": [
+      0.0,
+      0.0,
+      -0.1
+    ],
+    "max": [
+      12.0,
+      8.0,
+      2.0
+    ]
+  },
+  "parameters": [
+    {
+      "name": "geometry.tolerance",
+      "label": "Geometry tolerance",
+      "value": 0.003,
+      "step": 0.005,
+      "integer": false,
+      "unit": "m",
+      "kind": "number",
+      "source": "geometry-studio",
+      "operation_id": ""
+    },
+    {
+      "name": "source.rack_height",
+      "label": "Rack envelope height",
+      "value": 2.0,
+      "step": 1.0,
+      "integer": false,
+      "unit": "m",
+      "kind": "number",
+      "source": "geometry-studio",
+      "operation_id": "source"
+    }
+  ],
+  "groups": [
+    {
+      "name": "walls",
+      "role": "wall",
+      "classification": "includes_unassigned",
+      "selector": {
+        "faces": [
+          "room_floor:face:0000",
+          "room_floor:face:0001",
+          "room_floor:face:0002",
+          "room_floor:face:0003",
+          "room_floor:face:0004",
+          "room_floor:face:0005",
+          "rack_0_0:face:0000",
+          "rack_0_0:face:0001",
+          "rack_0_0:face:0002",
+          "rack_0_0:face:0003",
+          "rack_0_0:face:0004",
+          "rack_0_0:face:0005",
+          "rack_1_0:face:0000",
+          "rack_1_0:face:0001",
+          "rack_1_0:face:0002",
+          "rack_1_0:face:0003",
+          "rack_1_0:face:0004",
+          "rack_1_0:face:0005",
+          "rack_0_1:face:0000",
+          "rack_0_1:face:0001",
+          "rack_0_1:face:0002",
+          "rack_0_1:face:0003",
+          "rack_0_1:face:0004",
+          "rack_0_1:face:0005",
+          "rack_1_1:face:0000",
+          "rack_1_1:face:0001",
+          "rack_1_1:face:0002",
+          "rack_1_1:face:0003",
+          "rack_1_1:face:0004",
+          "rack_1_1:face:0005",
+          "rack_0_2:face:0000",
+          "rack_0_2:face:0001",
+          "rack_0_2:face:0002",
+          "rack_0_2:face:0003",
+          "rack_0_2:face:0004",
+          "rack_0_2:face:0005",
+          "rack_1_2:face:0000",
+          "rack_1_2:face:0001",
+          "rack_1_2:face:0002",
+          "rack_1_2:face:0003",
+          "rack_1_2:face:0004",
+          "rack_1_2:face:0005",
+          "cooling_unit:face:0000",
+          "cooling_unit:face:0001",
+          "cooling_unit:face:0002",
+          "cooling_unit:face:0003",
+          "cooling_unit:face:0004",
+          "cooling_unit:face:0005"
+        ],
+        "body_ids": [
+          "cooling_unit",
+          "rack_0_0",
+          "rack_0_1",
+          "rack_0_2",
+          "rack_1_0",
+          "rack_1_1",
+          "rack_1_2",
+          "room_floor"
+        ],
+        "descriptors": [
+          {
+            "face_id": "room_floor:face:0000",
+            "body_id": "room_floor",
+            "label": "Plane 1",
+            "center": [
+              0.0,
+              4.0,
+              -0.05
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 0.8,
+            "bounds": {
+              "min": [
+                0.0,
+                0.0,
+                -0.1
+              ],
+              "max": [
+                0.0,
+                8.0,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "d6fc6847061ceaac7f9a"
+          },
+          {
+            "face_id": "room_floor:face:0001",
+            "body_id": "room_floor",
+            "label": "Plane 2",
+            "center": [
+              12.0,
+              4.0,
+              -0.05
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 0.8,
+            "bounds": {
+              "min": [
+                12.0,
+                0.0,
+                -0.1
+              ],
+              "max": [
+                12.0,
+                8.0,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "882e892c58c605e241de"
+          },
+          {
+            "face_id": "room_floor:face:0002",
+            "body_id": "room_floor",
+            "label": "Plane 3",
+            "center": [
+              6.0,
+              0.0,
+              -0.05
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                0.0,
+                0.0,
+                -0.1
+              ],
+              "max": [
+                12.0,
+                0.0,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "dfb687e69fe810c1d071"
+          },
+          {
+            "face_id": "room_floor:face:0003",
+            "body_id": "room_floor",
+            "label": "Plane 4",
+            "center": [
+              6.0,
+              8.0,
+              -0.05
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                0.0,
+                8.0,
+                -0.1
+              ],
+              "max": [
+                12.0,
+                8.0,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "f28f36a781f8163b62e7"
+          },
+          {
+            "face_id": "room_floor:face:0004",
+            "body_id": "room_floor",
+            "label": "Plane 5",
+            "center": [
+              6.0,
+              4.0,
+              -0.1
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 96.0,
+            "bounds": {
+              "min": [
+                0.0,
+                0.0,
+                -0.1
+              ],
+              "max": [
+                12.0,
+                8.0,
+                -0.1
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "a5d5f30f521cc2f7d7ce"
+          },
+          {
+            "face_id": "room_floor:face:0005",
+            "body_id": "room_floor",
+            "label": "Plane 6",
+            "center": [
+              6.0,
+              4.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 96.0,
+            "bounds": {
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                12.0,
+                8.0,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "b0935408b68a6aafcca6"
+          },
+          {
+            "face_id": "rack_0_0:face:0000",
+            "body_id": "rack_0_0",
+            "label": "Plane 1",
+            "center": [
+              2.7,
+              2.5,
+              1.0
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                2.7,
+                1.9,
+                0.0
+              ],
+              "max": [
+                2.7,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "f8caa38209279fd66ee3"
+          },
+          {
+            "face_id": "rack_0_0:face:0001",
+            "body_id": "rack_0_0",
+            "label": "Plane 2",
+            "center": [
+              3.3,
+              2.5,
+              1.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                3.3,
+                1.9,
+                0.0
+              ],
+              "max": [
+                3.3,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "ebc44c371cd7e201c0ec"
+          },
+          {
+            "face_id": "rack_0_0:face:0002",
+            "body_id": "rack_0_0",
+            "label": "Plane 3",
+            "center": [
+              3.0,
+              1.9,
+              1.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                2.7,
+                1.9,
+                0.0
+              ],
+              "max": [
+                3.3,
+                1.9,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "36c5ab650f6ca740a6ce"
+          },
+          {
+            "face_id": "rack_0_0:face:0003",
+            "body_id": "rack_0_0",
+            "label": "Plane 4",
+            "center": [
+              3.0,
+              3.1,
+              1.0
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                2.7,
+                3.1,
+                0.0
+              ],
+              "max": [
+                3.3,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "da0011a1e76b0ec8886e"
+          },
+          {
+            "face_id": "rack_0_0:face:0004",
+            "body_id": "rack_0_0",
+            "label": "Plane 5",
+            "center": [
+              3.0,
+              2.5,
+              0.0
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                2.7,
+                1.9,
+                0.0
+              ],
+              "max": [
+                3.3,
+                3.1,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "90f332bb1f1e5e965cd6"
+          },
+          {
+            "face_id": "rack_0_0:face:0005",
+            "body_id": "rack_0_0",
+            "label": "Plane 6",
+            "center": [
+              3.0,
+              2.5,
+              2.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                2.7,
+                1.9,
+                2.0
+              ],
+              "max": [
+                3.3,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "1a23aeb4a18abd40e5f8"
+          },
+          {
+            "face_id": "rack_1_0:face:0000",
+            "body_id": "rack_1_0",
+            "label": "Plane 1",
+            "center": [
+              2.7,
+              5.5,
+              1.0
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                2.7,
+                4.9,
+                0.0
+              ],
+              "max": [
+                2.7,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "f0998653f027328397c5"
+          },
+          {
+            "face_id": "rack_1_0:face:0001",
+            "body_id": "rack_1_0",
+            "label": "Plane 2",
+            "center": [
+              3.3,
+              5.5,
+              1.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                3.3,
+                4.9,
+                0.0
+              ],
+              "max": [
+                3.3,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "8b317454e5e2319d86b8"
+          },
+          {
+            "face_id": "rack_1_0:face:0002",
+            "body_id": "rack_1_0",
+            "label": "Plane 3",
+            "center": [
+              3.0,
+              4.9,
+              1.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                2.7,
+                4.9,
+                0.0
+              ],
+              "max": [
+                3.3,
+                4.9,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "4e9d3f6a9938b3896e5e"
+          },
+          {
+            "face_id": "rack_1_0:face:0003",
+            "body_id": "rack_1_0",
+            "label": "Plane 4",
+            "center": [
+              3.0,
+              6.1,
+              1.0
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                2.7,
+                6.1,
+                0.0
+              ],
+              "max": [
+                3.3,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "ded6b25563ad32a79786"
+          },
+          {
+            "face_id": "rack_1_0:face:0004",
+            "body_id": "rack_1_0",
+            "label": "Plane 5",
+            "center": [
+              3.0,
+              5.5,
+              0.0
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                2.7,
+                4.9,
+                0.0
+              ],
+              "max": [
+                3.3,
+                6.1,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "406cbab02934d60f9328"
+          },
+          {
+            "face_id": "rack_1_0:face:0005",
+            "body_id": "rack_1_0",
+            "label": "Plane 6",
+            "center": [
+              3.0,
+              5.5,
+              2.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                2.7,
+                4.9,
+                2.0
+              ],
+              "max": [
+                3.3,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "0bb8643540e505842955"
+          },
+          {
+            "face_id": "rack_0_1:face:0000",
+            "body_id": "rack_0_1",
+            "label": "Plane 1",
+            "center": [
+              4.7,
+              2.5,
+              1.0
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                4.7,
+                1.9,
+                0.0
+              ],
+              "max": [
+                4.7,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "875c47c2c559c2f167cb"
+          },
+          {
+            "face_id": "rack_0_1:face:0001",
+            "body_id": "rack_0_1",
+            "label": "Plane 2",
+            "center": [
+              5.3,
+              2.5,
+              1.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                5.3,
+                1.9,
+                0.0
+              ],
+              "max": [
+                5.3,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "7912daf88cd9db71e5b4"
+          },
+          {
+            "face_id": "rack_0_1:face:0002",
+            "body_id": "rack_0_1",
+            "label": "Plane 3",
+            "center": [
+              5.0,
+              1.9,
+              1.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                4.7,
+                1.9,
+                0.0
+              ],
+              "max": [
+                5.3,
+                1.9,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "75566da1831a05b9fe10"
+          },
+          {
+            "face_id": "rack_0_1:face:0003",
+            "body_id": "rack_0_1",
+            "label": "Plane 4",
+            "center": [
+              5.0,
+              3.1,
+              1.0
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                4.7,
+                3.1,
+                0.0
+              ],
+              "max": [
+                5.3,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "c033aa934247ef668940"
+          },
+          {
+            "face_id": "rack_0_1:face:0004",
+            "body_id": "rack_0_1",
+            "label": "Plane 5",
+            "center": [
+              5.0,
+              2.5,
+              0.0
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                4.7,
+                1.9,
+                0.0
+              ],
+              "max": [
+                5.3,
+                3.1,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "27cc3380dd51be72a880"
+          },
+          {
+            "face_id": "rack_0_1:face:0005",
+            "body_id": "rack_0_1",
+            "label": "Plane 6",
+            "center": [
+              5.0,
+              2.5,
+              2.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                4.7,
+                1.9,
+                2.0
+              ],
+              "max": [
+                5.3,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "e4964320730fee9b8bc6"
+          },
+          {
+            "face_id": "rack_1_1:face:0000",
+            "body_id": "rack_1_1",
+            "label": "Plane 1",
+            "center": [
+              4.7,
+              5.5,
+              1.0
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                4.7,
+                4.9,
+                0.0
+              ],
+              "max": [
+                4.7,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "4a81cf4053433e210dc8"
+          },
+          {
+            "face_id": "rack_1_1:face:0001",
+            "body_id": "rack_1_1",
+            "label": "Plane 2",
+            "center": [
+              5.3,
+              5.5,
+              1.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                5.3,
+                4.9,
+                0.0
+              ],
+              "max": [
+                5.3,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "a00de53ad3bad4b19e11"
+          },
+          {
+            "face_id": "rack_1_1:face:0002",
+            "body_id": "rack_1_1",
+            "label": "Plane 3",
+            "center": [
+              5.0,
+              4.9,
+              1.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                4.7,
+                4.9,
+                0.0
+              ],
+              "max": [
+                5.3,
+                4.9,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "8a8f30b30fd87b9cd74d"
+          },
+          {
+            "face_id": "rack_1_1:face:0003",
+            "body_id": "rack_1_1",
+            "label": "Plane 4",
+            "center": [
+              5.0,
+              6.1,
+              1.0
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                4.7,
+                6.1,
+                0.0
+              ],
+              "max": [
+                5.3,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "38e2d1ef5d278a8ff2ec"
+          },
+          {
+            "face_id": "rack_1_1:face:0004",
+            "body_id": "rack_1_1",
+            "label": "Plane 5",
+            "center": [
+              5.0,
+              5.5,
+              0.0
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                4.7,
+                4.9,
+                0.0
+              ],
+              "max": [
+                5.3,
+                6.1,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "88c36ee5a9ccd105fd0a"
+          },
+          {
+            "face_id": "rack_1_1:face:0005",
+            "body_id": "rack_1_1",
+            "label": "Plane 6",
+            "center": [
+              5.0,
+              5.5,
+              2.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                4.7,
+                4.9,
+                2.0
+              ],
+              "max": [
+                5.3,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "42649611d8e11c40aad4"
+          },
+          {
+            "face_id": "rack_0_2:face:0000",
+            "body_id": "rack_0_2",
+            "label": "Plane 1",
+            "center": [
+              6.7,
+              2.5,
+              1.0
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                6.7,
+                1.9,
+                0.0
+              ],
+              "max": [
+                6.7,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "983cc964c164853b4432"
+          },
+          {
+            "face_id": "rack_0_2:face:0001",
+            "body_id": "rack_0_2",
+            "label": "Plane 2",
+            "center": [
+              7.3,
+              2.5,
+              1.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                7.3,
+                1.9,
+                0.0
+              ],
+              "max": [
+                7.3,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "94211bac5b380416eb36"
+          },
+          {
+            "face_id": "rack_0_2:face:0002",
+            "body_id": "rack_0_2",
+            "label": "Plane 3",
+            "center": [
+              7.0,
+              1.9,
+              1.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                6.7,
+                1.9,
+                0.0
+              ],
+              "max": [
+                7.3,
+                1.9,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "c45159fda8dab5bdd79d"
+          },
+          {
+            "face_id": "rack_0_2:face:0003",
+            "body_id": "rack_0_2",
+            "label": "Plane 4",
+            "center": [
+              7.0,
+              3.1,
+              1.0
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                6.7,
+                3.1,
+                0.0
+              ],
+              "max": [
+                7.3,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "0bcfd4b32e84db68cb0d"
+          },
+          {
+            "face_id": "rack_0_2:face:0004",
+            "body_id": "rack_0_2",
+            "label": "Plane 5",
+            "center": [
+              7.0,
+              2.5,
+              0.0
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                6.7,
+                1.9,
+                0.0
+              ],
+              "max": [
+                7.3,
+                3.1,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "0c1e547a2a5215be3548"
+          },
+          {
+            "face_id": "rack_0_2:face:0005",
+            "body_id": "rack_0_2",
+            "label": "Plane 6",
+            "center": [
+              7.0,
+              2.5,
+              2.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                6.7,
+                1.9,
+                2.0
+              ],
+              "max": [
+                7.3,
+                3.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "d79e2837faf9a7b83e48"
+          },
+          {
+            "face_id": "rack_1_2:face:0000",
+            "body_id": "rack_1_2",
+            "label": "Plane 1",
+            "center": [
+              6.7,
+              5.5,
+              1.0
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                6.7,
+                4.9,
+                0.0
+              ],
+              "max": [
+                6.7,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "852f3bd6be47cbf42c6e"
+          },
+          {
+            "face_id": "rack_1_2:face:0001",
+            "body_id": "rack_1_2",
+            "label": "Plane 2",
+            "center": [
+              7.3,
+              5.5,
+              1.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 2.4,
+            "bounds": {
+              "min": [
+                7.3,
+                4.9,
+                0.0
+              ],
+              "max": [
+                7.3,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "bef37e52da9230afe4ad"
+          },
+          {
+            "face_id": "rack_1_2:face:0002",
+            "body_id": "rack_1_2",
+            "label": "Plane 3",
+            "center": [
+              7.0,
+              4.9,
+              1.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                6.7,
+                4.9,
+                0.0
+              ],
+              "max": [
+                7.3,
+                4.9,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "9332c22b61b38a10c41c"
+          },
+          {
+            "face_id": "rack_1_2:face:0003",
+            "body_id": "rack_1_2",
+            "label": "Plane 4",
+            "center": [
+              7.0,
+              6.1,
+              1.0
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 1.2,
+            "bounds": {
+              "min": [
+                6.7,
+                6.1,
+                0.0
+              ],
+              "max": [
+                7.3,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "d8efa7abe5d4618edc8d"
+          },
+          {
+            "face_id": "rack_1_2:face:0004",
+            "body_id": "rack_1_2",
+            "label": "Plane 5",
+            "center": [
+              7.0,
+              5.5,
+              0.0
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                6.7,
+                4.9,
+                0.0
+              ],
+              "max": [
+                7.3,
+                6.1,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "50c5c55aa33f8a4a3ef3"
+          },
+          {
+            "face_id": "rack_1_2:face:0005",
+            "body_id": "rack_1_2",
+            "label": "Plane 6",
+            "center": [
+              7.0,
+              5.5,
+              2.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 0.72,
+            "bounds": {
+              "min": [
+                6.7,
+                4.9,
+                2.0
+              ],
+              "max": [
+                7.3,
+                6.1,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "7abd0909c3527b518e2f"
+          },
+          {
+            "face_id": "cooling_unit:face:0000",
+            "body_id": "cooling_unit",
+            "label": "Plane 1",
+            "center": [
+              0.3,
+              4.0,
+              1.0
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "area": 4.0,
+            "bounds": {
+              "min": [
+                0.3,
+                3.0,
+                0.0
+              ],
+              "max": [
+                0.3,
+                5.0,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "e7616047a2ee6f9d32ca"
+          },
+          {
+            "face_id": "cooling_unit:face:0001",
+            "body_id": "cooling_unit",
+            "label": "Plane 2",
+            "center": [
+              1.3,
+              4.0,
+              1.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "area": 4.0,
+            "bounds": {
+              "min": [
+                1.3,
+                3.0,
+                0.0
+              ],
+              "max": [
+                1.3,
+                5.0,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "921507af0798e25b901b"
+          },
+          {
+            "face_id": "cooling_unit:face:0002",
+            "body_id": "cooling_unit",
+            "label": "Plane 3",
+            "center": [
+              0.8,
+              3.0,
+              1.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "area": 2.0,
+            "bounds": {
+              "min": [
+                0.3,
+                3.0,
+                0.0
+              ],
+              "max": [
+                1.3,
+                3.0,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "f9be673c06351442003d"
+          },
+          {
+            "face_id": "cooling_unit:face:0003",
+            "body_id": "cooling_unit",
+            "label": "Plane 4",
+            "center": [
+              0.8,
+              5.0,
+              1.0
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "area": 2.0,
+            "bounds": {
+              "min": [
+                0.3,
+                5.0,
+                0.0
+              ],
+              "max": [
+                1.3,
+                5.0,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "9e9c4ddeeddc683bc52f"
+          },
+          {
+            "face_id": "cooling_unit:face:0004",
+            "body_id": "cooling_unit",
+            "label": "Plane 5",
+            "center": [
+              0.8,
+              4.0,
+              0.0
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "area": 2.0,
+            "bounds": {
+              "min": [
+                0.3,
+                3.0,
+                0.0
+              ],
+              "max": [
+                1.3,
+                5.0,
+                0.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "e66a33d792802fb49de2"
+          },
+          {
+            "face_id": "cooling_unit:face:0005",
+            "body_id": "cooling_unit",
+            "label": "Plane 6",
+            "center": [
+              0.8,
+              4.0,
+              2.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "area": 2.0,
+            "bounds": {
+              "min": [
+                0.3,
+                3.0,
+                2.0
+              ],
+              "max": [
+                1.3,
+                5.0,
+                2.0
+              ]
+            },
+            "surface_type": "plane",
+            "topology_signature": "f5161e2558771b20d5fe"
+          }
+        ]
+      }
+    }
+  ],
+  "shape_hash": "d1eee5db6bf47974f116d6ce3de8a6c4b99556ffd6cf22af95fc7cd96b846bd6",
+  "discretization_hash": "ef4df9be02c35d2ab9e9d41e0435067a912d9ce007b3048c774ffb1f852cc4a9",
+  "semantic_hash": "d02aa454846d6fe3b22c6027a659b2552be51a3c74aa359599b9c0bac97368c9",
+  "shape_units": "m",
+  "shape_method": "OCCT BREP v3 without triangulation plus original mesh topology; metre coordinates",
+  "fingerprint_source": "geometry-components-v1"
+}

@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Adapted from OpenFOAM v2206 tutorials/incompressible/simpleFoam/pitzDaily/0/U.
+FoamFile { object U; }
+internalField uniform (0 0 0);
+boundaryField
+{
+    inlet { type fixedValue; value uniform (10 0 0); }
+    outlet { type zeroGradient; }
+    upperWall { type noSlip; }
+    lowerWall { type noSlip; }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

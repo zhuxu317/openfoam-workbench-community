@@ -1,0 +1,2138 @@
+{
+  "action_schema_version": 1,
+  "actions": [
+    {
+      "backend_executor_key": "solver_review.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Record human acceptance of the exact physical decision/review displayed in the current chat. Requires confirm=true, fresh clean linked page and exact hashes. No Case inputs change; the browser can adopt the reviewed context into its draft separately.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "decision_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "human_confirmation": "Human explicitly confirmed this exact physical-context review in chat.",
+        "kind": "accept_solver_review",
+        "review_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "suggestion_request_id": "selected-request"
+      },
+      "model": "AcceptSolverReviewAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "accept_solver_review",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Add a temporary resolved inlet or explicit volumetric burner, with optional time ramp.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "add_burner_source",
+      "guide_example": {
+        "delivery_mode": "surface_patch",
+        "duration": 30,
+        "fuel_species": "CH4",
+        "heat_of_combustion": 46400000,
+        "inlet_temperature": 293.15,
+        "kind": "add_burner_source",
+        "name": "pilot_1",
+        "parameter_status": "user_supplied",
+        "patch_creation": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "half_thickness": 0.01,
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "parent_patch": "Floor",
+          "radius": 0.0127
+        },
+        "patch_name": "Pilot_Inlet",
+        "pilot_power": 0,
+        "profile_provenance": "user-entered pilot settings",
+        "source_mode": "fuel",
+        "start_time": 0,
+        "target_hrr": 22500
+      },
+      "model": "AddBurnerSourceAction",
+      "mutates_case": false,
+      "node_type": "geom_ignitors",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "add_burner_source",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Add parcel-count, liquid-mass and droplet-statistics monitoring.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "add_cloud_monitor",
+      "guide_example": {
+        "cloud": "reactingCloud1",
+        "kind": "add_cloud_monitor",
+        "name": "water_inventory"
+      },
+      "model": "AddCloudMonitorAction",
+      "mutates_case": false,
+      "node_type": "monitor_clouds",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "monitor",
+      "type": "add_cloud_monitor",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Add one cross-section monitor to workflow state.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "add_cross_section",
+      "guide_example": {
+        "fields": [
+          "T",
+          "U"
+        ],
+        "kind": "add_cross_section",
+        "name": "mid_y",
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "origin": [
+          2.5,
+          2.5,
+          0.0
+        ]
+      },
+      "model": "AddCrossSectionAction",
+      "mutates_case": false,
+      "node_type": "monitor_xsections",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "monitor",
+      "type": "add_cross_section",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Register an existing internal Case or server Tutorial in the local Example Cases gallery without copying it.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "add_example_case",
+      "guide_example": {
+        "favorite": true,
+        "kind": "add_example_case",
+        "source_path": "current_case",
+        "source_type": "case",
+        "title": "Validated rack trial"
+      },
+      "model": "AddExampleCaseAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "add_example_case",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Add one localized initial-condition region to workflow state.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "add_ic_region",
+      "guide_example": {
+        "field_values": [
+          {
+            "field": "T",
+            "value": "400"
+          }
+        ],
+        "kind": "add_ic_region",
+        "name": "warm_pocket",
+        "role": "hot_spot",
+        "shape": "sphere",
+        "sphere_center": [
+          2.0,
+          2.0,
+          1.0
+        ],
+        "sphere_radius": 0.3,
+        "target_region": "region0"
+      },
+      "model": "AddIcRegionAction",
+      "mutates_case": false,
+      "node_type": "ic_regions",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "ics",
+      "type": "add_ic_region",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Add one named point probe to workflow state.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "add_probe",
+      "guide_example": {
+        "fields": [
+          "T",
+          "U",
+          "O2",
+          "H2O"
+        ],
+        "kind": "add_probe",
+        "name": "ceiling_O2",
+        "position": [
+          0.2,
+          3.4,
+          3.3
+        ]
+      },
+      "model": "AddProbeAction",
+      "mutates_case": false,
+      "node_type": "monitor_probes",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "monitor",
+      "type": "add_probe",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Add one physical water-spray head to suppression workflow state.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "add_sprinkler",
+      "guide_example": {
+        "activation_time": 2.0,
+        "cone_outer_angle": 55,
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "droplet_max_diameter": 0.0012,
+        "droplet_mean_diameter": 0.0005,
+        "droplet_min_diameter": 0.0002,
+        "duration": 30,
+        "injection_velocity": 8,
+        "kind": "add_sprinkler",
+        "mass_flow_rate": 0.1,
+        "name": "sprinkler_1",
+        "parameter_status": "user_supplied",
+        "position": [
+          2.5,
+          2.5,
+          4.8
+        ],
+        "profile_provenance": "user-entered nozzle settings"
+      },
+      "model": "AddSprinklerAction",
+      "mutates_case": false,
+      "node_type": "geom_sprinklers",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "add_sprinkler",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Add a domain or cellZone volume statistic, including weighted species integrals.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "add_volume_monitor",
+      "guide_example": {
+        "fields": [
+          "Qdot"
+        ],
+        "kind": "add_volume_monitor",
+        "name": "total_HRR",
+        "operation": "volIntegrate",
+        "region_type": "all"
+      },
+      "model": "AddVolumeMonitorAction",
+      "mutates_case": false,
+      "node_type": "monitor_volumes",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "monitor",
+      "type": "add_volume_monitor",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "case_configuration.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Save one exact immutable settings proposal only after explicit human chat confirmation of its displayed changes. Requires confirm=true and a fresh synced clean interaction; headless is forbidden. Native conflicts block; no native preparation, mesh or solve.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "base_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "confirmed_changes": [
+          {
+            "after": 48,
+            "before": 24,
+            "key": "mesh.cells_x",
+            "reason": "Selected resolution.",
+            "unit": "cells"
+          }
+        ],
+        "draft_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "human_confirmation": "Human explicitly selected this exact displayed proposal in the current chat.",
+        "kind": "apply_settings_proposal",
+        "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "suggestion_request_id": "selected-request",
+        "target": {
+          "id": "mesh",
+          "kind": "mesh",
+          "label": "Mesh"
+        }
+      },
+      "model": "ApplySettingsProposalAction",
+      "mutates_case": true,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "apply_settings_proposal",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Assign one registered thermal or pyrolysis material to a geometry target.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "assign_material",
+      "guide_example": {
+        "kind": "assign_material",
+        "layers": 2,
+        "material_id": "corrugated_cardboard_demo",
+        "region": "cardboardRegion",
+        "target": "Fuel_Cardboard_CorrugatedCartonArray",
+        "thickness": 0.012
+      },
+      "model": "AssignMaterialAction",
+      "mutates_case": true,
+      "node_type": "geom_materials",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "assign_material",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Apply registered material-library matches to current geometry targets.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "auto_assign_materials",
+      "guide_example": {
+        "kind": "auto_assign_materials",
+        "targets": []
+      },
+      "model": "AutoAssignMaterialsAction",
+      "mutates_case": true,
+      "node_type": "geom_materials",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "auto_assign_materials",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Label unresolved mesh boundaries from source metadata and the selected harness; preserve existing labels and use images only as needed. Does not configure field BCs.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "auto_label_bcs",
+      "guide_example": {
+        "kind": "auto_label_bcs",
+        "view": "three_quarter"
+      },
+      "model": "AutoLabelBcsAction",
+      "mutates_case": true,
+      "node_type": "bc_overview",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "bcs",
+      "type": "auto_label_bcs",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Build missing one-dimensional pyrolysis regions from material assignments.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "build_material_regions",
+      "guide_example": {
+        "kind": "build_material_regions",
+        "overwrite_regions": false
+      },
+      "model": "BuildMaterialRegionsAction",
+      "mutates_case": true,
+      "node_type": "geom_materials",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "build_material_regions",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Apply one exact current-revision CAD parameter preview after rematching checks.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.apply_parameter_edit",
+      "guide_example": {
+        "kind": "cad.apply_parameter_edit",
+        "preview_id": "cad_param_preview_0123456789abcdef01234567"
+      },
+      "model": "CadApplyParameterEditAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.parameters"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.apply_parameter_edit",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Assign exact CAD faces to one named CFD patch group.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.assign_patch",
+      "guide_example": {
+        "face_ids": [
+          "cad_entity_example_face_example"
+        ],
+        "kind": "cad.assign_patch",
+        "patch_name": "cooling_inlet",
+        "semantic": "inlet"
+      },
+      "model": "CadAssignPatchAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.geometry"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.assign_patch",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Apply one exact, current-revision CAD boolean preview after patch rematch checks.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.boolean_apply",
+      "guide_example": {
+        "kind": "cad.boolean_apply",
+        "preview_id": "cad_preview_0123456789abcdef01234567"
+      },
+      "model": "CadBooleanApplyAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.booleans"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.boolean_apply",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Preview a bounded CAD cut, fuse or common operation without mutating the active revision.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.boolean_preview",
+      "guide_example": {
+        "kind": "cad.boolean_preview",
+        "operand_entity_ids": [
+          "cad_entity_0123456789abcdef",
+          "cad_entity_abcdef0123456789"
+        ],
+        "operation": "cut",
+        "result_name": "vented_enclosure"
+      },
+      "model": "CadBooleanPreviewAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.booleans"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.boolean_preview",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Create one schema-validated FreeCAD primitive in explicit metre units.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.create_primitive",
+      "guide_example": {
+        "kind": "cad.create_primitive",
+        "primitive": {
+          "kind": "box",
+          "name": "equipment_plinth",
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size_m": [
+            1.0,
+            0.6,
+            0.2
+          ]
+        }
+      },
+      "model": "CadCreatePrimitiveAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.primitives"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.create_primitive",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Compare two immutable CAD geometry revisions without changing the Case.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.diff",
+      "guide_example": {
+        "kind": "cad.diff",
+        "left_revision_id": "r000001_0123456789ab",
+        "right_revision_id": "r000002_abcdef012345"
+      },
+      "model": "CadDiffAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.geometry"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.diff",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Preview one allowlisted metre-unit parameter edit on a Workbench-created CAD primitive.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.edit_parameter",
+      "guide_example": {
+        "entity_id": "cad_entity_0123456789abcdef",
+        "kind": "cad.edit_parameter",
+        "parameter_name": "size_x_m",
+        "value_m": 1.5
+      },
+      "model": "CadEditParameterAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.parameters"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.edit_parameter",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Export one immutable CAD revision as an independent external working copy.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.export",
+      "guide_example": {
+        "format": "fcstd",
+        "kind": "cad.export"
+      },
+      "model": "CadExportAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.external_exchange"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.export",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Preview extraction of a CFD fluid volume from an enclosure and obstacle entities.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.extract_fluid_domain",
+      "guide_example": {
+        "enclosure_entity_id": "cad_entity_0123456789abcdef",
+        "kind": "cad.extract_fluid_domain",
+        "obstacle_entity_ids": [
+          "cad_entity_abcdef0123456789"
+        ],
+        "result_name": "fluid_domain"
+      },
+      "model": "CadExtractFluidDomainAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.fluid_domain"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.extract_fluid_domain",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Inspect exact CAD entities and their stable face metadata without changing geometry.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.inspect",
+      "guide_example": {
+        "entity_ids": [
+          "cad_entity_example"
+        ],
+        "include_faces": true,
+        "kind": "cad.inspect"
+      },
+      "model": "CadInspectAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.geometry"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.inspect",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Read exact B-rep-derived measurements for CAD entities or faces.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.measure",
+      "guide_example": {
+        "kind": "cad.measure",
+        "quantities": [
+          "area",
+          "centroid",
+          "normal"
+        ],
+        "target_ids": [
+          "cad_entity_example_face_example"
+        ]
+      },
+      "model": "CadMeasureAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.geometry"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.measure",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Assign a revisioned semantic display name to one stable CAD entity without changing its source label or identity.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.rename",
+      "guide_example": {
+        "entity_id": "cad_entity_0123456789abcdef",
+        "kind": "cad.rename",
+        "name": "supply_plenum"
+      },
+      "model": "CadRenameAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.metadata"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.rename",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Rotate one exact CAD entity around a world-coordinate axis and center.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.rotate",
+      "guide_example": {
+        "angle_deg": 90.0,
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "center_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "entity_id": "Solid_Imported_Box",
+        "kind": "cad.rotate"
+      },
+      "model": "CadRotateAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.transform3d"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.rotate",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Select exact CAD entities in the Geometry viewport.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "cad.select_entities",
+      "guide_example": {
+        "entity_ids": [
+          "cad_entity_example"
+        ],
+        "kind": "cad.select_entities"
+      },
+      "model": "CadSelectEntitiesAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.geometry"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.select_entities",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Select exact stable CAD faces in the Geometry viewport.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "cad.select_faces",
+      "guide_example": {
+        "face_ids": [
+          "cad_entity_example_face_example"
+        ],
+        "kind": "cad.select_faces"
+      },
+      "model": "CadSelectFacesAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.geometry"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.select_faces",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Show or hide exact CAD entities in the current Geometry viewport without changing the Case.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "cad.set_visibility",
+      "guide_example": {
+        "entity_ids": [
+          "cad_entity_0123456789abcdef"
+        ],
+        "kind": "cad.set_visibility",
+        "visible": false
+      },
+      "model": "CadSetVisibilityAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.geometry"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.set_visibility",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Translate one exact CAD entity by a world-coordinate offset in metres.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.translate",
+      "guide_example": {
+        "delta_m": [
+          0.25,
+          0.0,
+          0.0
+        ],
+        "entity_id": "Solid_Imported_Box",
+        "kind": "cad.translate"
+      },
+      "model": "CadTranslateAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.transform3d"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.translate",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Move the active CAD revision pointer to its immutable parent revision.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.undo",
+      "guide_example": {
+        "kind": "cad.undo"
+      },
+      "model": "CadUndoAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.geometry"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.undo",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Validate current CAD artifacts, B-rep status and CFD patch readiness without changing the Case.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "cad.validate",
+      "guide_example": {
+        "kind": "cad.validate"
+      },
+      "model": "CadValidateAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [
+        "cad.geometry"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "cad.validate",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "channel_verification.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Check one unchanged constant_uniform channel-teaching copy with a bound v2206 runtime and prepared inputs. Only explicitly reviewed hosts and Cases can run. Use command.mode=preview first, then confirm=true with mode=start and the exact preview_hash. Serial blockMesh, strict checkMesh and eight pimpleFoam steps in an independent folder. Query workbench_job after disconnect. No generic solver execution or convergence claim.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "command": {
+          "mode": "preview"
+        },
+        "kind": "channel_verification"
+      },
+      "model": "ChannelVerificationAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "channel_verification",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Create a prepared reactingOneDim PMMA validation Case.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "create_pyrolysis_validation_case",
+      "guide_example": {
+        "case_name": "pyrolysis_pmma_validation",
+        "end_time": 120,
+        "kind": "create_pyrolysis_validation_case"
+      },
+      "model": "CreatePyrolysisValidationCaseAction",
+      "mutates_case": true,
+      "node_type": "solver_physics",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "solver",
+      "type": "create_pyrolysis_validation_case",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "custom_systems.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Inspect declarative System types/instances, read an exact external exchange request, or preview/save the Case-owned System graph with document CAS. Read catalog first and preserve artifact receipts. Manual file exchange only; no CAD software, plugin code, mesher or solver is executed.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "command": {
+          "mode": "catalog"
+        },
+        "kind": "custom_systems"
+      },
+      "model": "CustomSystemsAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "custom_systems",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "case_configuration.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Preview then save bounded Case text inputs with a snapshot; no script execution or compute qualification.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "files": {
+          "system/controlDict": "endTime 3;"
+        },
+        "kind": "edit_case_inputs"
+      },
+      "model": "EditCaseInputsAction",
+      "mutates_case": true,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "edit_case_inputs",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Apply a bounded natural-language edit to the current OpenSCAD source.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "edit_openscad_geometry",
+      "guide_example": {
+        "instruction": "Keep adjacent box pairs joined along x only; restore the existing y-direction flue separation and leave all other dimensions and modules unchanged.",
+        "kind": "edit_openscad_geometry"
+      },
+      "model": "EditOpenScadGeometryAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "edit_openscad_geometry",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Enable volume snapshots at a time-step interval.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "enable_volume_snapshots",
+      "guide_example": {
+        "interval": 100,
+        "kind": "enable_volume_snapshots"
+      },
+      "model": "EnableVolumeSnapshotsAction",
+      "mutates_case": false,
+      "node_type": "monitor_snapshots",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "monitor",
+      "type": "enable_volume_snapshots",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Evaluate and bind a source-off free-burn acceptance gate.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "evaluate_free_burn_gate",
+      "guide_example": {
+        "evaluation_end_time_s": 40,
+        "free_burn_case_path": "/absolute/path/to/matched-free-burn",
+        "kind": "evaluate_free_burn_gate",
+        "minimum_final_hrr_w": 45000,
+        "minimum_mean_hrr_w": 45000,
+        "minimum_retention_fraction": 0.25,
+        "pilot_off_time_s": 30,
+        "provenance": "project acceptance plan revision 2"
+      },
+      "model": "EvaluateFreeBurnGateAction",
+      "mutates_case": true,
+      "node_type": "solver_select",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "solver",
+      "type": "evaluate_free_burn_gate",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Stage, validate and install the active blockMesh recipe.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "generate_blockmesh",
+      "guide_example": {
+        "kind": "generate_blockmesh"
+      },
+      "model": "GenerateBlockMeshAction",
+      "mutates_case": true,
+      "node_type": "mesh_overview",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "generate_blockmesh",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Generate the current geometry and mesh Case.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "generate_geometry",
+      "guide_example": {
+        "kind": "generate_geometry"
+      },
+      "model": "GenerateGeometryAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "generate_geometry",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "geometry_operations.operate",
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Preview then explicitly edit one exact build123d geometry draft. Open/operation/settings/source/undo/redo/commit do not adopt Case geometry. Adopt requires a matching current Commit and separately reviewed command. Preview validates saved revision/session/syntax only and never builds geometry or runs native mesh/solver. The source command interprets bounded build123d-safe-v1 CAD statements in a resource-limited worker. Read actual geometry capabilities and resulting draft before adoption.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "command": {
+          "base_revision": null,
+          "mode": "open"
+        },
+        "kind": "geometry_draft"
+      },
+      "model": "GeometryDraftAction",
+      "mutates_case": true,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "geometry_draft",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Load solver-aware uniform initial-condition defaults.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "load_ic_defaults",
+      "guide_example": {
+        "kind": "load_ic_defaults"
+      },
+      "model": "LoadIcDefaultsAction",
+      "mutates_case": false,
+      "node_type": "ic_defaults",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "ics",
+      "type": "load_ic_defaults",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Say something without changing UI or Case state.",
+      "execution_target": "narration",
+      "frontend_handler_key": "narrate",
+      "guide_example": {
+        "kind": "narrate",
+        "narration": "Geometry looks good — moving on to BCs."
+      },
+      "model": "NarrateAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": false,
+      "section": null,
+      "type": "narrate",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "native_startup.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Preview native input closure, the Case-bound stock OpenCFD runtime identity and serial startup limits. Supported binding targets are v2206/v2306/v2406/v2506/v2606; unbound startup uses stock v2306. Start only after explicit confirmation with the exact preview_hash. Runs prepared 0/system/constant in a retained independent folder, checks mesh first, preserves native inputs and existing results. Failed mesh checks need explicit diagnostic acknowledgement. Persistent task supports logs, stop and reconnect. Never establishes convergence or physical validity. Managed generators and FM execution are excluded.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "command": {
+          "mode": "preview",
+          "steps": 5,
+          "wall_seconds": 120
+        },
+        "kind": "native_startup"
+      },
+      "model": "NativeStartupAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "native_startup",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Navigate to the tree node supplied in the action.",
+      "execution_target": "frontend_navigation",
+      "frontend_handler_key": "navigate",
+      "guide_example": {
+        "kind": "navigate",
+        "node": "geom_params"
+      },
+      "model": "NavigateAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": false,
+      "section": null,
+      "type": "navigate",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "parameter_studies.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "For explicit parameter study, parameter learning, sweep, multi-operating-point or optimization intent: create a parameter study System, save declared parameter values/design points and metric definitions, bind independent configured Cases and read observed task/result comparisons. Read catalog first. Baseline, document and Case revisions are pinned. Grid generation is bounded to256 points. No CAD, Case creation, sampling, solver or optimization execution is implied; use separately advertised Case and compute tools within their original authorization.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "command": {
+          "mode": "catalog"
+        },
+        "kind": "parameter_study"
+      },
+      "model": "ParameterStudyAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "parameter_study",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Request a clean solver pause through controlDict.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "pause_solver",
+      "guide_example": {
+        "kind": "pause_solver"
+      },
+      "model": "PauseSolverAction",
+      "mutates_case": true,
+      "node_type": "solver_log",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "solver",
+      "type": "pause_solver",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Create a Case from a seeded geometry template.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "pick_template",
+      "guide_example": {
+        "key": "fm_paper",
+        "kind": "pick_template"
+      },
+      "model": "PickTemplateAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "pick_template",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "post_processing.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Read exact Case/native-run result inventory and numeric tables, or preview/save named locations, quantities and scene intent with document CAS. Read catalog first. To inspect an exact saved plane, use mode section with location_id and document_revision. This returns a v2206 velocity dictionary and, for supported static Cartesian ASCII meshes, a read-only area average of the latest positive-time U. Use stage-metric-review to return a proposed quantity or window criterion to its requesting browser draft for explicit review. Use stage-location-review to display an unsaved point or section in Workbench. After the user confirms its placement, save the exact location with its review_revision. Save records intent without preparing function objects, running sampling, certifying convergence or changing native inputs.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "command": {
+          "mode": "catalog"
+        },
+        "kind": "post_processing"
+      },
+      "model": "PostProcessingAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "post_processing",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "case_configuration.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Preview then generate native inputs from the saved engineering configuration using an implemented version adapter. Never meshes or solves; missing physics remain blocking.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "kind": "prepare_case"
+      },
+      "model": "PrepareCaseAction",
+      "mutates_case": true,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "prepare_case",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Schedule harness- or Patch-selected surface-film generation for the next mesh build.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "prepare_surface_film",
+      "guide_example": {
+        "kind": "prepare_surface_film",
+        "patches": [],
+        "profile_id": "fm-v2306-rack-surface-film-v1",
+        "use_harness_profile": true
+      },
+      "model": "PrepareSurfaceFilmAction",
+      "mutates_case": false,
+      "node_type": "geom_sprinklers",
+      "required_capabilities": [
+        "thermoSingleLayer"
+      ],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "prepare_surface_film",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "project_diagrams.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Generate the two Case-owned diagram deliverables or record a named human document review. Read Harness documentation tasks/revision first. Empty geometry waits; unknown boundaries stay explicit. No scientific inputs or jobs change. Preview is read-only; review requires a named reviewer and current figures.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "document_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "project_diagrams",
+        "mode": "generate"
+      },
+      "model": "ProjectDiagramsAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "project_diagrams",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "settings_suggestions.stage",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Read one durable settings suggestion request for an exact Case. Advice context only; no approval or Case writes.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "kind": "read_settings_request",
+        "suggestion_request_id": "selected-request"
+      },
+      "model": "ReadSettingsRequestAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "read_settings_request",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Remove one existing burner or ignitor.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "remove_burner_source",
+      "guide_example": {
+        "kind": "remove_burner_source",
+        "name": "pilot_1"
+      },
+      "model": "RemoveBurnerSourceAction",
+      "mutates_case": false,
+      "node_type": "geom_ignitors",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "remove_burner_source",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Remove a user gallery registration or, with builtin=true and an exact key, hide a seeded Tutorial card; never delete Case files.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "remove_example_case",
+      "guide_example": {
+        "kind": "remove_example_case",
+        "source_path": "current_case",
+        "source_type": "case"
+      },
+      "model": "RemoveExampleCaseAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "remove_example_case",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "Current dispatcher intentionally preserves the active node during removal.",
+      "description": "Remove one exact semantic OpenSCAD module and invalidate derived assets.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "remove_openscad_module",
+      "guide_example": {
+        "kind": "remove_openscad_module",
+        "module_name": "Solid_Steel_LinerArray"
+      },
+      "model": "RemoveOpenScadModuleAction",
+      "mutates_case": true,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "remove_openscad_module",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Remove one existing named point probe.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "remove_probe",
+      "guide_example": {
+        "kind": "remove_probe",
+        "name": "ceiling_O2"
+      },
+      "model": "RemoveProbeAction",
+      "mutates_case": false,
+      "node_type": "monitor_probes",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "monitor",
+      "type": "remove_probe",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Remove one existing physical sprinkler.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "remove_sprinkler",
+      "guide_example": {
+        "kind": "remove_sprinkler",
+        "name": "sprinkler_1"
+      },
+      "model": "RemoveSprinklerAction",
+      "mutates_case": false,
+      "node_type": "geom_sprinklers",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "remove_sprinkler",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Create PNG and Markdown evidence from an existing Patch temperature monitor.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "report_patch_temperature",
+      "guide_example": {
+        "kind": "report_patch_temperature",
+        "monitor_name": "existing_monitor_name",
+        "patch": "existing_patch_name"
+      },
+      "model": "ReportPatchTemperatureAction",
+      "mutates_case": true,
+      "node_type": "results_vtk",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "results",
+      "type": "report_patch_temperature",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "settings_suggestions.resolve_reference",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Read an exact WB reference in its original authorized Case. Generic execute envelope: case_id=reference, expected_revision=64 zeroes, preview=true, confirm=false, headless=true. Never uses current UI Case or writes inputs. Unknown preparation, stale and closed requests are explicit.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "kind": "resolve_settings_reference",
+        "reference": "WB-AAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "model": "ResolveSettingsReferenceAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "resolve_settings_reference",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Resume the configured solver from latestTime.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "resume_solver",
+      "guide_example": {
+        "kind": "resume_solver"
+      },
+      "model": "ResumeSolverAction",
+      "mutates_case": true,
+      "node_type": "solver_log",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "solver",
+      "type": "resume_solver",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Launch the configured solver and wait for completion evidence.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "run_solver",
+      "guide_example": {
+        "kind": "run_solver",
+        "narration": "Launching fireFoam on 32 cores."
+      },
+      "model": "RunSolverAction",
+      "mutates_case": true,
+      "node_type": "solver_log",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "solver",
+      "type": "run_solver",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "case_configuration.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Save a versioned engineering draft with parameter provenance; geometry changes need deterministic preview. Not physics preparation.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "configuration": {
+          "schema_version": 1
+        },
+        "kind": "save_case_configuration"
+      },
+      "model": "SaveCaseConfigurationAction",
+      "mutates_case": true,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "save_case_configuration",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Update dimensions exposed by the active blockMesh adapter.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "set_blockmesh_dimensions",
+      "guide_example": {
+        "kind": "set_blockmesh_dimensions",
+        "values": {
+          "side_length": 0.5
+        }
+      },
+      "model": "SetBlockMeshDimensionsAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "set_blockmesh_dimensions",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Set the Case name used by the next generation operation.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "set_case_name",
+      "guide_example": {
+        "case_name": "my_fire_run",
+        "kind": "set_case_name"
+      },
+      "model": "SetCaseNameAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "set_case_name",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "The explicit handler retains its current viewer-not-mounted narration fallback.",
+      "description": "Select the Results viewer colour map.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "set_colormap",
+      "guide_example": {
+        "kind": "set_colormap",
+        "name": "BlackBody"
+      },
+      "model": "SetColormapAction",
+      "mutates_case": false,
+      "node_type": "results_vtk",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "results",
+      "type": "set_colormap",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Set one supported controlDict form field.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "set_controldict",
+      "guide_example": {
+        "field": "end_time",
+        "kind": "set_controldict",
+        "value": 8.0
+      },
+      "model": "SetControlDictAction",
+      "mutates_case": false,
+      "node_type": "solver_controlDict",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "solver",
+      "type": "set_controldict",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Add or remove one exact Example Cases entry from favorites; set builtin=true when the key identifies a seeded card.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "set_example_case_favorite",
+      "guide_example": {
+        "favorite": true,
+        "kind": "set_example_case_favorite",
+        "source_path": "current_case",
+        "source_type": "case"
+      },
+      "model": "SetExampleCaseFavoriteAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "set_example_case_favorite",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "The explicit handler retains its current viewer-not-mounted narration fallback.",
+      "description": "Select a scalar field in the Results viewer.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "set_field",
+      "guide_example": {
+        "field": "T",
+        "kind": "set_field"
+      },
+      "model": "SetFieldAction",
+      "mutates_case": false,
+      "node_type": "results_vtk",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "results",
+      "type": "set_field",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Edit one current geometry form parameter.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "set_geometry_param",
+      "guide_example": {
+        "kind": "set_geometry_param",
+        "param": "pad_y",
+        "value": 2.5
+      },
+      "model": "SetGeometryParamAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "set_geometry_param",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Select the mesh method in the current geometry form.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "set_mesh_method",
+      "guide_example": {
+        "kind": "set_mesh_method",
+        "method": "snappy"
+      },
+      "model": "SetMeshMethodAction",
+      "mutates_case": false,
+      "node_type": "geom_params",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "set_mesh_method",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Set requested MPI parallelism in solver workflow state.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "set_n_procs",
+      "guide_example": {
+        "kind": "set_n_procs",
+        "n": 32
+      },
+      "model": "SetNProcsAction",
+      "mutates_case": false,
+      "node_type": "solver_run",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "solver",
+      "type": "set_n_procs",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Atomically update existing editable OpenSCAD parameters.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "set_openscad_parameters",
+      "guide_example": {
+        "kind": "set_openscad_parameters",
+        "values": {
+          "RACK_HEIGHT": 4.2,
+          "TIERS": 3
+        }
+      },
+      "model": "SetOpenScadParametersAction",
+      "mutates_case": true,
+      "node_type": "geom_params",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "set_openscad_parameters",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Persist case-specific physical mesh intent and refinement zones.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": "set_physics_mesh_plan",
+      "guide_example": {
+        "kind": "set_physics_mesh_plan",
+        "zones": [
+          {
+            "bounds": [
+              [
+                -0.1,
+                -0.1,
+                0
+              ],
+              [
+                0.1,
+                0.1,
+                0.3
+              ]
+            ],
+            "name": "pilot_zone",
+            "patches": [
+              "Pilot_Inlet"
+            ],
+            "provenance": "case geometry and inlet diameter",
+            "smallest_feature_m": 0.05,
+            "target_cell_size_m": 0.025,
+            "zone_type": "ignitor_inlet"
+          }
+        ]
+      },
+      "model": "SetPhysicsMeshPlanAction",
+      "mutates_case": true,
+      "node_type": "geom_mesh",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "set_physics_mesh_plan",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Select a solver application and explicit capability profile.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "set_solver",
+      "guide_example": {
+        "application": "fireFoam",
+        "capability_bundle": "fm-charring-rack",
+        "fire_phase": "free_burn",
+        "kind": "set_solver",
+        "solver_profile": "fm-firefoam-v2306"
+      },
+      "model": "SetSolverAction",
+      "mutates_case": false,
+      "node_type": "solver_select",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "solver",
+      "type": "set_solver",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Switch the central viewport mode using payload-selected navigation.",
+      "execution_target": "frontend_navigation",
+      "frontend_handler_key": "set_viewport_mode",
+      "guide_example": {
+        "kind": "set_viewport_mode",
+        "mode": "results"
+      },
+      "model": "SetViewportModeAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": false,
+      "section": null,
+      "type": "set_viewport_mode",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "simulation_plan_changes.stage",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Read the exact Case and current interactive Plan. Stage selected text sections or a complete JSON-string design with stable IDs and catalog units, or external_flow separately. Include draft_revision for a shared design. Only browser confirmation saves the Plan. Native inputs and execution are separate.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "kind": "stage_plan_change",
+        "proposal": {
+          "plan_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sections": {
+            "objectives": "Compare the archived operating points."
+          },
+          "summary": "Record the agreed comparison."
+        }
+      },
+      "model": "StagePlanChangeAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "stage_plan_change",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "settings_suggestions.stage",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Validate and stage an immutable strict settings proposal for explicit human selection in the current chat. Never approves, saves inputs, meshes or solves. Read the exact request and proposal schema first.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "kind": "stage_settings_proposal",
+        "proposal": {}
+      },
+      "model": "StageSettingsProposalAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "stage_settings_proposal",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "solver_review.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Stage an immutable external-chat physical-context review for an exact saved request and decision hash. Read its Case, Plan and harness schematic. Never accepts or writes Case inputs.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "kind": "stage_solver_review",
+        "review": {
+          "checks": [
+            "Exact requested choices reviewed."
+          ],
+          "decision_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "limitations": [
+            "Context review is not native validation."
+          ],
+          "rationale": "Explain the physics/version fit.",
+          "suggestion_request_id": "selected-request",
+          "verdict": "ready_for_context"
+        }
+      },
+      "model": "StageSolverReviewAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "stage_solver_review",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "status_assessment.operate",
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Stage short evidence-based advice for an exact status reference and basis_hash. Read status_assessment context, configuration, current inspection and native evidence. Up to three root causes; preserve custom-version unknowns. Never changes inputs, module status, execution eligibility or validation. Preview is read-only.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "assessment": {
+          "basis_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "findings": [
+            {
+              "next_step": "Review the referenced settings.",
+              "sources": [],
+              "summary": "Explain the observed root cause."
+            }
+          ],
+          "limitations": [
+            "Advice only; native validation remains separate."
+          ],
+          "suggestion_request_id": "selected-request",
+          "summary": "Review the meshing targets."
+        },
+        "kind": "stage_status_assessment"
+      },
+      "model": "StageStatusAssessmentAction",
+      "mutates_case": false,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "stage_status_assessment",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": "surface_region_authoring.operate",
+      "capability_domain": "geometry",
+      "compatibility_note": "",
+      "description": "Inspect real STL coordinates and candidate planes; preview named complete-triangle boundary regions with plane, connected, spatial-box or explicit-triangle selectors. Source and Case revisions are pinned. Confirm a reviewed preview before applying labels and invalidating the mesh. Spatial limits follow original triangle edges, not exact arbitrary cuts. Inlet/outlet intent requires an explicitly identified fluid boundary. Field BCs remain separate; no mesh or solver is run.",
+      "execution_target": "backend_case",
+      "frontend_handler_key": null,
+      "guide_example": {
+        "command": {
+          "body_name": "Body",
+          "mode": "inspect"
+        },
+        "kind": "surface_regions"
+      },
+      "model": "SurfaceRegionsAction",
+      "mutates_case": true,
+      "node_type": null,
+      "required_capabilities": [],
+      "requires_frontend_handler": false,
+      "requires_section": false,
+      "section": null,
+      "type": "surface_regions",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "The explicit handler retains its current viewer-not-mounted narration fallback.",
+      "description": "Toggle the Results flame iso-surface overlay.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "toggle_flame",
+      "guide_example": {
+        "kind": "toggle_flame",
+        "on": true
+      },
+      "model": "ToggleFlameAction",
+      "mutates_case": false,
+      "node_type": "results_vtk",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "results",
+      "type": "toggle_flame",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Update one existing named point probe.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "update_probe",
+      "guide_example": {
+        "kind": "update_probe",
+        "name": "ceiling_O2",
+        "position": [
+          0.2,
+          3.4,
+          3.5
+        ]
+      },
+      "model": "UpdateProbeAction",
+      "mutates_case": false,
+      "node_type": "monitor_probes",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "monitor",
+      "type": "update_probe",
+      "version_adapter_key": null
+    },
+    {
+      "backend_executor_key": null,
+      "capability_domain": "solver",
+      "compatibility_note": "",
+      "description": "Update one existing spray head, including RTI or droplet settings.",
+      "execution_target": "frontend_ui",
+      "frontend_handler_key": "update_sprinkler",
+      "guide_example": {
+        "activation_mode": "rti_runtime",
+        "activation_temperature": 341.15,
+        "ambient_temperature": 293.15,
+        "conduction_factor": 0,
+        "kind": "update_sprinkler",
+        "name": "sprinkler_1",
+        "response_time_index": 50
+      },
+      "model": "UpdateSprinklerAction",
+      "mutates_case": false,
+      "node_type": "geom_sprinklers",
+      "required_capabilities": [],
+      "requires_frontend_handler": true,
+      "requires_section": true,
+      "section": "geometry",
+      "type": "update_sprinkler",
+      "version_adapter_key": null
+    }
+  ],
+  "catalog_version": 1
+}

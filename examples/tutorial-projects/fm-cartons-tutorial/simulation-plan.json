@@ -1,0 +1,20 @@
+{
+  "title": "FM 纸箱火灾场景与建模方案",
+  "summary": "教学 demo：区分纸箱几何包络、FM 原生参考输入与拟开展的火灾研究，记录来源和验证计划。",
+  "background": "计划以 FM 纸箱参考场景为起点研究火灾发展及温度/烟气等观察量。需要保持所用 FireFOAM 分支、版本、燃料区域和材料来源可追溯。CAD 纸箱预览是几何说明的一部分。",
+  "objectives": "1. 明确火灾场景范围、参考来源及计划关注的物理量。\n2. 区分纸箱尺寸/间距研究与原生燃料区域、材料和薄膜耦合设置。\n3. 后续按实际数据确定温度、热释放或烟气等输出及比较方法；本 demo 不报告已求得的火灾结果。",
+  "modeling_plan": "以随教程保存的 FM FireFOAM v2306 输入为待审查起点，逐项复核区域拓扑、燃料/薄膜耦合和材料定义。保持上游参考文件和来源哈希。\n修改 CAD 纸箱包络不会自动重新生成原生热解区域或更新材料/区域映射；后续原生准备、网格与运行必须分别确认适用性。",
+  "validation_plan": "几何验收：检查模板声明的纸箱尺寸、水平净间距和层中心间距，核对包围盒和相对位置。\n原生来源检查：比对随教程保留的 input_hashes。后续检查区域连接、能量/质量平衡、网格/时间敏感性与匹配实验。当前不把表面检查或几何预览当作模型验证。",
+  "geometry_scope": "Workbench 中可调整模板实际声明的 carton_size、horizontal_gap 和 tier_pitch，查看几何变化。复杂包装结构或设备 CAD 可以外部编辑。\n这些几何参数不会自动改写 FM 的燃料区域和物理字典；旧网格与边界映射需要重新审查。",
+  "external_geometry": "复杂几何可在用户电脑已有的 NX/UG、CATIA、FreeCAD 等 CAD 工具中修改。先确认实际安装的软件、可打开的原始工程文件，以及 Codex 当前是否具有可用的自动化或桌面控制接口；没有控制接口时，由用户在 CAD 中完成编辑。\n保留原始 CAD 工程及其版本，导出 Workbench 已支持的 STEP 等交换格式。通过 Geometry Studio 的 Replace geometry 或 Append geometry 导入，在草稿中检查单位、零件数、朝向和尺寸，比较 Saved/Draft，再 Apply to Workbench。重新导入不会自动重建外部 CAD 的特征历史。采用后复核边界映射并按需重新生成网格。STL 等三角网格仅用于检查和放置，不能代替精确 CAD 编辑。",
+  "references": [
+    {
+      "title": "FM FireFOAM burningBoxesSuppression",
+      "kind": "tutorial",
+      "url": "https://github.com/fmglobal/fireFoam",
+      "version": "FM FireFOAM v2306；捆绑来源 commit 3868e9c5a440b76945d169d86437fbe82e0e1063",
+      "relevance": "参考区域、燃料/薄膜耦合输入和来源记录；详细文件以随教程保留的原始资料为准。",
+      "differences": "stock fireFoam、CAD 外包络或不同区域网格不能直接替代该 FM 场景；运行能力与实验验证需要另外核对。"
+    }
+  ]
+}

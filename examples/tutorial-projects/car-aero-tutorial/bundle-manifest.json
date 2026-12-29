@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "tutorial_id": "car-aero-tutorial",
+  "files": {
+    ".prepfoam/design-study.json": "176b53db5fed53a0f30e843c97f6c6cdee303f7168898e37016fca60d51b1a78",
+    ".prepfoam/project.json": "91306dedb7a677cb6a2161939a763c3431fd990c2be2e62e752002b9cd798a7b",
+    ".prepfoam_configuration.json": "d7790deff271c34ec4c018158e7b983882a5a6f8cd84b9aa49ec244ba6c83cfd",
+    "README.md": "9a501a4ae4a5fcf1bd41d2deb3379635f67e303a258880e703f04c0135f0dc6c",
+    "geometry/active.json": "e552fc88a608c1d8039883cef82ef23658183d52a8c0326f579ea6c29d653f04",
+    "geometry/exports/r000001/model.glb": "eaa072a06ff9386110d0a3001a19d7a1fd3e60394ac062b2d28ed17f71fffa20",
+    "geometry/exports/r000001/patch-map.json": "25f68d66735223de1e0a2c081f037a0e748872c37e416b6920d1d1baabd8858d",
+    "geometry/exports/r000001/surface.stl": "6492b9f7002b5c693e1cc3da962464e824af6c76e45e1bc3f0525bc0feb39e23",
+    "geometry/revisions/r000001/body-126523d2768006cb.stl": "dfae4323f276904bc786ea8db26bf5bfe4c8a850340e50980eb8eff9937cba79",
+    "geometry/revisions/r000001/body-3e715318b5f7e1b0.stl": "509e599e103fb09df33ddfbcad7551942466f32585c98556b65840519a23ea5d",
+    "geometry/revisions/r000001/body-7b97b3e88660947c.stl": "bde1eac00e41741548bbd86355561770f4494b1f115161d9b710cf54d10ed53f",
+    "geometry/revisions/r000001/body-ca38078caa2eb5ae.stl": "37cd21caa6ef0493dcf1c85e97390edc136c338a8e6d0779815b5c5c6c4aa927",
+    "geometry/revisions/r000001/body-fa2f905518dc41a6.stl": "0507fc37ceed2a14b9ca8c586bd2b8328c134f1e69d33eda8ee9beed1eb4b853",
+    "geometry/revisions/r000001/entity-map.json": "475841c683f7ea0add26efc5e90301e0c39623d8cbc5b7cda777b8f0e74cb0dd",
+    "geometry/revisions/r000001/geometry-fingerprints.json": "44894023b143718f5f63d6331e96a4dfd903ab038d25745205bd435f608d1ade",
+    "geometry/revisions/r000001/manifest.json": "2f80b729da6ff044eada4b090052cc00f6778299310232f222e024fc6975d7c2",
+    "geometry/revisions/r000001/model-spec.json": "d3415c6c349331a57271c493244eec8f06e2a7875be748bda78bc6f0e15ea7b2",
+    "geometry/revisions/r000001/model.brep": "bb0c9b02036c040e39ed1c628d81f1853c6e45deebbdf130019a5c8d15257991",
+    "geometry/revisions/r000001/model.glb": "eaa072a06ff9386110d0a3001a19d7a1fd3e60394ac062b2d28ed17f71fffa20",
+    "geometry/revisions/r000001/model.usda": "94a53f132602db0e5afab2e858c6bf143f93ca74d165780e9560d36617d8b202",
+    "geometry/revisions/r000001/patch-map.json": "25f68d66735223de1e0a2c081f037a0e748872c37e416b6920d1d1baabd8858d",
+    "geometry/revisions/r000001/preview.json": "3a763a30f27e2fc65e0bd597418dc48f4ca731971a504e9f8b94e9096d5c2b08",
+    "geometry/revisions/r000001/source-506a62c8b5dc950a35a8ee7519b5486894785522e32cc38dcb9978966c2ddc47.cad.py": "506a62c8b5dc950a35a8ee7519b5486894785522e32cc38dcb9978966c2ddc47",
+    "geometry/revisions/r000001/surface.stl": "6492b9f7002b5c693e1cc3da962464e824af6c76e45e1bc3f0525bc0feb39e23",
+    "geometry/revisions/r000001/validation.json": "dc0088e77047ea66eb6e38b18e04e4cd6934c20fd36ea4a7dfe62dda599ce109"
+  }
+}

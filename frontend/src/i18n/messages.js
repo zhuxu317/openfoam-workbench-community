@@ -1,0 +1,19 @@
+import en_boundary from './messages/en/boundary.json' with { type: 'json' }
+import zh_boundary from './messages/zh-CN/boundary.json' with { type: 'json' }
+import en_common from './messages/en/common.json' with { type: 'json' }
+import en_geometry from './messages/en/geometry.json' with { type: 'json' }
+import en_mesh from './messages/en/mesh.json' with { type: 'json' }
+import en_physics from './messages/en/physics.json' with { type: 'json' }
+import en_project from './messages/en/project.json' with { type: 'json' }
+import en_results from './messages/en/results.json' with { type: 'json' }
+import en_run from './messages/en/run.json' with { type: 'json' }
+import en_tutorials from './messages/en/tutorials.json' with { type: 'json' }
+import zh_common from './messages/zh-CN/common.json' with { type: 'json' }
+import zh_geometry from './messages/zh-CN/geometry.json' with { type: 'json' }
+import zh_mesh from './messages/zh-CN/mesh.json' with { type: 'json' }
+import zh_physics from './messages/zh-CN/physics.json' with { type: 'json' }
+import zh_project from './messages/zh-CN/project.json' with { type: 'json' }
+import zh_results from './messages/zh-CN/results.json' with { type: 'json' }
+import zh_run from './messages/zh-CN/run.json' with { type: 'json' }
+import zh_tutorials from './messages/zh-CN/tutorials.json' with { type: 'json' }
+export const messages = {en: {boundary: en_boundary, common: en_common, geometry: en_geometry, mesh: en_mesh, physics: en_physics, project: en_project, results: en_results, run: en_run, tutorials: en_tutorials}, 'zh-CN': {boundary: zh_boundary, common: zh_common, geometry: zh_geometry, mesh: zh_mesh, physics: zh_physics, project: zh_project, results: zh_results, run: zh_run, tutorials: zh_tutorials}}

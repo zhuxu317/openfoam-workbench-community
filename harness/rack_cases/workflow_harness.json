@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "harness_id": "rack-fire-engineering",
+  "title": "Rack Fire Engineering",
+  "case_type": "rack_fire",
+  "solver_profile": "fm-firefoam-v2306",
+  "capability_bundle": "fm-charring-rack",
+  "detection": {
+    "minimum_score": 2,
+    "terms": [
+      "rack storage",
+      "rack-storage",
+      "rack fire",
+      "pallet load",
+      "pallet-load",
+      "corrugated cardboard",
+      "class 2 commodity",
+      "Fuel_Cardboard",
+      "Fuel_Wood_Pallet",
+      "货架火灾",
+      "货架仓储",
+      "纸箱",
+      "托盘"
+    ]
+  },
+  "stages": {
+    "boundary_labeling": {
+      "objective": "Identify rack boundary roles from recorded source semantics and mesh ownership without inventing physical setup.",
+      "rules": [
+        "Use recorded cardboard, pallet and rack material assignments to distinguish commodity surfaces; a Fuel_* name alone does not prove an active pyrolysis model.",
+        "Keep cardboard and wood roles distinct when the actual mesh has distinct patches. Do not invent separate patches inside a merged solidFuel patch.",
+        "Treat ignitor fuel inlets separately from heated commodity walls. Confirm inlet ownership from existing source or boundary metadata, not an apparent flame or surface colour.",
+        "A ceiling or floor role does not determine its thermal boundary condition. Do not infer adiabatic, fixed-temperature, radiation or thermal-coupling settings from appearance.",
+        "Display-only rack steel and guides are not CFD boundaries. Missing or ambiguous material and flow intent must remain needs_review."
+      ]
+    },
+    "geometry": {
+      "objective": "Create an editable engineering representation while preserving which objects participate in the CFD mesh.",
+      "rules": [
+        "Represent cardboard and wood as separate Fuel_* array modules with top-level ROWS, COLS, TIERS, dimensions, pitches and flue parameters.",
+        "Use only dimensions supported by the reference. Keep missing scientific or geometric inputs explicit instead of borrowing values from a tutorial.",
+        "Apply MICRO_GAP inside module bodies between independently meshed materials; do not create coincident opposing faces.",
+        "Preserve unobstructed longitudinal and transverse flues and the underside flame-spread path described by the reference.",
+        "Use Visual_* for engineering context explicitly omitted from the CFD geometry, such as rack steel excluded by a paper. Visual modules remain visible in Three.js and are not sent to snappyHexMesh.",
+        "Ignitors, sprinklers and probes are scene devices, not decorative CAD solids. Screenshot + AI may ground their position and direction; when the user omits operating parameters, apply only the named illustrative device profile and retain its status and provenance."
+      ],
+      "required_parameters": [
+        "ROWS",
+        "COLS",
+        "TIERS",
+        "BOX_X",
+        "BOX_Y",
+        "BOX_Z",
+        "PALLET_X",
+        "PALLET_Y",
+        "PALLET_Z",
+        "COL_PITCH",
+        "ROW_PITCH",
+        "TIER_PITCH",
+        "FLUE_WIDTH"
+      ],
+      "validation_reference_only": {
+        "legacy_prompt_illustrations": {
+          "micro_gap_m": 0.002,
+          "horizontal_flue_m": 0.15,
+          "wall_thickness_m": 0.05,
+          "status": "illustrative_not_required",
+          "policy": "Historical room-scale prompt heuristics, not measured material or experiment values. Preserve reference dimensions and intentional contacts; review resolution instead of changing physical dimensions."
+        }
+      }
+    },
+    "mesh": {
+      "objective": "Generate a tutorial-native rack carrier mesh whose commodity surface is the single source of the solid and film regions.",
+      "rules": [
+        "Mesh Fuel_* and Solid_* modules only; keep Visual_* modules in the viewer but out of the OpenFOAM boundary mesh.",
+        "Use full checkMesh and report failed checks, concave cells, non-orthogonality, skewness, zero-face patches and actual local sizing.",
+        "Use blockMesh only for the outer carrier domain. Use snappyHexMesh to resolve the final cardboard surfaces and preserve their face ownership; do not translate the rack commodities into an independent blockMesh solid topology.",
+        "Merge all cardboard carrier patches into one solidFuel patch and one solidFuel faceZone after snappyHexMesh. The disconnected 2x6x3 boxes remain one semantic commodity region.",
+        "Extrude one reactingOneDimFF solidFuelRegion and the filmRegion from that same final solidFuel faceZone. Never construct six direction-specific solid regions for this profile.",
+        "For a tutorial-native demonstration, keep pallets and rack steel display-only unless their material response is an explicit study objective. This simplification must be labelled demo and must not be presented as a paper reproduction.",
+        "Refine the commodity near field, flues, ignition inlet, expected flame-spread path and plume separately rather than globally refining the domain.",
+        "A clean demonstration mesh is not a validation mesh. Compare achieved flue cells and near-field size with source-backed targets before solver qualification.",
+        "Reject negative volume, invalid topology, empty physical patches or unresolved coincident interfaces. Localized concavity must be reported and traced to a semantic object."
+      ],
+      "engineering_review_defaults": {
+        "mesh_strategy": "balanced",
+        "base_cell_size_m": 0.2,
+        "near_field_target_m": 0.05,
+        "plume_target_m": 0.1,
+        "check_mesh_mode": "full",
+        "min_refinement_cells": 100,
+        "n_cells_between_levels": 2,
+        "surface_snap": true,
+        "mesh_backend": "snappy",
+        "mesh_backend_policy": "required",
+        "background_mesh_role": "carrier_domain_only",
+        "conformal_contact_tolerance_m": 0.005,
+        "region_topology": {
+          "profile": "tutorial_native_single_solid",
+          "carrier_patch_prefixes": [
+            "Fuel_Cardboard"
+          ],
+          "merged_carrier_patch": "solidFuel",
+          "shared_face_zone": "solidFuel",
+          "solid_region": "solidFuelRegion",
+          "solid_region_count": 1,
+          "solid_mesher": "extrudeToRegionMesh",
+          "film_region": "filmRegion",
+          "film_source": "shared_face_zone",
+          "required_case_parameters": [
+            "commodity_thickness_m",
+            "solid_normal_layers"
+          ],
+          "unknown_parameter_policy": "block atomic region generation; never copy tutorial thickness or layer count"
+        },
+        "refinement_regions": [
+          {
+            "name": "rack_near_field",
+            "mode": "padded_bounds",
+            "module_prefixes": [
+              "Fuel_"
+            ],
+            "target_parameter": "near_field_target_m",
+            "padding_min_m": [
+              0.3,
+              0.3,
+              0.1
+            ],
+            "padding_max_m": [
+              0.3,
+              0.3,
+              0.5
+            ],
+            "lower_z_floor_m": 0
+          },
+          {
+            "name": "rack_plume",
+            "mode": "plume",
+            "module_prefixes": [
+              "Fuel_"
+            ],
+            "target_parameter": "plume_target_m",
+            "minimum_half_width_m": 0.6,
+            "half_width_fraction": 0.18
+          }
+        ]
+      },
+      "validation_reference_only": {
+        "near_field_cell_size_m": 0.0254,
+        "far_field_cell_size_m": 0.4064,
+        "flue_width_m": 0.15,
+        "cells_across_flue": 6,
+        "provenance": "Ren et al. 2017 rack-storage numerical setup; regression reference, not an automatic default"
+      }
+    },
+    "physics": {
+      "objective": "Bind geometry semantics to one coherent FM FireFOAM v2306 model package.",
+      "rules": [
+        "Select fm-firefoam-v2306 and treat fm-charring-rack as an atomic package.",
+        "Generate one solidFuelRegion for all disconnected cardboard boxes, with reciprocal FF boundaries, pyrolysis velocity/HOC, spray, film, required fields and region mappings applied as one atomic package.",
+        "Use the final snappy solidFuel faceZone as the common source for solidFuelRegion and filmRegion so carrier, solid and film interfaces retain one-to-one face lineage.",
+        "When surface film is requested, resolve actual receiver Patch names through device_profiles.surface_film, construct the one-cell filmRegion with extrudeToRegionMesh, initialize every declared film field, register region coupling and validate the film mesh before enabling thermoSurfaceFilm transfer.",
+        "Free-burn and suppression Cases may share an identical accepted carrier/solid/film mesh, but must remain separate run directories; free burn keeps film and cloud transfer inactive, while suppression activates them only after the source-off gate.",
+        "Do not infer material kinetics, ignitor power or sprinkler discharge from the burningBoxesSuppression tutorial.",
+        "Harness device defaults are allowed for placement demos only and must remain parameter_status=illustrative_default until replaced by user- or source-backed values.",
+        "Block validation or solver qualification when a required material, burner or suppression input remains unknown or illustrative."
+      ]
+    },
+    "acceptance": {
+      "objective": "Separate setup readiness, free-burn capability and suppression evidence.",
+      "rules": [
+        "Pass gas, solid and film mesh checks plus coupled-face and mapping audits before startup.",
+        "Demonstrate sustained combustion after every pilot inlet is off before enabling suppression.",
+        "Evaluate suppression only against a matched free-burn case with explicit HRR and spread criteria.",
+        "Keep tutorial outputs as regression evidence and paper observations as validation targets, not defaults."
+      ]
+    }
+  },
+  "device_profiles": {
+    "policy": {
+      "default_status": "illustrative_default",
+      "validation_allowed": false,
+      "rule": "Use these values only when the user omits operating parameters. Preserve user-supplied values field by field and never relabel an illustrative default as source-backed."
+    },
+    "ignitor": {
+      "profile_id": "rack-illustrative-methane-pilot-v1",
+      "label": "Illustrative methane surface pilot",
+      "required_geometry": [
+        "parent_patch",
+        "center",
+        "normal",
+        "radius"
+      ],
+      "defaults": {
+        "source_mode": "fuel",
+        "delivery_mode": "surface_patch",
+        "radius": 0.0127,
+        "half_thickness": 0.01,
+        "start_time": 0,
+        "duration": 30,
+        "target_hrr": 10000,
+        "fuel_species": "CH4",
+        "heat_of_combustion": 50000000,
+        "inlet_temperature": 300,
+        "pilot_power": 0
+      },
+      "provenance": "prepFOAM rack engineering placement baseline; approximate methane properties and 10 kW pilot are illustrative, not taken from burningBoxesSuppression or a validation paper"
+    },
+    "sprinkler": {
+      "profile_id": "rack-illustrative-water-spray-v1",
+      "label": "Illustrative downward water spray",
+      "required_geometry": [
+        "position",
+        "direction"
+      ],
+      "defaults": {
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "activation_mode": "scheduled",
+        "activation_time": 30,
+        "duration": 30,
+        "mass_flow_rate": 0.1,
+        "injection_velocity": 8,
+        "cone_inner_angle": 0,
+        "cone_outer_angle": 55,
+        "droplet_min_diameter": 0.0002,
+        "droplet_mean_diameter": 0.0005,
+        "droplet_max_diameter": 0.0012,
+        "distribution_spread": 2.5,
+        "parcels_per_injector": 4000,
+        "water_temperature": 300
+      },
+      "provenance": "prepFOAM generic water-spray placement baseline; flow, cone and droplet distribution are illustrative and require a nozzle datasheet or experiment before solver qualification"
+    },
+    "surface_film": {
+      "profile_id": "fm-v2306-rack-surface-film-v1",
+      "label": "FM v2306 rack receiver film",
+      "solver_profile": "fm-firefoam-v2306",
+      "tutorial_reference": "FM-FireFOAM v2306: runs/burningBoxesSuppression",
+      "receiver_patch_prefixes": [
+        "solidFuel",
+        "Fuel_Cardboard",
+        "region0_to_solidFuelRegion"
+      ],
+      "defaults": {
+        "extrusion_thickness_m": 0.001,
+        "meshing_strategy": "single_zone",
+        "fallback_meshing_strategy": "single_zone",
+        "conformal_meshing_strategy": null,
+        "carrier_patch_strategy": "tutorial_shared_solidFuel_face_zone",
+        "wetted_orientations": [],
+        "include_in_mesh_job": true
+      },
+      "required_fields": [
+        "Tf",
+        "Twf",
+        "Uf",
+        "charFrac",
+        "contactLine",
+        "deltaf",
+        "omega",
+        "p",
+        "qemPyro"
+      ],
+      "quality_requirements": {
+        "n_layers": 1,
+        "require_all_hexahedra": true,
+        "max_non_orthogonality_deg": 45,
+        "max_skewness": 4,
+        "require_unit_mapping_weights": true,
+        "low_determinant_policy": "advisory_for_single_layer_only"
+      },
+      "solver_startup_regression": {
+        "required_for_solver_qualification": true,
+        "steps": [
+          "checkMesh -allRegions -allTopology -allGeometry",
+          "decomposePar -allRegions with the Case decomposition profile",
+          "one parallel fireFoam time step in a disposable run directory"
+        ],
+        "required_evidence": [
+          "unit mapped weights for every film-carrier and gas-solid interface",
+          "thermoSingleLayer region evolution",
+          "thermoSurfaceFilm parcel coupling when suppression is active",
+          "reactingOneDimFF evolution in every declared solid region"
+        ],
+        "policy": "Never run this gate in the authored Case or reuse processor checkpoints. Block when the atomic solid/film/spray package is incomplete."
+      },
+      "steps": [
+        "Resolve the final snappy cardboard wall patches and merge them into the solidFuel carrier Patch; never use an OpenSCAD module alias absent from polyMesh/boundary.",
+        "Build the solidFuel faceZone once from the merged carrier Patch and use it for both solidFuelRegion and filmRegion extrusion, matching the burningBoxesSuppression topology.",
+        "Inherit tangential resolution from the final carrier wall. The numerical extrusion thickness controls only the one-cell normal direction and must never cap tangential cell size.",
+        "Persist source Patch lineage and require film, carrier and solid interface face counts to match exactly with unit mapping weights.",
+        "Treat full solidFuel-surface wetting as the tutorial regression topology. Any top-and-side-only policy is a separate derived profile and must pass its own edge-continuity audit.",
+        "Generate filmRegion inside the carrier Mesh job, print its build/check logs in the same progress panel, and reject wrong-oriented faces, unsafe interpolation, negative-volume decomposition tets, self-intersection or unexpected fatal mesh errors.",
+        "Install the FM v2306 film-region schemes, model dictionary and complete initial-field set with Case-specific boundary entries.",
+        "Register filmRegion for multi-region decomposition and require thermoSurfaceFilm parcel transfer only in the suppression Case.",
+        "Retain the same accepted mesh in the matched free-burn Case with film/cloud transfer inactive; do not mutate one run directory between phases.",
+        "Run the fm-charring-rack atomic audit before solver qualification; a prepared film mesh alone is not proof of reciprocal gas-solid-film coupling."
+      ],
+      "provenance": "Structural workflow derived from the validated FM FireFOAM v2306 burningBoxesSuppression tutorial: background blockMesh, snappy commodity surface, one solidFuel faceZone, one solidFuelRegion and one filmRegion. The 1 mm value is numerical extrusion thickness; tutorial solid thickness/layers, wetting, radiation, material and spray coefficients are regression references rather than validation defaults."
+    }
+  },
+  "non_defaults": [
+    "tutorial burner power and duration",
+    "tutorial qExtra",
+    "tutorial material kinetics and thresholds",
+    "tutorial spray distribution and droplet size",
+    "tutorial cell counts and timestep controls"
+  ]
+}

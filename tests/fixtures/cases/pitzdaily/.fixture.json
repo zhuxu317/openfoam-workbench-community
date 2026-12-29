@@ -1,0 +1,7 @@
+{
+  "fixture_id": "pitzdaily",
+  "source_basename": "pitzDaily",
+  "template_id": "openfoam-v2206-incompressible-simplefoam-pitzdaily",
+  "openfoam_version": "OpenFOAM-v2206",
+  "application": "simpleFoam"
+}

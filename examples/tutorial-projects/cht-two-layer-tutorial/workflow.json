@@ -1,0 +1,28 @@
+{
+  "geometry": {
+    "success": true,
+    "case_path": "",
+    "case_name": "",
+    "mesh_kind": "multi-region",
+    "mesh_path": "",
+    "nodes": 0,
+    "tets": 0,
+    "patches": [],
+    "domain": [
+      0.1,
+      0.02,
+      0.01
+    ],
+    "params": {
+      "modules": [],
+      "geometry_parameters": [],
+      "source": "cht-two-layer",
+      "mesh_pending": true,
+      "topology": "cht-two-layer-v1"
+    }
+  },
+  "solverConfig": {
+    "application": "chtMultiRegionSimpleFoam",
+    "profile": "chtMultiRegionSimpleFoam-v2306"
+  }
+}

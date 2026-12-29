@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Copy the installation prompt for OpenFOAM Workbench.">
+  <title>Install OpenFOAM Workbench</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #16283d;
+      --muted: #46596f;
+      --accent: #214f9c;
+      --accent-hover: #173c7c;
+      --surface: #fff;
+      --page: #f0f4f9;
+      --line: #cbd6e3;
+      --prompt-bg: #142337;
+      --prompt-ink: #eef4fc;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+    }
+
+    main {
+      max-width: 62rem;
+      margin-inline: auto;
+      padding: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    a { color: var(--accent); }
+
+    .project {
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .2em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 5vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+
+    .intro, footer {
+      color: var(--muted);
+    }
+
+    .intro {
+      max-width: 41rem;
+      margin: .85rem 0 1.6rem;
+    }
+
+    .installer {
+      padding: clamp(1rem, 4vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--surface);
+      box-shadow: 0 12px 32px rgb(22 40 61 / 7%);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .prompt-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-bottom: .6rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: .65rem .9rem;
+      border: 0;
+      border-radius: .5rem;
+      background: var(--accent);
+      color: white;
+      font: 650 .9rem/1.5 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--accent-hover); }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 13rem;
+      field-sizing: content;
+      padding: 1rem;
+      border: 0;
+      border-radius: .6rem;
+      background: var(--prompt-bg);
+      color: var(--prompt-ink);
+      font: .9rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+      overflow-wrap: anywhere;
+      resize: vertical;
+    }
+
+    .status {
+      margin: 0;
+      color: var(--accent-hover);
+      font-size: .9rem;
+    }
+
+    .status:not(:empty) { margin-top: .55rem; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1rem;
+      margin-top: 1rem;
+      font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="project" href="https://github.com/zhuxu317/openfoam-workbench-community">OpenFOAM Workbench</a>
+    <h1>Installation</h1>
+    <p class="intro">Copy this prompt into a session with terminal access on the machine where Workbench will run.</p>
+
+    <section class="installer" aria-labelledby="prompt-label">
+      <div class="prompt-heading">
+        <h2 id="prompt-label">Installation prompt</h2>
+        <button id="copy" type="button" hidden>Copy prompt</button>
+      </div>
+      <textarea id="prompt" aria-labelledby="prompt-label" rows="10" readonly spellcheck="false">Please install OpenFOAM Workbench from the main branch of
+https://github.com/zhuxu317/openfoam-workbench-community.
+
+Check the host OS and available tools, then follow docs/CODEX_DEPLOYMENT_PROMPT.md.
+Start the web app, verify it in the browser, and give me the URL.
+Preserve existing files and services. Ask me before installing system tools or OpenFOAM.</textarea>
+      <p class="status" id="status" role="status"></p>
+    </section>
+
+    <footer>
+      <span>Already have the source? Run <code>python3 scripts/quickstart.py --install</code> in a fresh checkout.</span>
+      <a href="https://github.com/zhuxu317/openfoam-workbench-community/blob/main/docs/DEPLOYMENT_LINUX.md">Manual setup</a>
+    </footer>
+  </main>
+
+  <script>
+    const promptField = document.querySelector("#prompt");
+    const copyButton = document.querySelector("#copy");
+    const copyStatus = document.querySelector("#status");
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(promptField.value);
+      } catch {
+        promptField.focus();
+        promptField.select();
+        if (!document.execCommand("copy")) {
+          copyStatus.textContent = "Prompt selected. Use your browser’s copy command.";
+          return;
+        }
+      }
+      copyStatus.textContent = "Prompt copied.";
+    });
+
+    copyButton.hidden = false;
+  </script>
+</body>
+</html>

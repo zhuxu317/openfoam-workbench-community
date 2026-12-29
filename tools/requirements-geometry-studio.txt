@@ -1,0 +1,4 @@
+# Dedicated Python 3.12 geometry worker; keep separate from the backend and legacy visualization environment.
+build123d==0.13.0
+trimesh>=4.12,<5
+networkx>=3,<4

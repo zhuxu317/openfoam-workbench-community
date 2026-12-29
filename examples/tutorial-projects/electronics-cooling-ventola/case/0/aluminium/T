@@ -1,0 +1,2 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+dimensions [0 0 0 1 0 0 0]; internalField uniform 296.95; boundaryField { aluminium_to_air { type compressible::turbulentTemperatureCoupledBaffleMixed; Tnbr T; kappaMethod solidThermo; value uniform 296.95; } heat_source { type externalWallHeatFluxTemperature; mode power; Q 56.64; kappaMethod solidThermo; value uniform 296.95; } ".*" { type zeroGradient; } }

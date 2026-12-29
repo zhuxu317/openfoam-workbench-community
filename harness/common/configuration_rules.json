@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "harness_id": "physics-configuration-contract",
+  "version": "0.1.0",
+  "rules": [
+    {
+      "rule_id": "BASE-PREDICTED-QUANTITIES",
+      "layer": "base", "module": "intent", "requirement": "conditional", "severity": "error",
+      "check": {"operation": "required", "field": "intent.predicted_quantities"},
+      "rationale": "A solver recommendation needs the quantities the user wants to predict.",
+      "question": "Which results do you need, such as velocity, pressure, temperature or heat release?",
+      "evidence": [{"kind": "policy", "reference": "docs/engineering/TUTORIAL_EVIDENCE_WORKFLOW.md", "status": "reviewed"}]
+    },
+    {
+      "rule_id": "BASE-FLUID-IDENTITY",
+      "layer": "base", "module": "intent", "requirement": "conditional", "severity": "error",
+      "check": {"operation": "required", "field": "intent.fluid"},
+      "rationale": "The working fluid must be explicit; air is not a universal default.",
+      "question": "What fluid or mixture is present?",
+      "evidence": [{"kind": "policy", "reference": "docs/engineering/TUTORIAL_EVIDENCE_WORKFLOW.md", "status": "reviewed"}]
+    },
+    {
+      "rule_id": "BASE-TIME-MODE",
+      "layer": "base", "module": "intent", "requirement": "conditional", "severity": "error",
+      "check": {"operation": "one_of", "field": "intent.time_mode", "expected": ["steady", "transient"]},
+      "rationale": "Steady and transient formulations answer different questions.",
+      "question": "Do you need the transient evolution, or a steady operating state?",
+      "evidence": [{"kind": "policy", "reference": "docs/engineering/TUTORIAL_EVIDENCE_WORKFLOW.md", "status": "reviewed"}]
+    },
+    {
+      "rule_id": "FLOW-DENSITY-ASSUMPTION",
+      "layer": "physics", "module": "incompressible", "requirement": "compatibility", "severity": "error",
+      "applies_when": {"physics.incompressible": true},
+      "check": {"operation": "equals", "field": "intent.density_assumption", "expected": "constant"},
+      "rationale": "This initial incompressible adapter is constant-density; low speed alone is insufficient to select it.",
+      "question": "Can density be treated as constant over the expected pressure and temperature range?",
+      "evidence": [{"kind": "tutorial", "reference": "openfoam-com:v2206/incompressible/pimpleFoam/laminar/cylinder2D", "location": "constant/transportProperties", "status": "observed"}]
+    },
+    {
+      "rule_id": "FLOW-KINEMATIC-VISCOSITY",
+      "layer": "physics", "module": "incompressible", "requirement": "conditional", "severity": "error",
+      "applies_when": {"physics.incompressible": true},
+      "check": {"operation": "required", "field": "parameters.kinematic_viscosity", "unit": "m2/s"},
+      "rationale": "Newtonian transport requires a case-specific kinematic viscosity, not the tutorial's example number.",
+      "question": "What kinematic viscosity applies to this fluid and temperature (m2/s)?",
+      "evidence": [{"kind": "tutorial", "reference": "openfoam-com:v2206/incompressible/pimpleFoam/laminar/cylinder2D", "location": "constant/transportProperties:nu", "status": "observed"}]
+    },
+    {
+      "rule_id": "HEAT-TEMPERATURE",
+      "layer": "physics", "module": "heat-transfer", "requirement": "conditional", "severity": "error",
+      "applies_when": {"physics.heat_transfer": true},
+      "check": {"operation": "required", "field": "parameters.initial_temperature", "unit": "K"},
+      "rationale": "Thermal calculations need an explicit initial thermal state.",
+      "question": "What is the initial temperature in kelvin?",
+      "evidence": [{"kind": "tutorial", "reference": "openfoam-com:v2206/heatTransfer/buoyantPimpleFoam/hotRoom", "location": "0.orig/T:internalField", "status": "observed"}]
+    },
+    {
+      "rule_id": "BUOYANCY-GRAVITY",
+      "layer": "physics", "module": "buoyancy", "requirement": "conditional", "severity": "error",
+      "applies_when": {"physics.buoyancy": true},
+      "check": {"operation": "required", "field": "parameters.gravity", "unit": "m/s2"},
+      "rationale": "Gravity direction follows the user's coordinate system, not the reference geometry.",
+      "question": "What is the gravity vector in the current coordinate system (m/s2)?",
+      "evidence": [{"kind": "tutorial", "reference": "openfoam-com:v2206/heatTransfer/buoyantPimpleFoam/hotRoom", "location": "constant/g:value", "status": "observed"}]
+    },
+    {
+      "rule_id": "PYROLYSIS-REGION-DEPENDENCY",
+      "layer": "physics", "module": "pyrolysis", "requirement": "compatibility", "severity": "error",
+      "applies_when": {"physics.pyrolysis": true},
+      "check": {"operation": "equals", "field": "physics.multi_region", "expected": true},
+      "rationale": "The supported FM reactingOneDimFF route requires a coupled solid region; a colored obstacle is insufficient.",
+      "question": "Confirm the gas/solid region preparation scope before requesting FM pyrolysis.",
+      "evidence": [{"kind": "tutorial", "reference": "fm-firefoam:v2306/burningBoxesSuppression", "location": "constant/regionProperties:regions", "status": "observed"}]
+    },
+    {
+      "rule_id": "FILM-REGION-DEPENDENCY",
+      "layer": "physics", "module": "surface-film", "requirement": "compatibility", "severity": "error",
+      "applies_when": {"physics.surface_film": true},
+      "check": {"operation": "equals", "field": "physics.multi_region", "expected": true},
+      "rationale": "The thermoSingleLayer route needs a generated film region and mapping, not only a saved film intention.",
+      "question": "Include explicit film-region generation and interface validation in the preparation scope.",
+      "evidence": [{"kind": "tutorial", "reference": "fm-firefoam:v2306/burningBoxesSuppression", "location": "constant/surfaceFilmProperties:surfaceFilmModel", "status": "observed"}]
+    },
+    {
+      "rule_id": "DROPLETS-ACTIVATION-MODE",
+      "layer": "physics", "module": "droplets", "requirement": "conditional", "severity": "error",
+      "applies_when": {"physics.droplets": true},
+      "check": {"operation": "one_of", "field": "intent.spray_activation", "expected": ["scheduled", "thermal_link"]},
+      "rationale": "A tutorial's prescribed injection time does not establish thermal-link activation or its parameters.",
+      "question": "Is spray start scheduled, or predicted from a thermal link?",
+      "evidence": [{"kind": "tutorial", "reference": "fm-firefoam:v2306/burningBoxesSuppression", "location": "constant/coneInjectionDict:SOI", "status": "observed"}]
+    },
+    {
+      "rule_id": "REACTION-FUEL-IDENTITY",
+      "layer": "physics", "module": "combustion", "requirement": "conditional", "severity": "error",
+      "applies_when": {"physics.combustion": true},
+      "check": {"operation": "required", "field": "intent.fuel_species"},
+      "rationale": "Chemical species and the thermochemistry package must agree; no universal pilot fuel is assumed.",
+      "question": "Which fuel species and thermochemistry source will be used?",
+      "evidence": [{"kind": "tutorial", "reference": "fm-firefoam:v2306/burningBoxesSuppression", "location": "constant/thermophysicalProperties:fuel", "status": "observed"}]
+    },
+    {
+      "rule_id": "PIMPLE-RELEASE-BINDING",
+      "layer": "solver", "module": "incompressible", "requirement": "compatibility", "severity": "error",
+      "applies_when": {"profile.id": "pimpleFoam-v2206"},
+      "check": {"operation": "equals", "field": "profile.identity", "expected": {"distribution": "openfoam-com", "version": "v2206"}},
+      "rationale": "The pimpleFoam profile is a versioned binding, not a solver-name-only compatibility claim.",
+      "question": "Select the configured stock OpenFOAM v2206 installation or a separately supported adapter.",
+      "evidence": [{"kind": "source", "reference": "backend/core/solvers.py", "location": "pimpleFoam-v2206", "status": "reviewed"}]
+    },
+    {
+      "rule_id": "BUOYANT-RELEASE-BINDING",
+      "layer": "solver", "module": "buoyancy", "requirement": "compatibility", "severity": "error",
+      "applies_when": {"profile.id": "buoyantPimpleFoam-v2206"},
+      "check": {"operation": "equals", "field": "profile.identity", "expected": {"distribution": "openfoam-com", "version": "v2206"}},
+      "rationale": "The buoyantPimpleFoam profile uses its configured stock release, not FM dictionaries selected by name.",
+      "question": "Select the configured stock OpenFOAM v2206 installation or a separately supported adapter.",
+      "evidence": [{"kind": "source", "reference": "backend/core/solvers.py", "location": "buoyantPimpleFoam-v2206", "status": "reviewed"}]
+    },
+    {
+      "rule_id": "FM-RELEASE-BINDING",
+      "layer": "solver", "module": "combustion", "requirement": "compatibility", "severity": "error",
+      "applies_when": {"profile.id": "fm-firefoam-v2306"},
+      "check": {"operation": "equals", "field": "profile.identity", "expected": {"distribution": "fm-firefoam", "version": "v2306"}},
+      "rationale": "FM and stock fireFoam are distinct capabilities even when both are based on OpenFOAM v2306.",
+      "question": "Select the configured FM FireFOAM v2306 distribution; stock fireFoam is not interchangeable.",
+      "evidence": [{"kind": "source", "reference": "backend/core/solvers.py", "location": "fm-firefoam-v2306", "status": "reviewed"}]
+    }
+  ]
+}

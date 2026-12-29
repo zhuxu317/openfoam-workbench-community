@@ -1,0 +1,6 @@
+{
+  "schema_version": 2,
+  "notes": [
+    "Inspect the geometry and height provenance before choosing a solver or atmospheric boundary conditions."
+  ]
+}

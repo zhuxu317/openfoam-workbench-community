@@ -1,0 +1,32 @@
+# Portable source uses LF; reference assets retain their exact bytes below.
+*.py text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.vue text eol=lf
+*.ts text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.css text eol=lf
+*.toml text eol=lf
+
+*.FCStd -diff
+*.brep -diff
+*.step -diff
+
+frontend/public/yacv/** -text
+tools/yacv/workbench.patch text eol=lf
+
+# Construction source names contain their exact UTF-8 content hash.
+examples/geometry-studio/**/source-*.cad.py text eol=lf
+
+# Tutorial manifests and upstream source receipts hash exact file bytes.
+examples/tutorial-projects/** -text
+
+# Preserve hash-verified upstream reference whitespace.
+examples/tutorial-projects/fm-cartons-tutorial/case/** -whitespace
+frontend/public/yacv/** -whitespace
+tools/yacv/workbench.patch -whitespace
+examples/tutorial-projects/cht-two-layer-tutorial/case/** whitespace=cr-at-eol
