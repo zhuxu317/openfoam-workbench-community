@@ -8,6 +8,7 @@ const tutorialScopes = {
   'car-aero-tutorial': 'planning',
   francis99: 'native',
   'urban-heatwave-campus': 'planning',
+  'simple-rotor-tutorial': 'native',
   'electronics-cooling-ventola': 'native',
 }
 

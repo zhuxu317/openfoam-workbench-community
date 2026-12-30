@@ -15,6 +15,7 @@ import { caseClient } from './lib/caseClient.js'
 import { geometryClient } from './lib/geometryClient.js'
 import { geometryStudioClient } from './lib/geometryStudioClient.js'
 import SolverChangeReview from './components/SolverChangeReview.vue'
+import { provideSettingsPages } from './lib/settingsPages.js'
 import ExternalCadLauncher from './components/ExternalCadLauncher.vue'
 import { geometryAuthoring } from './utils/geometryAuthoring.js'
 import { createGeometrySynchronization } from './lib/geometrySynchronization.js'
@@ -90,6 +91,10 @@ initializeWorkspacePage(window)
 const externalSourceReview = ref(null)
 const boundaryDraft = ref(false)
 const sourceEditorDirty = ref(false)
+const sourcePane = ref(null)
+const sourcePanelRef = ref(null)
+const cadDraft = ref(false)
+const sourceBlocked = ref(false)
 const sourceReviewDialog = ref(null)
 const sourceReviewBusy = ref(false)
 const sourceReviewError = ref('')
@@ -128,7 +133,7 @@ const caseConflict = computed(() => configurationConflict.value || Boolean(geome
 const inputChanges = computed(() => savedCaseEvidence.value?.case_path === workflow.geometry?.case_path
   ? savedCaseEvidence.value?.input_changes : null)
 function hasLocalCaseDrafts() {
-  return boundaryDraft.value || sourceEditorDirty.value || workflowDirty.value || sourceDraft.value || configurationDirty.value || draftRecoveryReview.value || configurationConflict.value
+  return boundaryDraft.value || sourceEditorDirty.value || cadDraft.value || workflowDirty.value || sourceDraft.value || configurationDirty.value || draftRecoveryReview.value || configurationConflict.value
 }
 
 function resetCaseView(casePath, previousPath) {
@@ -513,16 +518,19 @@ const readNativeSource = async scope => (await solverClient.sourceFileRead(scope
 async function openNativeSource(request) {
   const attempt = ++openingSource
   const token = caseGate.capture()
+  const fromPane = sourcePane.value === 'file'
+  const relevant = () => attempt === openingSource && caseGate.accepts(token, workflow.geometry?.case_path)
+    && (!fromPane || (sourcePane.value === 'file' && sourcePanelRef.value?.relativePath === request.initialPath))
   sourceFallback.value = null
   const opened = await openCodeEditor({
     ...request,
     readSource: readNativeSource,
-    accept: () => attempt === openingSource && caseGate.accepts(token, workflow.geometry?.case_path),
+    accept: relevant,
     onOpened: ({ revision, content, ...scope }) => {
       if (!trackedSources.has(scope.relative_path)) trackedSources.set(scope.relative_path, { scope, revision, content, token })
     },
   })
-  if (!opened && attempt === openingSource && caseGate.accepts(token, workflow.geometry?.case_path))
+  if (!opened && relevant() && !fromPane)
     sourceFallback.value = request
 }
 
@@ -689,6 +697,32 @@ onUnmounted(() => {
   window.clearInterval(sourceCheckTimer)
 })
 
+function revealSettings() {
+  if (schematicMode.value) void showWorkspace('geom_params')
+  openSimulationTree()
+  shortInspector.value = false
+}
+function openCadPanel() {
+  if (!workflow.geometry?.case_path) return openCasePicker()
+  closeHeaderMenus()
+  revealSettings()
+  hideSourcePanel()
+  sourcePane.value = 'cad'
+}
+function hideSourcePanel() {
+  sourcePane.value = null
+  sourceBlocked.value = false
+  if (!sourceEditorDirty.value && !sourcePanelRef.value?.saving) sourceEditor.open = false
+}
+function returnToSettings() {
+  dismissSettingsPages()
+  hideSourcePanel()
+}
+function closeSourcePanel() {
+  sourceEditor.open = false
+  sourceBlocked.value = false
+  sourcePane.value = null
+}
 function openSourceEditor(request) {
   if (request?.initialPath==='system/blockMeshDict' && geometryEditing.value.pending) {
     closeHeaderMenus()
@@ -708,6 +742,13 @@ function openSourceEditor(request) {
     fvSolution: { context: 'solver_solution', initialPath: 'system/fvSolution', title: 'Solver › fvSolution' },
   }
   const resolved = typeof request === 'string' ? legacy[request] : request
+  revealSettings()
+  sourcePane.value = 'file'
+  if (sourceEditor.open && (sourcePanelRef.value?.dirty || sourcePanelRef.value?.saving)) {
+    sourceBlocked.value = resolved?.initialPath !== sourcePanelRef.value.relativePath
+    return
+  }
+  sourceBlocked.value = false
   Object.assign(sourceEditor, {
     context: resolved?.context || 'case',
     initialPath: resolved?.initialPath || '',
@@ -717,13 +758,12 @@ function openSourceEditor(request) {
   })
   sourceEditor.open = true
 }
-const externalCadLauncher=ref(null)
 const geometryEditing=computed(()=>geometryAuthoring(workflow,caseNavigation.value))
 function editGeometrySource(){
   if(!workflow.geometry?.case_path){openCasePicker();return}
   const target=geometryEditing.value
   if(target.kind==='blockmesh')openSourceEditor(target.request)
-  else externalCadLauncher.value?.open()
+  else openCadPanel()
 }
 function syncSourceProperties(payload) {
   clientRefs.value?.applySourceProperties?.(payload)
@@ -1158,6 +1198,7 @@ function cancelPendingWorkflowCheckpoint() {
 
 async function onTreeSelect(node) {
   if (node !== currentNode.value && boundaryDraft.value && !window.confirm(uiText('boundary.discardDraft'))) return
+  returnToSettings()
   if(sceneId(node) && currentNode.value===node){await displayNamedScene(sceneId(node));return}
   if (node?.startsWith('draft_monitor:')) {
     currentNode.value = node
@@ -1298,9 +1339,9 @@ const {
 provide(surfaceKey, createSurfaces({
   workflow, node:currentNode, scope:caseScopeKey, generation:caseGeneration,
   revision:computed(() => savedCaseEvidence.value?.revision || workflow.pluginRevision),
-  selectNode:async (node,mapped) => {
+  selectNode:async node => {
     await onTreeSelect(node)
-    if (mapped && currentNode.value === node) viewportRef.value?.showMesh()
+    if (currentNode.value === node) viewportRef.value?.showBoundaryView()
   }, showMesh:()=>viewportRef.value?.showMesh(), reference:onReference,
 }))
 const serviceVersion = ref('')
@@ -1377,7 +1418,8 @@ function clearWorkflowState(caseName = '') {
   Object.assign(workflow, emptyWorkflow(caseName))
   for (const children of Object.values(dynamicChildren)) children.splice(0)
   hoverParam.value = ''
-  sourceEditor.open = false
+  closeSourcePanel()
+  dismissSettingsPages()
   caseOverviewOpen.value = false
   currentNode.value = ''
   workflowHistory.clear()
@@ -1712,6 +1754,17 @@ const {
 
 // A collapsed disclosure temporarily yields space without rewriting the user's split.
 const shortInspector = ref(false)
+const { host: settingsHost, paused: pausedSettings, occupied: inspecting, dismiss: dismissSettingsPages } =
+  provideSettingsPages(() => !schematicMode.value && !customSystemEntry && !geometryStudioStandalone, () => {
+    revealSettings()
+    hideSourcePanel()
+  }, () => !!sourcePane.value)
+watch([currentNode, schematicMode], returnToSettings, { flush: 'sync' })
+watch(() => workflow.geometry?.case_path, () => {
+  closeSourcePanel()
+  cadDraft.value = false
+  dismissSettingsPages()
+})
 const treeHeight = computed(() => shortInspector.value ? maxTreeHeight.value + 160 - 92 : layout.leftTopHeight)
 provide('foldBoundary', closed => { shortInspector.value = closed })
 watch(currentNode, async () => {
@@ -1722,6 +1775,7 @@ watch(currentNode, async () => {
 })
 function fitInspector() {
   if (columns.value) return resetSplit()
+  if (sourcePane.value || inspecting.value) return resetSplit()
   const panel = sidebarColumn.value?.querySelector('.properties-content')
   if (!panel) return
   const height = Array.from(panel.children).reduce((sum, el) => sum + el.offsetHeight, 0)
@@ -1740,7 +1794,7 @@ function onUndoKey(event) {
   else undoWorkflow()
 }
 function onBeforeWorkspaceUnload(event) {
-  if (!workspaceEntry || !(workflowDirty.value || sourceDraft.value || configurationDirty.value)) return
+  if (!workspaceEntry || !hasLocalCaseDrafts()) return
   event.preventDefault()
   event.returnValue = ''
 }
@@ -1794,7 +1848,6 @@ watch([currentNode, pickerOpen, caseOverviewOpen, revisionOpen, schematicMode, (
     <CodexFollow :interaction="interactionEvidence" :dirty="!!(hasLocalCaseDrafts() || caseConflict)"
       @decide="action => connectionRef?.decide(action)" />
     <CustomSystemWorkspace v-if="customSystemEntry" :saved="savedCaseEvidence" :create-review-request="createAnnotationRequest" :case-path="workflow.geometry?.case_path || ''" :instance-id="customSystemEntry" :initial-stage="workspaceEntry?.system.cell || ''" @inputs-changed="onEnvironmentSaved"/>
-    <ExternalCadLauncher ref="externalCadLauncher" :case-path="workflow.geometry?.case_path || ''" />
     <ServerDirectory ref="serverDirectory" :workspace="serviceWorkspaceId || connectionEvidence?.workspace_id || ''"
       :version="serviceVersion" :status="backendStatus" />
     <FrontendUpdateNotice ref="updateNotice" :project="schematicMode" :case-path="workflow.geometry?.case_path || ''" />
@@ -2011,7 +2064,7 @@ watch([currentNode, pickerOpen, caseOverviewOpen, revisionOpen, schematicMode, (
               :region-model="surfaceBoundaryConfiguration?.region_model"
               :case-details="caseDetails"
               :freeform-active="false"
-              :selected="currentNode"
+              :selected="sourcePane === 'cad' || (sourcePane === 'file' && sourceEditor.context === 'geometry') ? 'geometry_authoring' : currentNode"
               :dynamic-children="dynamicChildren"
               :agent-section="agentSection"
               :live-residuals="liveResiduals"
@@ -2030,7 +2083,7 @@ watch([currentNode, pickerOpen, caseOverviewOpen, revisionOpen, schematicMode, (
               @open-source="openSourceEditor"
               @open-openscad="openOpenScadEditor"
               @geometry-command="onGeometryCommand"
-              @open-external-cad="externalCadLauncher?.open()"
+              @open-external-cad="openCadPanel"
               @import-cad="openCadImport"
               @edit-configuration="addConfigurationDraft"
               @assign-geometry-boundary="onAssignGeometryBoundary"
@@ -2045,50 +2098,84 @@ watch([currentNode, pickerOpen, caseOverviewOpen, revisionOpen, schematicMode, (
               :style="columns ? {} : { height: splitterHeight + 'px' }" :position="columns ? treeWidth : layout.leftTopHeight"
               :double-click-title="columns ? reviewText('Resize tree · double-click to reset','调整树宽度 · 双击复位') : uiText('project.resizeProperties')"
               @drag="shortInspector = false; resizeTree($event)" @double-click="shortInspector = false; resetSplit()" />
-            <Properties
-              ref="propertiesRef"
-              :case-navigation="caseNavigation"
-              :session="sessionView"
-              class="flex-1 min-h-0"
-              :workflow="workflow"
-              :selected="currentNode"
-              :scene-library="sceneLibrary"
-              :scene-display-status="sceneDisplayStatus"
-              @scene-action="onSceneAction"
-              @plan-observed="sceneLibrary.observe"
-              @preview-location="onPostProcessingPreview" @locate-location="locatePostProcessing"
-              :dynamic-children="dynamicChildren"
-              :focused-param="hoverParam"
-              :geometry-boundary-busy="geometryBoundaryBusy"
-              :geometry-boundary-error="geometryBoundaryError"
-              :engineering-markers="engineeringMarkerRows"
-              :configuration-editor="configurationRef"
-              :review-saved="savedCaseEvidence"
-              :create-review-request="createAnnotationRequest"
-              @update="onUpdate"
-              @draft-change="onPropertiesDraft"
-              :external-source-conflict="Boolean(externalSourceReview?.pending)"
-              @reference="onReference"
-              @settings-menu="({ event, kind, id, label, options }) => tutorialTreeRef?.openSettingsMenu(event, kind, id, label, options)"
-              @saved-input="onSavedInput"
-              @boundary-saved="onBoundarySaved"
-              @boundary-draft="boundaryDraft = $event"
-              @physical-model-status="onPhysicalModelStatus"
-              @case-evidence="onCaseEvidence"
-              @channel-environment="openMeshEnvironment"
-              @hover-param="(p) => hoverParam = p"
-              @register-client-refs="onRegisterClientRefs"
-              @open-source="openSourceEditor"
-              @generate-tutorial-mesh="generatePendingTutorialMesh"
-              @mesh-published="onGeometryMeshPublished"
-              @assign-geometry-boundary="onAssignGeometryBoundary"
-              @locate-engineering="focusEngineering"
-              @open-configuration="openManagedSetup"
-              @open-project="showProject"
-              @open-log="currentNode = 'solver_log'"
-              @select="onTreeSelect"
-              @edit-geometry-source="editGeometrySource"
-            />
+            <div class="settings-workspace" data-testid="workspace-settings">
+              <div ref="settingsHost" class="settings-pages" :inert="!!sourcePane" v-show="!sourcePane"></div>
+              <div class="settings-slot" :inert="inspecting && !sourcePane">
+                <button v-for="panel in pausedSettings" :key="panel.resumeLabel" type="button" class="draft-link"
+                  @click="panel.show()">{{ reviewText('Resume', '继续编辑') }} · {{ panel.resumeLabel }}</button>
+                <button v-if="sourceEditorDirty && sourcePane !== 'file'" type="button" class="draft-link"
+                  @click="sourcePane='file'">{{ reviewText('Resume file draft', '返回文件草稿') }} · {{ sourcePanelRef?.relativePath }}</button>
+                <button v-if="cadDraft && sourcePane !== 'cad'" type="button" class="draft-link"
+                  @click="openCadPanel">{{ reviewText('Resume CAD draft', '返回 CAD 草稿') }}</button>
+                <div v-if="sourceBlocked && sourceEditorDirty && sourcePane === 'file'" role="status" class="draft-link">
+                  {{ reviewText('Save or discard this draft before switching files.', '请先保存或放弃当前文件草稿，再切换文件。') }}
+                </div>
+                <Properties v-show="!sourcePane"
+                  ref="propertiesRef"
+                  :case-navigation="caseNavigation"
+                  :session="sessionView"
+                  class="flex-1 min-h-0"
+                  :workflow="workflow"
+                  :selected="currentNode"
+                  :scene-library="sceneLibrary"
+                  :scene-display-status="sceneDisplayStatus"
+                  @scene-action="onSceneAction"
+                  @plan-observed="sceneLibrary.observe"
+                  @preview-location="onPostProcessingPreview" @locate-location="locatePostProcessing"
+                  :dynamic-children="dynamicChildren"
+                  :focused-param="hoverParam"
+                  :geometry-boundary-busy="geometryBoundaryBusy"
+                  :geometry-boundary-error="geometryBoundaryError"
+                  :engineering-markers="engineeringMarkerRows"
+                  :configuration-editor="configurationRef"
+                  :review-saved="savedCaseEvidence"
+                  :create-review-request="createAnnotationRequest"
+                  @update="onUpdate"
+                  @draft-change="onPropertiesDraft"
+                  :external-source-conflict="Boolean(externalSourceReview?.pending)"
+                  @reference="onReference"
+                  @settings-menu="({ event, kind, id, label, options }) => tutorialTreeRef?.openSettingsMenu(event, kind, id, label, options)"
+                  @saved-input="onSavedInput"
+                  @boundary-saved="onBoundarySaved"
+                  @boundary-draft="boundaryDraft = $event"
+                  @physical-model-status="onPhysicalModelStatus"
+                  @case-evidence="onCaseEvidence"
+                  @channel-environment="openMeshEnvironment"
+                  @hover-param="(p) => hoverParam = p"
+                  @register-client-refs="onRegisterClientRefs"
+                  @open-source="openSourceEditor"
+                  @generate-tutorial-mesh="generatePendingTutorialMesh"
+                  @mesh-published="onGeometryMeshPublished"
+                  @assign-geometry-boundary="onAssignGeometryBoundary"
+                  @locate-engineering="focusEngineering"
+                  @open-configuration="openManagedSetup"
+                  @open-project="showProject"
+                  @open-log="currentNode = 'solver_log'"
+                  @select="onTreeSelect"
+                  @edit-geometry-source="editGeometrySource"
+                />
+                <ExternalCadLauncher :active="sourcePane === 'cad'" :geometry="workflow.geometry" :case-path="workflow.geometry?.case_path || ''"
+                  :saved="savedCaseEvidence" :create-review-request="createAnnotationRequest" @inputs-changed="onEnvironmentSaved"
+                  @dirty="cadDraft=$event" @close="sourcePane=null" />
+                <SourceEditor ref="sourcePanelRef" v-show="sourcePane === 'file'"
+                  :open="sourceEditor.open"
+                  :case-path="workflow.geometry?.case_path || ''"
+                  :context="sourceEditor.context"
+                  :initial-path="sourceEditor.initialPath"
+                  :focus-text="sourceEditor.focusText"
+                  :title="sourceEditor.title"
+                  :application="workflow.solverConfig?.application || 'fireFoam'"
+                  :file-refs="sourceEditor.fileRefs"
+                  :input-changes="inputChanges"
+                  @dirty-change="sourceEditorDirty = $event"
+                  @close="closeSourcePanel"
+                  @editor="openNativeSource"
+                  :can-launch="!isVsCodeMode"
+                  @sync="syncSourceProperties"
+                  @saved="onSourceSaved"
+                />
+              </div>
+            </div>
           </div>
           <Splitter
             data-testid="simulation-tree-splitter"
@@ -2202,21 +2289,7 @@ watch([currentNode, pickerOpen, caseOverviewOpen, revisionOpen, schematicMode, (
         </div>
       </div>
     </div>
-    <SourceEditor
-      :open="sourceEditor.open"
-      :case-path="workflow.geometry?.case_path || ''"
-      :context="sourceEditor.context"
-      :initial-path="sourceEditor.initialPath"
-      :focus-text="sourceEditor.focusText"
-      :title="sourceEditor.title"
-      :application="workflow.solverConfig?.application || 'fireFoam'"
-      :file-refs="sourceEditor.fileRefs"
-      :input-changes="inputChanges"
-      @dirty-change="sourceEditorDirty = $event"
-      @close="sourceEditor.open = false"
-      @sync="syncSourceProperties"
-      @saved="onSourceSaved"
-    />
+
     </div>
     <CaseInputChanges :key="caseScopeKey" :observation="inputChanges" :dirty="hasLocalCaseDrafts()"
       :review-draft="Boolean(externalSourceReview?.pending)" @review-draft="openExternalSourceReview" />
@@ -2307,4 +2380,10 @@ watch([currentNode, pickerOpen, caseOverviewOpen, revisionOpen, schematicMode, (
     transition: none;
   }
 }
+</style>
+
+<style scoped>
+.settings-slot { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+.draft-link { background:#fff7e3; color:#774510; padding:6px 10px; font-size:12px; text-align:left; overflow-wrap:anywhere; }
+button.draft-link:hover { text-decoration:underline; }
 </style>

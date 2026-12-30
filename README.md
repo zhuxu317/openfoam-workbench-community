@@ -1,21 +1,32 @@
 # OpenFOAM Workbench
 
-Build a case, inspect its boundary conditions and compare results in your browser.
-Start with a channel-flow example. Add OpenFOAM when you want to run a solver.
+Describe a study, adjust its geometry and review the inputs before running OpenFOAM.
+Start with **Project → Start a plan**. Compare three recorded channel runs or
+change the heat load on a Ventola heat sink. You can also adjust a NACA 0012
+section or compare two Rotor 37 blade designs in the browser.
 Codex and the VS Code integration are optional.
 
-[Try the first example](TUTORIAL.md) · [中文入门](docs/START_ZH.md) · [What works](docs/SUPPORT.md) · [v0.12.7 · Release notes](docs/RELEASE_NOTES.md) · [Contributing](CONTRIBUTING.md)
+[Try the first example](TUTORIAL.md) · [中文入门](docs/START_ZH.md) · [What works](docs/SUPPORT.md) · [v0.12.8 · Release notes](docs/RELEASE_NOTES.md) · [Contributing](CONTRIBUTING.md)
 
 ## Try the preview in a minute
 
-[Download all seven demos in one HTML file](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.7-preview/Workbench-Demos-0.12.7.html). Open it in your
+[Download all seven demos in one HTML file](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.8-preview/Workbench-Demos-0.12.8.html). Open it in your
 browser, select **Channel flow** and move the inlet speed from 0.020 to
 0.025 m/s. The calculated flow changes from 0.48 to 0.60 L/min.
 The page works offline and leaves your files alone.
 
+## From a plan to a case
+
+1. Open **Channel flow** in the interactive plans. Try 0.60 L/min through a 40 × 10 mm section.
+2. Review the plan and confirm a version. **Prepare Case** shows the settings and the equivalent 0.025 m/s inlet speed.
+3. Create an independent copy, open it and accept the parameters into its draft.
+   Review the file changes separately. Your original plan remains available.
+
+[Walk through a study](docs/PROJECT_FIRST.md) · [Recorded trial data](frontend/src/lib/verified-trials.json) · [Optional teaching host](docs/engineering/PROJECT_TRIAL_HOST.md)
+
 ## Installation
 
-[Download the 0.12.7 preview source](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.7-preview/openfoam-workbench-0.12.7-preview.zip) and extract it.
+[Download the 0.12.8 preview source](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.8-preview/openfoam-workbench-0.12.8-preview.zip) and extract it.
 Open a terminal at the project root on macOS, Linux
 or inside WSL. Use a fresh directory with a simple ASCII path without spaces.
 Install Python 3.11 or 3.12 and Node.js 22 or newer with npm.
@@ -36,7 +47,7 @@ Next time run `python3 scripts/quickstart.py`. Keep the checkout and its
 Copy this prompt into a session with terminal access on the machine where Workbench will run.
 
 ```text
-Please install OpenFOAM Workbench from tag v0.12.7-preview of
+Please install OpenFOAM Workbench from tag v0.12.8-preview of
 https://github.com/zhuxu317/openfoam-workbench-community.
 
 Check the host OS and available tools, then follow docs/CODEX_DEPLOYMENT_PROMPT.md.
@@ -48,7 +59,7 @@ On first launch, select **Configure environment** to check the compute host and 
 
 ## Open in Codex
 
-[Download the optional plugin](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.7-preview/openfoam-workbench-plugin-0.12.7-preview.zip) and follow the [installation guide](docs/CODEX_PLUGIN_CLIENT_INSTALL.md). Then
+[Download the optional plugin](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.8-preview/openfoam-workbench-plugin-0.12.8-preview.zip) and follow the [installation guide](docs/CODEX_PLUGIN_CLIENT_INSTALL.md). Then
 send **`/openfoam`** to open Workbench in the right panel. If the composer
 shows a menu, choose **OpenFOAM** and send. Add an exact case name to open
 a paired project, for example `/openfoam channel_flow_study`.

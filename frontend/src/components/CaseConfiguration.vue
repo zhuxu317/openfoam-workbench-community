@@ -1,4 +1,5 @@
 <script setup>
+import SettingsPage from './SettingsPage.vue'
 import { admissionReason } from '../lib/nativeAdmission.js'
 import { setupText as tr } from '../utils/guidedSetup'
 import { uiText } from '../i18n/index.js'
@@ -131,8 +132,8 @@ function parameterValue(parameter) {
   return typeof parameter.value === 'object' ? JSON.stringify(parameter.value) : String(parameter.value)
 }
 function closeOnBackdrop(event) {
-  const element = dialog.value
-  if (event.target !== element || event.detail === 0) return
+  const element = event.currentTarget
+  if (element.tagName !== 'DIALOG' || event.target !== element || event.detail === 0) return
   const bounds = element.getBoundingClientRect()
   if (event.clientX < bounds.left || event.clientX > bounds.right
       || event.clientY < bounds.top || event.clientY > bounds.bottom) element.close()
@@ -235,7 +236,7 @@ async function open(section = '', objectId = '') {
   const stamp = ++generation, id = props.saved?.case_id
   if (!id) return { status: 'failed', detail: 'No Case is selected for the configuration panel.' }
   if (section) activePage.value = section === 'boundaries' ? 'boundary' : 'review'
-  dialog.value.showModal(); busy.value = true; error.value = ''
+  dialog.value.show(); busy.value = true; error.value = ''
   try {
     const { data } = await axios.get(`/api/codex-bridge/cases/${id}/configuration`, { headers })
     if (stamp !== generation) return { status: 'pending' }
@@ -849,7 +850,7 @@ defineExpose({ open, synchronize, addDraftComponent, saveCurrent, boundaryContex
 </script>
 <template>
   <button v-if="showTrigger" class="toolbar-icon" :disabled="!saved?.case_id" :title="uiText('project.engineeringDraft')" :aria-label="uiText('project.engineeringDraft')" @click="open()"><ClipboardList :size="18" /></button>
-  <dialog ref="dialog" class="configuration-dialog" aria-label="Engineering configuration" @click="closeOnBackdrop">
+  <SettingsPage panel-role="dialog" ref="dialog" class="configuration-dialog" aria-label="Engineering configuration" @click="closeOnBackdrop">
     <header><h2>Engineering draft · {{ saved?.name }}</h2><button aria-label="Close engineering draft" @click="dialog.close()"><X :size="18" /></button></header>
     <p role="status" data-testid="preparation-status">{{ document?.preparation?.status === 'native_generated' ? 'Native inputs generated · Syntax checked · Runtime not validated' : document?.preparation?.status === 'stale' ? 'Native preparation outdated · Review changed inputs' : 'Configuration only · Dictionaries not prepared · Not runnable' }}</p>
     <p v-if="restoredDraft" role="status" data-testid="restored-configuration-draft">Unsaved configuration text was recovered from this browser tab. It has not been saved on the server.</p>
@@ -1026,7 +1027,7 @@ defineExpose({ open, synchronize, addDraftComponent, saveCurrent, boundaryContex
       <p v-if="meshError" role="alert">{{ meshError }}</p>
       <template v-if="assessment">
         <p>{{ assessment.selected_profile?.profile_id || 'Profile not selected' }} · {{ assessment.can_generate ? 'Ready for file preview' : 'Inputs or capability required' }}</p>
-        <table v-if="assessment.findings?.length"><thead><tr><th>Input</th><th>Finding</th><th>Next step</th></tr></thead><tbody>
+        <table v-if="assessment.findings?.length" class="native-findings"><thead><tr><th>Input</th><th>Finding</th><th>Next step</th></tr></thead><tbody>
           <tr v-for="(finding, i) in assessment.findings" :key="i"><td>{{ finding.field || finding.rule_id }}</td><td>{{ finding.code }}</td><td>{{ finding.question || finding.next_question || finding.rationale }}</td></tr>
         </tbody></table>
         <details data-testid="preparation-references"><summary>Reference evidence · {{ assessment.reference_status || 'not_indexed' }}</summary>
@@ -1065,7 +1066,7 @@ defineExpose({ open, synchronize, addDraftComponent, saveCurrent, boundaryContex
       <button :disabled="busy || !document || dirty || !!incoming || formInvalid || incompletePosition" @click="submit(false)"><Eye :size="16" />Preview changes</button>
       <button :disabled="busy || !preview || dirty || !!incoming" @click="submit(true)"><Save :size="16" />Save configuration</button>
       <button :disabled="!document?.configuration" @click="download"><Download :size="16" />Export saved JSON</button></footer>
-  </dialog>
+  </SettingsPage>
 </template>
 <style scoped>
 .sprinkler-row{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin:6px 0}

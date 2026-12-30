@@ -38,6 +38,7 @@ class TutorialProjectTests(unittest.TestCase):
             'car-aero-tutorial': ('simplefoam', 5, 5),
             'cht-two-layer-tutorial': ('foam-generic', 0, 3),
             'urban-heatwave-campus': ('foam-generic', 5, 4),
+            'simple-rotor-tutorial': ('foam-generic', 0, 4),
             'electronics-cooling-ventola': ('foam-generic', 1, 4),
         }
         for index, key in enumerate(tutorials.TUTORIAL_KEYS):
@@ -64,7 +65,14 @@ class TutorialProjectTests(unittest.TestCase):
             from api.case import load_case, LoadRequest
             loaded = load_case(LoadRequest(case_path=str(case)))
             self.assertEqual(key, loaded.workflow_patch['projectDescription']['tutorial_id'])
-            self.assertEqual(bodies, len(loaded.workflow_patch['geometry']['params']['modules']))
+            geometry = loaded.workflow_patch['geometry']
+            if key == 'simple-rotor-tutorial':
+                self.assertEqual('openfoam-blockmesh', geometry['params']['source'])
+                self.assertEqual([0.1, 0.1, 0.001], geometry['domain'])
+                self.assertEqual(['impeller', 'vessel', 'rotorAMI', 'statorAMI', 'frontAndBack'],
+                                 geometry['patches'])
+            else:
+                self.assertEqual(bodies, len(geometry['params']['modules']))
             self.assertEqual(bodies, len(state['workflow']['geometry']['params']['modules']))
             self.assertFalse(state['has_mesh'])
             self.assertFalse(state['has_results'])

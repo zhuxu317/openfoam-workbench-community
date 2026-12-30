@@ -9,6 +9,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from openfoam_dict import format_generated_foam
 from core.case_paths import safe_case_file
 from core.config import PROJECT_ROOT
 from core.custom_systems import BUILTIN_IDS, CATALOG
@@ -18,6 +19,7 @@ TUTORIAL_ROOT = PROJECT_ROOT / 'examples/tutorial-projects'
 TUTORIAL_KEYS = (
     'fm-cartons-tutorial', 'datacenter-cooling-tutorial', 'car-aero-tutorial',
     'cht-two-layer-tutorial', 'urban-heatwave-campus', 'electronics-cooling-ventola',
+    'simple-rotor-tutorial',
 )
 SYSTEM_IDS = BUILTIN_IDS
 
@@ -101,6 +103,11 @@ def install_tutorial(case: Path, key: str) -> dict:
     for path, relative in files:
         target = safe_case_file(case, relative)
         target.parent.mkdir(parents=True, exist_ok=True)
+        if key == 'electronics-cooling-ventola' and relative.split('/')[0] in ('0', 'constant', 'system'):
+            data = path.read_bytes()
+            if data.startswith(b'FoamFile '):
+                target.write_bytes(format_generated_foam(data.decode('utf-8')).encode('utf-8'))
+                continue
         shutil.copyfile(path, target)
     if (read_project(case) or {}).get('status') != 'available':
         raise ValueError('Tutorial project description is missing or invalid')

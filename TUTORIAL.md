@@ -19,7 +19,19 @@ to 0.60 L/min and DP3 wins. At 0.80 L/min none qualify.
 These [recorded runs](docs/engineering/PARAMETER_STUDIES.md#channel-flow-acceptance)
 used a 6,144-cell grid. Moving the slider only filters the three rows.
 
-## 3. Make a separate working case
+## 3. Review a plan and prepare a working copy
+
+Open **Project → Start a plan**. Expand **Compare three recorded channel runs**.
+Choose DP2 to preview 0.48 L/min. The plan uses mm and L/min. Review it,
+confirm a version and prepare a case. Verify that the 0.020 m/s inlet faces
++X. Creating a copy and adopting its parameters are separate steps.
+
+Save the reviewed plan in the new copy. Under **FOAM**, inspect which files
+would change. The channel path updates teaching settings first. A matching
+baseline may have no changes. See [the project walkthrough](docs/PROJECT_FIRST.md)
+for the three new 576-cell startup samples and their measurement window.
+
+## 4. Alternative route from a template
 
 1. [Start the local app](README.md#installation). Choose **Browse only** if
    you have no runtime. Choose **Templates → Starter Templates → Channel flow**.
@@ -31,7 +43,7 @@ used a 6,144-cell grid. Moving the slider only filters the three rows.
 4. Use **Load Case** to reopen the saved copy. If a name is taken, choose
    another name. Never replace a previous run to follow this exercise.
 
-## 4. Continue when a runtime is ready
+## 5. Continue when a runtime is ready
 
 For the fixed teaching workflow, verify the supported stock v2206 installation
 and execution permissions. Review and apply native inputs separately, then

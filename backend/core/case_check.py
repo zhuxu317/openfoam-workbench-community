@@ -728,7 +728,7 @@ def saved_case_status(case: Path, workflow: dict, revision: str, inspection: dic
     from core.native_case import eligible, time_axis
     from core.native_supervision import projection as native_projection
     from core.boundary_review import boundary_review
-    boundaries = boundary_review(case)
+    boundaries = boundary_review(case, include_surfaces=True)
     if boundaries['adapter'] == 'ventola-v1':
         guide = {**guide, 'primary_action': {'node': 'mesh_overview', 'label': 'Review Ventola mesh'}}
         mesh_sync = mesh['freshness'] if has_mesh else 'absent'

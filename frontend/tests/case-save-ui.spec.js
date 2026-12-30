@@ -165,12 +165,18 @@ test('Ventola keeps regional walls distinct and shares one guarded mesh preview 
   const config = JSON.parse(readFileSync(path.join(root, '../examples/tutorial-projects/electronics-cooling-ventola/case/.prepfoam_configuration.json')))
   workflow.configurationDraft = scenario.state.configuration.configuration = config
   workflow.geometry.params.mesh_pending = true
+  workflow.geometry.params.modules = [{
+    name: 'HeatSink', role: 'Solid', bbox_min: [0,0,0], bbox_max: [1,1,1],
+    primitives: [{ kind: 'cube', size: [1,1,1], matrix: [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1] }],
+  }]
   const groups = { air: ['inlet', 'outlet', 'walls', 'air_to_aluminium'], aluminium: ['walls', 'heat_source', 'insulated_base', 'aluminium_to_air'] }
   const patches = Object.entries(groups).flatMap(([region, names]) => names.map(name => ({
-    id: region + '/' + name, region, name, generated: false, source_face_count: region === 'air' ? 243 : 64,
+    id: region + '/' + name, region, name, generated: false, source_face_count: 1,
     issues: [], missing_fields: [], provenance: 'system/blockMeshDict',
   })))
   workflow.caseStatus = scenario.state.case_status = { has_mesh: false, boundary_review: {
+    blocks: [{region:'air', min:[0,0,1], max:[1,1,2]}, {region:'aluminium', min:[0,0,0], max:[1,1,1]}],
+    block_sides: { 'air/walls': [[0,1,0]], 'aluminium/walls': [[1,1,0]] },
     regions: Object.keys(groups), adapter: 'ventola-v1', patches, estimated_cells: 1440814, issues: [],
   } }
   let denied = true
@@ -194,6 +200,8 @@ test('Ventola keeps regional walls distinct and shares one guarded mesh preview 
   for (const [region, condition] of [['air', 'noSlip'], ['aluminium', 'zeroGradient']]) {
     await page.locator(`[data-testid="reviewed-boundary"][data-region="${region}"][data-patch-name="walls"]`).click()
     await expect(page.getByTestId('native-boundary-review')).toContainText('Declared · unverified')
+    await expect(page.getByTestId('geometry-three-canvas')).toHaveAttribute('data-rendered-boundary-patch', region + '/walls')
+    await expect(page.getByTestId('boundary-surface-source')).toContainText('Planned surface')
     await expect(page.getByTestId('native-patch-fields')).toContainText(condition)
   }
   await page.getByRole('button', { name: 'Mesh controls', exact: true }).first().click()
@@ -624,6 +632,7 @@ test('Engineering quantities reuse an unsaved target and a reviewed criterion st
   const save=async()=>{
     await button(pane,'Preview definitions').click()
     await button(pane,'Save definitions').click()
+    await expect(pane.getByRole('status').filter({hasText:/^Saved definitions/})).toBeVisible()
     await expect(button(pane,'Preview definitions')).toBeDisabled()
   }
   await save()
@@ -658,7 +667,7 @@ test('native Results uses engineering navigation and distinguishes initial field
   await expect(pane.getByRole('button',{name:/T air · volScalarField · Initial/})).toHaveAttribute('title', /Initial · \[0 0 0 1 0 0 0\]/)
   await expect(pane.locator('.field-row')).toHaveText('T')
   await pane.getByRole('button',{name:/T air · volScalarField · Initial/}).click()
-  await expect(pane.locator('pre')).toContainText('0/air/T')
+  await expect(page.getByTestId('workspace-settings').locator('.result-properties-dialog:visible pre')).toContainText('0/air/T')
   const tree=page.locator('[data-tree-section="results"]')
   await expect(tree).not.toContainText('.prepfoam');await expect(tree).not.toContainText('postProcessing')
   expect(scenario.calls.filter(c=>/execute|convert|prepare|results\/vtk$/.test(c.pathname))).toEqual([])
@@ -681,15 +690,15 @@ test('compact fields keep same-name sources separate at narrow widths with keybo
       await row.focus()
       expect((await row.boundingBox()).height).toBeLessThanOrEqual(32)
       await row.press('Enter')
-      await expect(pane.locator('pre')).toContainText('1000/'+region+'/T')
-      expect(await pane.locator('pre').textContent()).toMatch(/^1000\/(air|plate)\/T\n/)
+      await expect(page.getByTestId('workspace-settings').locator('.result-properties-dialog:visible pre')).toContainText('1000/'+region+'/T')
+      expect(await page.getByTestId('workspace-settings').locator('.result-properties-dialog:visible pre').textContent()).toMatch(/^1000\/(air|plate)\/T\n/)
       await page.keyboard.press('Escape')
       await expect(row).toBeFocused()
     }
     await pane.screenshot({path:path.join(evidence,'compact-fields-'+width+'.png')})
   }
   await pane.getByRole('button',{name:/^phi air · surfaceScalarField/}).click()
-  await expect(pane.locator('pre')).toContainText('1000/air/phi')
+  await expect(page.getByTestId('workspace-settings').locator('.result-properties-dialog:visible pre')).toContainText('1000/air/phi')
   expect(scenario.calls.filter(c=>/execute|convert|prepare|results\/vtk$/.test(c.pathname))).toEqual([])
   expectCleanFixture(scenario)
 })
@@ -809,7 +818,7 @@ test('post-processing objects link multiple quantities and preview positions wit
   await expect(visibleActions).toHaveText(['Add section','','Add point','','Template','Current'])
   await expect(guided.getByTestId('guided-sampling_section')).toHaveAccessibleName('Ask Codex · Add section')
   await guided.getByTestId('guided-template').click()
-  const guide=guided.getByTestId('guided-document')
+  const guide=page.getByTestId('workspace-settings').getByTestId('guided-document')
   await expect(guide).toContainText('a non-zero normal')
   await guide.press('Escape')
   await guided.getByTestId('guided-advanced').getByText('Advanced settings', { exact: true }).click()
@@ -920,7 +929,7 @@ test('Sampling Locations sends guided intent to Codex and previews a pending dra
   const review=guided.getByTestId('sampling-codex-preview')
   await expect(review).toBeVisible({timeout:12000})
   await guided.getByTestId('guided-current').click()
-  const current=guided.getByTestId('guided-document')
+  const current=page.getByTestId('workspace-settings').getByTestId('guided-document')
   await expect(current).not.toContainText(location.name)
   await expect(current).not.toContainText('Unfinished point in this browser')
   await current.press('Escape')
@@ -2897,7 +2906,7 @@ test('Templates shows bilingual tutorials and downloads a standalone guide witho
   const tutorialButton = gallery.getByTestId('project-tutorial-channel-teaching')
   await expect(tutorialButton).toBeVisible()
   await gallery.getByRole('button', { name: 'Tutorials', exact: true }).click()
-  await expect(gallery.getByRole('button', { name: /^Read tutorial:/ })).toHaveCount(10)
+  await expect(gallery.getByRole('button', { name: /^Read tutorial:/ })).toHaveCount(11)
   await expect(gallery).toContainText('Historical source · inspect inputs')
   const before = scenario.calls.length
   await tutorialButton.click()
@@ -4407,7 +4416,7 @@ test('retained Check reads saved inputs and opens the manual source viewer witho
   const dialog=page.getByRole('dialog',{name:'Case inspection'})
   await expect(dialog).toContainText('blocking findings')
   await dialog.getByRole('button',{name:'Open input file',exact:true}).click()
-  await expect(page.locator('textarea[spellcheck="false"]:not([aria-label])')).toHaveValue(/boundary_xmin/)
+  await expect(page.getByTestId('workspace-settings').getByTestId('settings-source').locator('textarea[spellcheck="false"]')).toHaveValue(/boundary_xmin/)
   expect(scenario.calls.filter(row=>row.pathname.endsWith('/check')).map(row=>row.method)).toEqual(['GET'])
   expect(scenario.calls.filter(row=>row.pathname.includes('/generate') || row.pathname.includes('/agent/prompt') || row.pathname.includes('/providers'))).toEqual([])
   expect(scenario.calls.find(row=>row.pathname==='/api/solver/source/file/read').body).toEqual({case_path:casePath,context:'bc_boundary_xmin',relative_path:'0/U'})
@@ -5275,7 +5284,7 @@ test('Properties custom physics keeps server file bindings and native editing av
   await expect(panel).toContainText('no dedicated form yet')
   await expect(panel).toContainText(file)
   await panel.getByRole('button', { name: 'Open ' + file, exact: true }).click()
-  await expect(page.locator('textarea[spellcheck="false"]:not([aria-label])')).toHaveValue(/customCoeff 0.73/)
+  await expect(page.getByTestId('workspace-settings').getByTestId('settings-source').locator('textarea[spellcheck="false"]')).toHaveValue(/customCoeff 0.73/)
   expect(reads[0]).toMatchObject({ case_path: scenario.state.case_path, relative_path: file })
   expect(scenario.calls.filter(row => row.pathname.endsWith('/execute'))).toEqual([])
   expect(scenario.state.revision).toBe(initialRevision)
@@ -5477,7 +5486,7 @@ for (const dimensions of [2, 3]) test(`blockMesh-only ${dimensions}D Case opens 
   await expect(viewport.getByRole('button', { name: 'geometry', exact: true })).toHaveCount(0)
   await expect(viewport.getByTestId('no-mesh-state')).toBeVisible()
   await viewport.getByRole('button', { name: 'blockMeshDict', exact: true }).click()
-  await expect(page.locator('textarea[spellcheck="false"]:not([aria-label])')).toHaveValue(/object blockMeshDict/)
+  await expect(page.getByTestId('workspace-settings').getByTestId('settings-source').locator('textarea[spellcheck="false"]')).toHaveValue(/object blockMeshDict/)
   expect(reads[0]).toMatchObject({ case_path: scenario.state.case_path, context: 'geometry', relative_path: 'system/blockMeshDict' })
   expect(scenario.calls.filter(row => /geometry\/mesh-data|blockmesh\/(generate|mesh-preview|validate)|codex-bridge\/execute/.test(row.pathname))).toEqual([])
   expect(scenario.state.revision).toBe(initialRevision)
@@ -5759,7 +5768,7 @@ test('Results keeps definitions direct and opens technical Properties without ch
   const before=scenario.postWrites?.length || 0
   await page.locator('[data-tree-section="results"]').getByRole('button',{name:'Sampling Locations',exact:true}).click({button:'right'})
   await page.getByTestId('settings-target-menu').getByRole('menuitem',{name:'Properties',exact:true}).click()
-  const details=pane.getByRole('dialog',{name:'Sampling Locations · Properties',exact:true})
+  const details=page.getByTestId('workspace-settings').getByRole('region',{name:'Sampling Locations · Properties',exact:true})
   await expect(details).toBeVisible();await expect(details).toContainText('Native result data')
   await expect(details.locator('[data-result-section="locations"]')).toContainText('Preserved sampling section')
   await details.getByRole('tab',{name:'Sources',exact:true}).click()
@@ -6094,11 +6103,78 @@ test('regional settings compare two walls, keep the group draft across widths an
   await expect(separator).toHaveAttribute('aria-orientation','vertical')
   expect(await handle.evaluate(el => el.isConnected)).toBe(true)
   await name.press('Enter')
-  const editor = page.locator('[data-surface-editor]')
+  const editor = page.getByTestId('workspace-settings').locator('[data-surface-editor]')
   await expect(editor.getByRole('textbox')).toHaveValue('Both walls')
   await expect(editor.getByRole('checkbox',{checked:true})).toHaveCount(2)
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
   await editor.getByRole('button',{name:'Cancel'}).click()
   await expect(name).toHaveValue('Both walls')
   expect(scenario.calls.filter(call => call.method === 'PUT')).toEqual([])
   expect(scenario.state.revision).toBe(initialRevision)
+})
+
+test('External CAD stays inside Settings and opens its module without a window or implicit create', async ({ page }) => {
+  const scenario=fixture()
+  scenario.state.workflow.geometry.params={source:'freecad',modules:[]}
+  await install(page,scenario)
+  await page.evaluate(()=>{window.open=()=>{throw Error('Unexpected new tab')}})
+  await page.getByTestId('geometry-authoring').click()
+  const middle=page.getByTestId('workspace-settings')
+  const cad=middle.getByTestId('settings-cad')
+  await expect(cad).toBeVisible()
+  const add=cad.getByRole('button',{name:/New External CAD module/})
+  await expect(add).toBeEnabled()
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
+  expect(scenario.systemSaves).toBeUndefined()
+  await add.click()
+  await expect.poll(()=>scenario.systemSaves).toBe(1)
+  await expect(cad.getByRole('button',{name:'Back to CAD modules'})).toBeVisible()
+  await cad.getByRole('button',{name:'Back to CAD modules'}).click()
+  await cad.locator('.cad-entry').click()
+  await expect(cad.getByRole('button',{name:'Back to CAD modules'})).toBeVisible()
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
+  await expect(cad.locator('.cad-content')).toBeVisible()
+  expect(scenario.systemSaves).toBe(1)
+  expect(scenario.pageErrors).toEqual([])
+})
+
+test('OpenFOAM file opens inline and explicit VS Code uses the saved Case path without losing the draft',async({page})=>{
+  const scenario=fixture()
+  scenario.state.workflow.geometry.params={source:'blockmesh'}
+  scenario.state.workflow.caseStatus=scenario.state.case_status={has_blockmesh:true,has_mesh:false,mesh_boundary_patches:[]}
+  const file='system/blockMeshDict'
+  await page.route('**/api/solver/source/file/read',route=>route.fulfill({json:{
+    relative_path:file,path:casePath+'/'+file,content:'convertToMeters 1;',editable:true,revision:initialRevision,
+  }}))
+  await page.route('**/api/codex-bridge/editor**',route=>route.fulfill({json:{
+    status:'service_reachable',case_path:casePath,browser_origin:'http://127.0.0.1:18801/editor/',
+  }}))
+  await install(page,scenario)
+  await page.evaluate(()=>{
+    window.__editorTabs=[]
+    window.open=(url,name)=>{
+      const tab={name,location:{href:'about:blank'}}
+      window.__editorTabs.push(tab)
+      return tab
+    }
+  })
+  await page.getByTestId('geometry-authoring').click()
+  const middle=page.getByTestId('workspace-settings')
+  const pane=middle.getByTestId('settings-source')
+  const editor=pane.getByRole('textbox',{name:file})
+  await expect(editor).toHaveValue('convertToMeters 1;')
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
+  await editor.fill('convertToMeters 0.001;')
+  expect(await page.evaluate(()=>window.__editorTabs.length)).toBe(0)
+  await pane.getByTestId('source-vscode').click()
+  await expect.poll(()=>page.evaluate(()=>window.__editorTabs[0]?.location.href)).toContain('payload=')
+  const target=new URL(await page.evaluate(()=>window.__editorTabs[0].location.href))
+  expect(target.searchParams.get('folder')).toBe(casePath)
+  expect(JSON.parse(target.searchParams.get('payload'))).toEqual([['openFile','vscode-remote://127.0.0.1:18801'+casePath+'/'+file]])
+  await resultNode(page,'Fields & Regions')
+  await expect(pane).toBeHidden()
+  await middle.getByRole('button',{name:/Resume file draft/}).click()
+  await expect(editor).toHaveValue('convertToMeters 0.001;')
+  expect(scenario.calls.some(c=>c.pathname.endsWith('/file/write'))).toBe(false)
+  expect(scenario.pageErrors).toEqual([])
 })

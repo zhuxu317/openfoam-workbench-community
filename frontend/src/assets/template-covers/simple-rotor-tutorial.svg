@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 448" width="448" height="448">
+  <title>Four-blade rotor and sliding interface · schematic</title>
+  <rect width="448" height="448" fill="#edf5fa"/>
+  <g transform="translate(224 224)">
+    <circle r="176" fill="#cbe6ed" stroke="#47798e" stroke-width="6"/>
+    <circle r="122" fill="#f5fbff" stroke="#278996" stroke-dasharray="9 5" stroke-width="3"/>
+    <path id="vane" d="M-12 0V-102H12V0Z" fill="#296095"/>
+    <use href="#vane" transform="rotate(90)"/><use href="#vane" transform="rotate(180)"/><use href="#vane" transform="rotate(270)"/>
+    <circle r="27" fill="#447db3" stroke="#204e7e" stroke-width="4"/>
+    <path d="M-150 0A150 150 0 0 1 0 -150M-14 -162L2 -150L-14 -138 M150 0A150 150 0 0 1 0 150M14 138L-2 150L14 162" fill="none" stroke="#127c89" stroke-width="6" stroke-linecap="round"/>
+    <g fill="#e78937" stroke="#fff" stroke-width="2"><circle cx="105" r="7"/><circle cx="147" r="7"/></g>
+  </g>
+</svg>

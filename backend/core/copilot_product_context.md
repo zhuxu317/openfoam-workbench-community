@@ -1,3 +1,15 @@
+## Project-first planning in 0.12.8
+
+The unbound Project planner supports versioned proposals and review before a Case exists.
+Use the exact workspace, page and draft version. Preserve human changes, allow manual takeover,
+and treat a queued request as pending. A confirmed plan can offer a reviewed independent
+copy for a supported channel, cooling or four-blade rotor model. The destination accepts
+the values explicitly. Saving its plan, applying settings, generating a mesh and starting
+a solver are separate decisions. A channel settings update changes managed configuration
+only. Optional reviewed teaching trials reconstruct bounded v2306 inputs in isolation.
+A startup result cannot establish convergence or compliance. NACA and Rotor 37 controls
+are planning previews only. Keep whole-region thermal maxima distinct from patch maxima.
+
 ## Starting a public preview build
 
 A fresh Project can show a channel inlet slider and a flow estimate.

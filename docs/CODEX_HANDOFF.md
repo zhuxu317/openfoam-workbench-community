@@ -1,5 +1,17 @@
 # Developer handoff
 
+## 2026-12-31 · 0.12.8 preview
+
+Begin in [Project](PROJECT_FIRST.md). The unbound plan library and a Case's
+Simulation Plan have separate histories. Confirm a version before the
+independent-copy dialog. Check the destination before accepting transferred
+values. Expired or mismatched offers cannot replace a draft. Use a new
+temporary workspace to test real writes, never a user's project.
+
+See [tests](TESTING.md) and the [teaching host review](engineering/PROJECT_TRIAL_HOST.md).
+The default app is web only. Treat recorded trials as startup evidence.
+The desktop annotation gesture and the solver host need their own checks.
+
 ## 2026-12-29 · 0.12.7 developer preview
 
 Start with [setup](../README.md#installation) and the [support matrix](SUPPORT.md).

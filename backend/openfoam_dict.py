@@ -78,6 +78,74 @@ def format_openfoam_dictionary(text: str) -> str:
     return f"{result}\n{OPENFOAM_FOOTER}\n"
 
 
+def format_generated_foam(text: str) -> str:
+    """Lay out Workbench's literal dictionaries. Never rewrite arbitrary imported sources."""
+    if any(marker in text for marker in ("//", "/*", "#", "$", "\x00")):
+        return text
+    lines, stack, pending = [], [], []
+    mesh_lists = {"vertices", "blocks", "boundary", "faces"}
+    inline_depth = 0
+
+    def emit(row):
+        if row in ("}", ");") and lines and lines[-1] == "":
+            lines.pop()
+        if not stack and row in (*mesh_lists, "functions", "boundaryField") and lines and lines[-1]:
+            lines.append("")
+        lines.append("    " * len(stack) + row)
+
+    def flush():
+        row = "".join(pending).strip()
+        pending.clear()
+        if row:
+            emit(row)
+
+    # Keep scheme names, vectors, units, quoted selectors and table values intact.
+    # Only named mesh lists and brace-delimited dictionaries span multiple lines.
+    tokens = re.compile(r'"(?:\\.|[^"\\])*"|[{}();\n]|[^{}();\n"]+')
+    cursor = 0
+    for token in tokens.finditer(text):
+        if token.start() != cursor:
+            return text
+        cursor = token.end()
+        part = token.group()
+        if part == "{":
+            flush()
+            emit("{")
+            stack.append("}")
+        elif part == "}":
+            flush()
+            if not stack or stack.pop() != "}":
+                return text
+            emit("}")
+            lines.append("")
+        elif part == "(" and "".join(pending).strip() in mesh_lists:
+            flush()
+            emit("(")
+            stack.append(")")
+        elif part == ")" and not inline_depth and stack and stack[-1] == ")":
+            flush()
+            stack.pop()
+            pending[:] = [")"]
+        elif part == ";":
+            pending.append(";")
+            flush()
+        elif part == "\n":
+            if "".join(pending).strip() not in mesh_lists:
+                flush()
+        else:
+            pending.append(part)
+            if part == "(":
+                inline_depth += 1
+            elif part == ")":
+                inline_depth -= 1
+                if not inline_depth and stack and stack[-1] == ")" and "".join(pending).strip().startswith("("):
+                    flush()
+    if cursor != len(text) or stack or inline_depth:
+        return text
+    flush()
+    return "\n".join(lines).rstrip() + "\n"
+
+
 @dataclass(frozen=True)
 class _EvidenceToken:
     text: str

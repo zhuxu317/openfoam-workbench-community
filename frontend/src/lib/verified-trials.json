@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "source": "Workbench Project · isolated teaching trials on disposable copies",
+  "runtime": "OpenCFD v2306",
+  "patch": "231130",
+  "limits": [
+    "Short startup runs only. No convergence, design qualification or threshold decision.",
+    "The channel template targets v2206. The teaching guest independently reconstructs inputs for v2306 and leaves the Case binding unchanged.",
+    "Each speed was confirmed separately. These samples do not initiate an automatic sweep."
+  ],
+  "provenance": "SHA-256 of the staged input manifest (sorted JSON of base64 files), raw command logs and function-object outputs.",
+  "imbalance": "100 × absolute difference of inlet and outlet magnitudes / inlet magnitude",
+  "channel": {
+    "template": "channel-teaching",
+    "variant": "constant_uniform",
+    "model": "Transient laminar channel, initially at rest, uniform +X inlet and four no-slip walls",
+    "solver": "pimpleFoam",
+    "dimensions_m": [
+      0.3,
+      0.04,
+      0.01
+    ],
+    "nu_m2_s": 1e-06,
+    "outlet_m2_s2": 0,
+    "mesh": {
+      "mesh_ok": true,
+      "cells": 576,
+      "points": 975,
+      "divisions": [
+        24,
+        12,
+        2
+      ],
+      "check": "checkMesh -allTopology -allGeometry"
+    },
+    "steps": 8,
+    "dt_s": 0.005,
+    "time_s": 0.04,
+    "measurement": "Inlet and outlet flow magnitudes from sum(phi). Kinematic pressure drop from inlet minus outlet areaAverage(p) at 0.04 s. Courant maximum across the run.",
+    "points": [
+      {
+        "id": "DP1",
+        "speed_m_s": 0.015,
+        "max_courant": 0.006025301184,
+        "inlet_flow_m3_s": 6e-06,
+        "outlet_flow_m3_s": 6.000000006266e-06,
+        "pressure_drop_m2_s2": 0.001133839846575,
+        "imbalance_pct": 1.0443333198633496e-07,
+        "sha256": {
+          "inputs": "3a4c54884c818fe3117e905a36f8b3d66b594db3cccb8bf227b741ae40cd0249",
+          "log.blockMesh": "038b2e436e19ff5334d6c3a00f614e79a78fc13f4fd57ea412a0d13d8edb9b40",
+          "log.checkMesh": "d134ee8de90d26aff750df166f16494ae2df9b3ad4f647842015d8e3ff47b75b",
+          "log.pimpleFoam": "49af38b64202ff7c9c51a06dcffb617c01539b3979df9e43115f7c11ff72733d",
+          "inletP_surfaceFieldValue": "f59371effeb6d97946df139f004ed5d5539ae73d1f2cf9a9cefa64961c5b5c55",
+          "inletQ_surfaceFieldValue": "412bc7452887b0b241ba912a57c8c02604bb41e2f5c66f66a693e151e954b46d",
+          "outletP_surfaceFieldValue": "7d578152b0ee9840d7138269cedb9910473b53782e8ac4ed627ed0ced0591939",
+          "outletQ_surfaceFieldValue": "6ba1104db5c1ce6f45ac42ab5b920ac21c2ff4b48c55878084decc5a40fba1f1"
+        }
+      },
+      {
+        "id": "DP2",
+        "speed_m_s": 0.02,
+        "max_courant": 0.008033517328,
+        "inlet_flow_m3_s": 8e-06,
+        "outlet_flow_m3_s": 8.000000005702e-06,
+        "pressure_drop_m2_s2": 0.001528294955444,
+        "imbalance_pct": 7.127500612689975e-08,
+        "sha256": {
+          "inputs": "e60a795b6c148b450f13d66598726de9ba8fc49f071760484866e2f0592ebae2",
+          "log.blockMesh": "d95cbc40dc76c986756378ead83505463d955c28bbe13495b96bdf7fd0caeaf9",
+          "log.checkMesh": "511b1572b5420db614c7b9fc7f737345d595aa94f5a556836cd069ffa9af518f",
+          "log.pimpleFoam": "57db623607273b926659eb2359590a23de9d403b74398d1e8333801187887ed2",
+          "inletP_surfaceFieldValue": "7c126a2892d99f6dfacbb4d6741626521bc8b0bd856ce8e94331ca03b8897adf",
+          "inletQ_surfaceFieldValue": "b25f6f44c9e43b03e8d569efa0831b09cfd0812488c00d6847e701b5c4a90f9a",
+          "outletP_surfaceFieldValue": "7d578152b0ee9840d7138269cedb9910473b53782e8ac4ed627ed0ced0591939",
+          "outletQ_surfaceFieldValue": "601c43d1875ef8ebae7a979309ff710f532f9d7ac731427b52a3bb2fdc57f9cb"
+        }
+      },
+      {
+        "id": "DP3",
+        "speed_m_s": 0.025,
+        "max_courant": 0.01004162997,
+        "inlet_flow_m3_s": 1e-05,
+        "outlet_flow_m3_s": 1.000000000785e-05,
+        "pressure_drop_m2_s2": 0.001929790201567,
+        "imbalance_pct": 7.849999811423633e-08,
+        "sha256": {
+          "inputs": "1a589b80789537f02017a8a51176805d343feda7d2f142431f9870da43beb0cd",
+          "log.blockMesh": "87d631155edf208e7ba262d0187a6e2f9bbb850e0797f3d8dfb6f4d979c0ea64",
+          "log.checkMesh": "3166e2dead89721350fcd6935b4d36d245395ad6617f96d718dd703e598b660d",
+          "log.pimpleFoam": "df7669c7e205120ec6ef53a1a678cbbe8ccabb0b302979bd39993dd865b2aa31",
+          "inletP_surfaceFieldValue": "71b72c6af2db33db51ef0bcd0a07970e5df13995b615257fc068da69c30bd2eb",
+          "inletQ_surfaceFieldValue": "d13e5d8f8ef3bf7d182e864c8c97d75ec521574f2cba5d1b021dc7cd21a1c315",
+          "outletP_surfaceFieldValue": "7d578152b0ee9840d7138269cedb9910473b53782e8ac4ed627ed0ced0591939",
+          "outletQ_surfaceFieldValue": "a4b993599551088ddf72fb54fe7601cf2b023c8092a857c57555df9c7f4d4c21"
+        }
+      }
+    ]
+  },
+  "ventola": {
+    "template": "electronics-cooling-ventola",
+    "model": "Air and aluminium conjugate heat transfer",
+    "solver": "chtMultiRegionSimpleFoam",
+    "mesh": {
+      "mesh_ok": true,
+      "cells": 1440814,
+      "regions": [
+        {
+          "region": "air",
+          "cells": 1407580,
+          "points": 1459920,
+          "faces": 4274888,
+          "check_mesh_ok": true,
+          "failed_checks": 0
+        },
+        {
+          "region": "aluminium",
+          "cells": 33234,
+          "points": 43920,
+          "faces": 110041,
+          "check_mesh_ok": true,
+          "failed_checks": 0
+        }
+      ],
+      "check": "checkMesh -allRegions -allTopology -allGeometry"
+    },
+    "power_w": 70.0,
+    "inlet_speed_m_s": 5.530922465685235,
+    "inlet_temperature_k": 296.95,
+    "measurement": "Aluminium internal-cell volFieldValue max(T) and signed air mass fluxes at iteration 10. The solver Min/max T trace and boundary values can differ.",
+    "iterations": 10,
+    "max_T_K": 343.06232118,
+    "monitor_scope": "aluminium",
+    "inlet_mass_kg_s": -0.0636876,
+    "outlet_mass_kg_s": 0.063688658332,
+    "imbalance_pct": 0.0016617551925477542,
+    "sha256": {
+      "inputs": "68b867527074ee573ebbef274ca4c0d10601f3890769c67921deb00d5f06a7c6",
+      "log.blockMesh": "8c46f18b98cb0b9c155c0f70c0e73efbf5659ad552be1ab9d3a4800d7b82fff2",
+      "log.splitMeshRegions": "bfc94f246bf9338894fa4dd0a9715cf34f6bba2104031af6e200390a7a625d8f",
+      "log.checkMesh": "2bb4482a0b3f594d30699427fa5ebc7d2febab3dd80ec4096648009fa613ccfb",
+      "log.chtMultiRegionSimpleFoam": "752b61475903b4d14d72af8401827a0d596267304d60d6f073c9d96a94729445",
+      "inlet_mass_surfaceFieldValue": "785b3f13411bcf967a2fee6e6f843a61cee8fc8eb1d5b4ec20281e9b50220158",
+      "outlet_mass_surfaceFieldValue": "36c706582a509be09a286e8608d4ae3a4cbffcc42657c4c67e03de16b163cb78",
+      "ofw_plan_max_T_volFieldValue": "ce8e3ffeeed29c0ad58b9e0f844f877f21b1aa3e61db3339749e2de2258b2cb8"
+    }
+  }
+}

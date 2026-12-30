@@ -1,4 +1,5 @@
 <script setup>
+import SettingsPage from './SettingsPage.vue'
 import { uiText, labelById, formatCount } from '../i18n/index.js'
 import { nextVisibleFrame } from '../utils/renderReadiness'
 import ReferenceActions from './ReferenceActions.vue'
@@ -37,7 +38,7 @@ import { scadParameterHint } from '../lib/scadParameterHints'
 import { savedBoxPreviewModules } from '../utils/draftGeometryPreview'
 import { getCachedPolyData, getGeometryMeshData, getMeshPreview, invalidateCaseAssets } from '../stores/caseAssets'
 import { getNativeGeometryPreview } from '../lib/nativeGeometryPreview'
-import { meshPatchSurface } from '../utils/meshPatchSurface'
+import { combinePatchSurfaces, declaredPatchSurface, meshPatchSurface } from '../utils/meshPatchSurface'
 import { canonicalCasePath } from '../utils/caseScope'
 import { ENGINEERING_MARKER_DEFAULTS, markerStyleStorageKey, normalizeMarkerStyles } from '../utils/engineeringMarkerStyle'
 import {
@@ -137,6 +138,8 @@ function referenceMeasurementTarget(target) {
   measurementContext.value = null
 }
 
+const regionPreview = ref(null)
+const regionEditor = ref(null)
 const boundaryRegionsOpen = ref(false)
 const boundaryRegionBodies = computed(() => (props.workflow.geometry?.params?.modules || []).filter(body => !body.faces?.length && !body.display_only && body.enabled !== false && !body.name?.startsWith('Visual_')))
 watch(() => props.caseScopeKey, () => { boundaryRegionsOpen.value = false })
@@ -156,9 +159,9 @@ const showPlan = computed(() => flow?.box && effectiveMode.value !== 'results' &
   props.currentNode === 'external_flow' || flow.stale && (effectiveMode.value === 'mesh' ||
     props.currentNode.startsWith('bc_') && ['inlet','outlet','farfield',flow.body.body_id].includes(props.highlightPatch))))
 watch(() => props.currentNode, node => {
-  if (node === 'external_flow' || flow?.stale && node.startsWith('bc_')) viewerMode.value = 'geometry'
-  if (props.workflow.caseStatus?.boundary_review?.adapter === 'ventola-v1' &&
-      (node.startsWith('mesh_') || node.startsWith('bc_') && props.workflow.caseStatus?.mesh_evidence?.preview)) showMesh()
+  if (node.startsWith('bc_') && regional?.inventory.index.has(node.slice(3))) showBoundaryView()
+  else if (node === 'external_flow' || flow?.box && flow.stale && node.startsWith('bc_')) showGeometry()
+  else if (props.workflow.caseStatus?.boundary_review?.adapter === 'ventola-v1' && node.startsWith('mesh_')) showMesh()
 })
 const blockMeshGenerationState = ref('idle')
 const blockMeshGenerationError = ref('')
@@ -233,6 +236,11 @@ function showGeometry() {
 
 function showMesh() {
   viewerMode.value = 'mesh'
+}
+
+function showBoundaryView() {
+  if (isFreeformPreview.value && (!regional.mapped || effectiveMode.value === 'geometry')) showGeometry()
+  else if (regional.mapped) showMesh()
 }
 
 function showWorkspaceStage(cell) {
@@ -921,11 +929,46 @@ const isBlockMeshCase = computed(() =>
   props.workflow.geometry?.params?.source === 'openfoam-blockmesh'
 )
 
-async function loadSelectedBoundarySurface({ patch: requestedPatch, freeform, mode }) {
+const regionalTargets = computed(() => {
+  if (!regional?.available || !isFreeformPreview.value || effectiveMode.value !== 'geometry') return []
+  if (regional.preview) return regional.preview
+  const id = props.highlightPatch
+  if (!regional.inventory.index.has(id)) return []
+  return regional.shown.includes(id) ? regional.shown : [id]
+})
+
+async function regionalSurface(id, inventory, casePath) {
+  const row = inventory.index.get(id)
+  if (!row) return null
+  if (inventory.source === 'plan') return declaredPatchSurface(props.workflow.caseStatus.boundary_review, row)
+  const url = inventory.surfaces.get(id)?.static_url
+  if (!casePath || !url || inventory.source !== 'mesh') return null
+  const { polydata, stale } = await getCachedPolyData(`/api${url}`, casePath)
+  if (stale || polydata?.getPolys()?.getNumberOfCells() !== row.mesh_face_count) return null
+  return meshPatchSurface(polydata, id)
+}
+
+async function loadSelectedBoundarySurface({ patch: requestedPatch, freeform, mode, targets, inventory }) {
   const generation = ++boundarySurfaceGeneration
   selectedBoundarySurface.value = null
   boundarySurfaceNotice.value = ''
-  if (props.workflow.caseStatus?.boundary_review?.adapter === 'ventola-v1') return
+  if (targets.length) {
+    const casePath = canonicalCasePath(props.workflow.geometry?.case_path)
+    if (inventory.source === 'review') {
+      boundarySurfaceNotice.value = tr('Surface mapping needs review. Check the regional mesh.', '边界面映射待核对，请检查分区网格。')
+      return
+    }
+    try {
+      const surfaces = await Promise.all(targets.map(id => regionalSurface(id, inventory, casePath)))
+      if (generation !== boundarySurfaceGeneration) return
+      selectedBoundarySurface.value = combinePatchSurfaces(surfaces, inventory.source)
+      if (selectedBoundarySurface.value) return
+    } catch {
+      if (generation !== boundarySurfaceGeneration) return
+    }
+    boundarySurfaceNotice.value = tr('Could not locate the selected surface. Review the boundary source.', '未能定位所选面，请核对边界来源。')
+    return
+  }
   if (mappedBoundaryFaces.value.length || !requestedPatch || !freeform || mode !== 'geometry' || props.workflow.geometry?.params?.mesh_pending) return
   const casePath = canonicalCasePath(props.workflow.geometry?.case_path)
   const boundaryPatches = props.workflow.caseStatus?.mesh_boundary_patches
@@ -1066,6 +1109,7 @@ const draftBoxModules = computed(() => savedBoxPreviewModules(props.workflow))
 watch(
   () => ({ generation: props.caseGeneration, scope: props.caseScopeKey,
     patch: props.highlightPatch, freeform: isFreeformPreview.value, mode: effectiveMode.value,
+    targets: regionalTargets.value, inventory: regionalTargets.value.length ? regional.inventory : null,
     recorded: Array.isArray(props.workflow.caseStatus?.mesh_boundary_patches)
       ? props.workflow.caseStatus.mesh_boundary_patches.map(patch => patch.name).join('|') : '' }),
   loadSelectedBoundarySurface,
@@ -2133,6 +2177,7 @@ defineExpose({
   highlightComponent, presentTarget,
   captureCodexContext,
   showGeometry,
+  showBoundaryView,
   showMesh,
   invalidateCaseScope,
   applyGeometryTreeCommand,
@@ -2141,8 +2186,9 @@ defineExpose({
 </script>
 
 <template>
-  <section aria-label="Viewport" class="h-full flex flex-col bg-gray-50 min-w-0">
-  <BoundaryRegions v-if="boundaryRegionsOpen && workflow.geometry?.case_path" :case-path="workflow.geometry.case_path" :bodies="boundaryRegionBodies" :initial-body="selectedBodyId" @close="boundaryRegionsOpen = false" @saved="value => emit('saved-input', value)" />
+  <section aria-label="Viewport" class="relative h-full flex flex-col bg-gray-50 min-w-0" :class="{ 'region-inspection': regionEditor?.active }">
+  <div ref="regionPreview" class="region-preview-target absolute inset-0 z-[60] pointer-events-none"></div>
+  <BoundaryRegions ref="regionEditor" :preview-target="regionPreview" v-if="boundaryRegionsOpen && workflow.geometry?.case_path" :case-path="workflow.geometry.case_path" :bodies="boundaryRegionBodies" :initial-body="selectedBodyId" @close="boundaryRegionsOpen = false" @saved="value => emit('saved-input', value)" />
 
     <header class="px-3 py-1 min-h-9 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0 bg-white">
       <div class="flex items-center gap-2 text-xs">
@@ -2151,7 +2197,7 @@ defineExpose({
         <span v-if="!props.workflow.geometry" class="text-slate-500 italic">{{ uiText('project.templates') }}</span>
       </div>
       <div class="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2 [&>button]:whitespace-nowrap [&>button]:shrink-0 [&>div]:shrink-0">
-        <button v-if="boundaryRegionBodies.length && active && effectiveMode === 'geometry' && workflow.geometry?.case_path" type="button" class="rounded border border-blue-300 bg-white px-3 py-1 text-blue-800" data-testid="boundary-regions-open" @click="boundaryRegionsOpen = true">{{ uiText('geometry.boundaryRegions_title') }}</button>
+        <button v-if="boundaryRegionBodies.length && active && effectiveMode === 'geometry' && workflow.geometry?.case_path" type="button" class="rounded border border-blue-300 bg-white px-3 py-1 text-blue-800" data-testid="boundary-regions-open" @click="boundaryRegionsOpen ? regionEditor?.show() : boundaryRegionsOpen = true">{{ uiText('geometry.boundaryRegions_title') }}</button>
         <select v-if="hasSourceColors && effectiveMode === 'geometry'" v-model="geometryColorMode" :aria-label="uiText('geometry.colors')" class="max-w-28 rounded border border-slate-300 bg-white text-[11px]">
           <option value="source">{{ uiText('geometry.sourceColors') }}</option>
           <option value="groups">{{ uiText('geometry.groupColors') }}</option>
@@ -2611,6 +2657,11 @@ defineExpose({
             :aria-label="uiText('geometry.loadingNativePreview')" :value="nativePreviewProgress ?? undefined" max="100" />
           <span v-if="nativePreviewProgress !== null">{{ nativePreviewProgress }}%</span>
         </div>
+        <div v-if="selectedBoundarySurface?.source" data-testid="boundary-surface-source" role="status"
+             class="pointer-events-none absolute bottom-3 left-1/2 z-20 max-w-[64%] -translate-x-1/2 truncate rounded border border-slate-200 bg-white/95 px-2 py-1 text-xs text-slate-700">
+          {{ selectedBoundarySurface.source === 'plan' ? tr('Planned surface','计划面') : tr('Mesh surface','网格面') }} ·
+          {{ regionalTargets.length > 1 ? tr(`${regionalTargets.length} boundaries`, `${regionalTargets.length} 个边界`) : selectedBoundarySurface.name }}
+        </div>
         <div v-if="boundarySurfaceNotice && isFreeformPreview && effectiveMode === 'geometry'"
              data-testid="boundary-surface-notice" role="status"
              class="pointer-events-none absolute bottom-14 left-1/2 z-30 max-w-[min(28rem,90%)] -translate-x-1/2 rounded border border-amber-200 bg-white/95 px-2 py-1 text-center text-[10px] text-amber-800 shadow-sm">
@@ -2776,9 +2827,9 @@ defineExpose({
           @click="geometryPatchPanelOpen = true"
         >{{ canInspectGeometryHierarchy ? 'Geometry groups' : 'Patches' }} ▸ · {{ regional?.available ? regional.inventory.rows.length : canInspectGeometryHierarchy ? groupAppearance.groups.length : patchCounts.length }}</button>
 
-        <Teleport to="body">
-          <div v-if="namedGroupEditor" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/20 p-4" @pointerdown.self="namedGroupEditor = null">
-            <form role="dialog" aria-modal="true" aria-label="Geometry group" class="flex max-h-[85vh] w-full max-w-md flex-col rounded border border-slate-300 bg-white p-4 text-xs shadow-xl" @submit.prevent="saveNamedGroup">
+        <SettingsPage v-if="namedGroupEditor" auto-show panel-role="dialog" aria-label="Geometry group"
+          class="geometry-group-page" @close="namedGroupEditor = null">
+            <form class="flex max-h-full w-full flex-col bg-white text-xs" @submit.prevent="saveNamedGroup">
               <div class="mb-3 flex items-center justify-between">
                 <h2 class="font-semibold">{{ namedGroupEditor.group_id ? 'Edit group' : 'Create group' }}</h2>
                 <button type="button" title="Close group editor" @click="namedGroupEditor = null"><X :size="16" /></button>
@@ -2806,8 +2857,7 @@ defineExpose({
                 <button type="submit" class="bg-blue-600 px-3 py-1.5 text-white">Save group</button>
               </div>
             </form>
-          </div>
-        </Teleport>
+        </SettingsPage>
         <div
           v-if="geometrySelectionContext"
           ref="geometrySelectionContextMenu"
@@ -3010,3 +3060,9 @@ defineExpose({
     />
   </section>
 </template>
+
+<style>
+.region-inspection > :not(.region-preview-target) { visibility:hidden; }
+dialog.geometry-group-page { margin:auto; width:min(28rem,94vw); max-height:85vh; border:1px solid #cbd5e1; border-radius:6px; padding:16px; }
+dialog.geometry-group-page::backdrop { background:#0003; }
+</style>

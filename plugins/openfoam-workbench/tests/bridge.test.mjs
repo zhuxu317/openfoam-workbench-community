@@ -42,7 +42,21 @@ test('unconfigured MCP launches and status guides setup', async t => {
     assert.equal(JSON.parse(await readFile(new URL(`../${name}`, import.meta.url), 'utf8')).version, version)
   }
   const tools = (await consumer.listTools()).tools
-  assert.equal(tools.length, 47)
+  assert.equal(tools.length, 50)
+  const progress = tools.find(t => t.name === 'workbench_report_project_progress')
+  assert.equal(progress.annotations.readOnlyHint, false)
+  for (const key of ['browser_origin','workspace_id','page_id','revision','message'])
+    assert.ok(progress.inputSchema.required.includes(key))
+  assert.equal(progress.inputSchema.properties.message.maxLength, 160)
+  assert.ok(tools.some(tool=>tool.name==='workbench_read_project_draft' && tool.annotations.readOnlyHint))
+  const stage = tools.find(tool => tool.name === 'workbench_stage_project_draft')
+  assert.equal(stage.annotations.readOnlyHint, false)
+  // Codex drops the entire tool if JSON Schema uses positional tuple items.
+  const section = stage.inputSchema.properties.plan.properties.section.anyOf.find(item => item.type === 'object')
+  const pair = section.properties.points.items
+  assert.equal(pair.items.type, 'number')
+  assert.equal(pair.minItems, 2)
+  assert.equal(pair.maxItems, 2)
   assert.ok(tools.some(tool => tool.name === 'workbench_launch' && tool.annotations.readOnlyHint))
   assert.ok(tools.some(tool => tool.name === 'workbench_open_plan' && tool.annotations.readOnlyHint))
   assert.ok(tools.some(tool => tool.name === 'workbench_read_reference'))

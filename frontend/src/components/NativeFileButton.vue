@@ -8,7 +8,7 @@ const scope = inject('nativeFileScope', null)
 const canEdit = computed(() => !props.inspectOnly && /^(system|constant|0|0[.]orig)\//.test(props.source))
 const label = computed(() => uiText('common.openSource', { source:props.source }))
 
-// Opening the modal on the first click would intercept the second one.
+// Replacing the settings pane on the first click would intercept the second one.
 // Keep the external launch synchronous with the gesture for popup policies.
 let pending
 function cancel() { clearTimeout(pending) }

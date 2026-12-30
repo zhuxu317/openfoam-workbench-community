@@ -43,6 +43,7 @@ DEFAULT_POLICY = """# PrepFOAM Codex policy
 - Treat .prepfoam/agent/context.json as a derived snapshot; rebuild it after external file changes.
 - Do not invent material, pyrolysis, sprinkler, reaction, battery, or experimental parameters.
 - Label scientific inputs and conclusions as Verified, Validated, Illustrative, or Not Assessable using available provenance.
+- For new OpenFOAM dictionaries, put braces on separate lines, indent four spaces per level, and write one entry per line. Keep vectors, dimensions, scheme keys and quoted selectors intact. Preserve existing source layout and comments in targeted edits.
 - Validate every material file or dictionary change before claiming it is usable.
 - Mesh replacement, solver execution, scheduler submission, destructive cleanup, and external side effects require explicit user confirmation.
 - A command starting is not evidence that it succeeded. Record its exit status and validation evidence.

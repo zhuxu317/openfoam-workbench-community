@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 
 from fastapi import HTTPException
 
+from openfoam_dict import format_generated_foam
 from core import case_access
 from core.boundary_review import VENTOLA
 from core.case_documents import document_path
@@ -97,7 +98,11 @@ def validate_case(case):
         if values.get(('boundaryField', side.patch, 'type')) != pair.model:
             raise ValueError(f'Review the temperature interface in 0/{side.region}/T.')
     for name, sha in FIXED.items():
-        _pinned(case, name, sha)
+        # Accept exactly the pinned original or its deterministic layout. Do not
+        # normalize user edits before comparison or change the reviewed job inputs.
+        original = _pinned(TUTORIAL_ROOT / VENTOLA / 'case', name, sha)
+        if _file(case, name).read_bytes() not in (original.encode(), format_generated_foam(original).encode()):
+            raise ValueError(f'Template mismatch: {name}')
 
 
 def empty_target(case):
@@ -207,8 +212,39 @@ def _surface(data, patch, count, *, validate_arrays=False):
                 raise ValueError('Invalid VTP connectivity.')
             if list(map(int, arrays['offsets'].text.split())) != list(range(4, 4 * count + 1, 4)):
                 raise ValueError('Invalid VTP quadrilateral offsets.')
+            points = iter(map(float, coords))
+            return list(zip(points, points, points))
     except ElementTree.ParseError as exc:
         raise ValueError('Invalid VTP surface.') from exc
+
+
+def locate_planes(case, heater):
+    # Only use a rectangular envelope for the three verified, planar tutorial patches.
+    report = evidence(case)
+    if not report:
+        return 'planned'
+    if not report.get('preview'):
+        return 'stale'
+    try:
+        record = json.loads(_file(case, RESULT + '/manifest.json', 128_000).read_text())
+        verified = []
+        for item in [heater, *heater['ports']]:
+            patch = item['name']
+            region = 'aluminium' if patch == 'heat_source' else 'air'
+            name = f'{region}/{patch}.vtp'
+            data = _file(case, f'{RESULT}/{name}', 12_000_000).read_bytes()
+            if hashlib.sha256(data).hexdigest() != record['surfaces'][name]:
+                return 'stale'
+            pts = _surface(data, patch, PATCHES[region][patch], validate_arrays=True)
+            bounds = {'min': list(map(min, zip(*pts))), 'max': list(map(max, zip(*pts)))}
+            if any(abs(bounds[k][i]-item[k][i]) > 1e-7 for k in bounds for i in range(3)):
+                return 'stale'
+            verified.append((item, {**bounds, 'source': name, 'faces': PATCHES[region][patch]}))
+        for item, location in verified:
+            item.update(location)
+        return 'mesh'
+    except (OSError, ValueError, TypeError, KeyError, HTTPException):
+        return 'stale'
 
 
 def _stage(source, temp):

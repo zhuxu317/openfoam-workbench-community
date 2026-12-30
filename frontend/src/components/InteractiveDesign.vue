@@ -1,18 +1,24 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch, defineAsyncComponent } from 'vue'
 import { ArrowRight, Check, Plus, RefreshCw, Trash2 } from '@lucide/vue'
 import { setupText as tr } from '../utils/guidedSetup'
-import { copy, modelDesign, addObject, coords, studyOptions, displayValue, toSI, numberText } from '../lib/planDesign'
+import { copy, modelDesign, addObject, coords, studyOptions, displayValue, toSI, numberText, samePlan } from '../lib/planDesign'
 import { usePlanDraft } from '../lib/usePlanDraft'
+import PlanThumbnail from './PlanThumbnail.vue'
+import {sketchIds, localPads,sourceLabel} from '../lib/planGallery'
+import {maximumGoal,maximums,scopeMismatch,ventolaId} from '../lib/projectIntent'
 import PlanSketch from './PlanSketch.vue'
 import EngineeringGoals from './EngineeringGoals.vue'
 import SectionHelp from './SectionHelp.vue'
 
-const props=defineProps({context:{type:Object,required:true}, locked:Boolean})
+const ProjectSteps=defineAsyncComponent(()=>import('./ProjectSteps.vue'))
+const props=defineProps({context:{type:Object,required:true}, locked:Boolean, guided:Boolean})
+const guiding=ref(props.guided)
+const drawing=ref(false)
 const emit=defineEmits(['saved','editing'])
 const label=o=>tr(o.en,o.zh)
 const {ctx,base,local,doc,design,preview,dirty,blocked,busy,error,notice,invalid,review,differences,savedDifferences,pending,shared,
-  exactProposal,show,refresh,cancel,confirm,edit,dismiss,reset,download,share}=usePlanDraft(props,emit,label)
+  exactProposal,show,refresh,cancel,confirm,edit,dismiss,reset,download,share,nativePreview,prepare,awaitSuggestion}=usePlanDraft(props,emit,label,drawing)
 const catalog=props.context.catalog
 const model=computed(()=>catalog.models[design.value.model])
 const selected=ref('')
@@ -20,12 +26,44 @@ const active=computed(()=>design.value.objects.find(o=>o.id===selected.value)||d
 const options=computed(()=>studyOptions(design.value,catalog,label))
 const sweep=computed(()=>design.value.sweep)
 const target=computed(()=>options.value.find(o=>o.target===sweep.value?.target&&o.field===sweep.value?.field))
-const sharedSame=computed(()=>JSON.stringify(shared.value)===JSON.stringify(design.value))
+const sharedSame=computed(()=>samePlan(shared.value,design.value))
 const locked=computed(()=>blocked.value||busy.value||props.locked)
-const reviewBox=ref(null)
-const shareable=computed(()=>dirty.value&&!sharedSame.value&&JSON.stringify(design.value)!==JSON.stringify(base.value.design))
+const showFooter=computed(()=>!drawing.value&&(!nativePreview.value||blocked.value)&&
+  (!guiding.value||!ctx.value.plan.document.design||dirty.value||blocked.value||review.value||preview.value))
+const reviewBox=ref(null),steps=ref(null),pads=ref([]),skipped=ref(false),override=ref(false)
+const pictures=computed(()=>sketchIds(design.value))
+const isVentola=computed(()=>ctx.value.observed.template===ventolaId && design.value.model==='cooling')
+const mismatch=computed(()=>isVentola.value?scopeMismatch(design.value):null)
+const selectedGoal=computed(()=>maximumGoal(design.value))
+const scopeName=i=>i===0?tr('Entire aluminium','整个铝件'):tr('Heated patch only','仅加热面')
+const sketchDiff=rows=>rows.filter(x=>!x.key.startsWith('sketch/'))
+const initialChanges=computed(()=>sketchDiff(savedDifferences.value))
+const physicalChanges=computed(()=>sketchDiff(differences.value))
+const needsChoice=computed(()=>pads.value.length&&!skipped.value||mismatch.value!=null&&!override.value)
+watch([review,mismatch],()=>{skipped.value=false;override.value=false})
+watch([drawing,review,pictures,()=>ctx.value.case_path],async(_,__,cleanup)=>{
+  let alive=true
+  cleanup(()=>alive=false)
+  if(drawing.value)return
+  try{
+    const rows=await localPads(ctx.value.case_path,pictures.value)
+    if(alive)pads.value=rows
+  }catch{if(alive)pads.value=[]}
+},{immediate:true})
+async function resume(id){
+  cancel();guiding.value=true
+  await nextTick()
+  if(id==null)steps.value?.restoreGoal()
+  else steps.value?.openBoard(id)
+}
+function labelChange(c){
+  const i=maximums.findIndex(name=>c.key==='goal/'+name)
+  return i>=0?scopeName(i)+' · '+tr('Max T','最高温度'):c.name
+}
+const shareable=computed(()=>dirty.value&&!sharedSame.value&&!samePlan(design.value,base.value.design))
 const proposalLink=computed(()=>ctx.value.review.changes.some(r=>r.status==='pending'&&!r.stale&&r.external_flow))
-watch(()=>dirty.value||Boolean(preview.value),v=>emit('editing',v),{immediate:true})
+watch(()=>dirty.value||review.value||drawing.value||busy.value||blocked.value||Boolean(preview.value||nativePreview.value),
+  v=>emit('editing',v),{immediate:true})
 watch(review,async value=>{if(value){await nextTick();reviewBox.value?.scrollIntoView({block:'center'})}})
 function changeModel(e){
   const next=e.target.value
@@ -34,7 +72,7 @@ function changeModel(e){
     '替换草稿中的场景参数、对象和工况？已保存的方案保持不变。')))return
   const previous=design.value
   local.value.design=next===ctx.value.observed.initial.model?copy(ctx.value.observed.initial):modelDesign(next)
-  for(const key of ['materials','boundaries','physics'])design.value[key]=previous[key]
+  for(const key of ['materials','boundaries','physics','brief','sketch_id','extra_sketch_ids'])design.value[key]=previous[key]
   if(previous.goals?.length) design.value.goals=copy(previous.goals)
   selected.value=''
 }
@@ -101,13 +139,16 @@ function previewChanges(){review.value=true}
         <h2>{{ doc.title || tr('Engineering design','工程方案') }}</h2>
         <span>{{ ctx.observed.solver || tr('Solver to confirm','求解器待确认') }} · {{ tr('Plan','方案') }} {{ ctx.plan.revision.slice(0,10) }} {{ dirty?tr('· Unsaved draft','· 未保存草稿'):'' }}</span>
       </div>
-      <button type="button" @click="refresh" :disabled="busy"><RefreshCw :size="14"/> {{ tr('Codex suggestions','Codex 建议') }} {{ pending.length||'' }}</button>
+      <div class="inline" v-if="!drawing">
+        <button type="button" @click="nativePreview=null;guiding=!guiding">{{ guiding?tr('All parameters','全部参数'):tr('Guided plan','分步规划') }}</button>
+        <button type="button" @click="refresh" :disabled="busy||blocked"><RefreshCw :size="14"/> {{ tr('Codex suggestions','Codex 建议') }} {{ pending.length||'' }}</button>
+      </div>
     </div>
-    <div v-if="pending.length&&!preview" class="inline">
+    <div v-if="pending.length&&!preview&&!drawing" class="inline">
       <button v-for="r of pending" :key="r.id" @click="show(r)" :disabled="locked">{{ tr('Preview','预览') }} · {{ r.summary }}</button>
     </div>
     <p v-if="proposalLink">{{ tr('Review the external flow suggestion above.','请在上方外流区核对建议。') }}</p>
-    <div v-if="shared&&!sharedSame&&!preview" class="inline">
+    <div v-if="shared&&!sharedSame&&!preview&&!drawing&&!nativePreview" class="inline">
       <button @click="restoreShared" :disabled="locked">{{ tr('Load shared parameters','加载共享参数') }}</button>
       <span>{{ tr('Review the shared draft before saving.','保存前请核对共享草稿。') }}</span>
     </div>
@@ -115,7 +156,15 @@ function previewChanges(){review.value=true}
     <p v-if="notice" role="status">{{ notice }}</p>
     <p v-if="props.locked">{{ tr('Review or discard the external flow draft first.','请先确认或取消外流域草稿。') }}</p>
     <p v-if="preview" class="flag">{{ tr('Suggestion preview','建议预览') }} · {{ preview.change.summary }}</p>
-    <fieldset :disabled="locked||!!preview">
+    <div v-if="!drawing&&!preview&&pads.length" class="flag" data-testid="pad-warning">
+      <b>{{tr('Local drawings not attached','本机图稿尚未附到方案')}}</b>
+      <button v-for="pad in pads" :key="pad.id" :disabled="locked" @click="resume(pad.id)">{{sourceLabel(pad.source)}} · {{tr('Resume','继续编辑')}}</button>
+      <label v-if="review"><input type="checkbox" v-model="skipped" data-testid="skip-pads"/>{{tr('Keep these local for now','本次不附，保留本机暂存')}}</label>
+    </div>
+    <ProjectSteps ref="steps" v-if="guiding&&!preview" v-show="!review"  :context="ctx" :design="design" :disabled="locked"
+      :shareable="shareable&&!invalid.length" :dirty="dirty" :shared-same="sharedSame" :native-preview="nativePreview"
+      @drawing="drawing=$event" @share="share" @ask="awaitSuggestion" @prepare="prepare" @cancel-native="nativePreview=null" />
+    <fieldset v-if="!guiding" :disabled="locked||!!preview">
       <div class="columns">
         <div class="settings">
           <div class="inline">
@@ -226,24 +275,36 @@ function previewChanges(){review.value=true}
     </fieldset>
     <div class="review" ref="reviewBox" v-if="review" data-testid="plan-diff">
       <h3>{{ ctx.plan.document.design?tr('Compared with saved Plan','与已保存方案对比'):tr('Changes to initial parameters','相对初始参数的修改') }} · {{ ctx.case_path.split('/').pop() }}</h3>
-      <div v-for="change in differences" :key="change.key" class="line"><strong>{{ change.name }}</strong><del>{{ change.before }}</del><ArrowRight :size="14"/><span>{{ change.after }}</span></div>
+      <div v-if="pictures.length" class="inline">
+        <PlanThumbnail v-for="(id,i) in pictures" readonly :key="id" :id="id" :index="i" :context="ctx"/>
+      </div>
+      <section v-if="isVentola&&selectedGoal" class="scope-review" data-testid="review-target">
+        <b>{{tr('Acceptance','验收范围')}}</b>
+        {{scopeName(maximums.indexOf(selectedGoal.name))}} · {{tr('Max temperature','最高温度')}} &lt; {{selectedGoal.limit}} °C
+        <div v-if="mismatch!=null" role="alert" class="warning">
+          {{tr('Requested','需求为')}} {{scopeName(mismatch)}}{{tr('. Confirm this change.', '，与当前监测对象不一致。')}}
+          <button v-if="!preview" @click="resume(null)">{{tr('Restore requested scope','恢复需求范围')}}</button>
+          <label><input type="checkbox" v-model="override"/>{{tr('Keep the changed scope','已核对，保留新范围')}}</label>
+        </div>
+      </section>
+      <div v-for="change in physicalChanges" :key="change.key" class="line"><strong>{{ labelChange(change) }}</strong><del>{{ change.before }}</del><ArrowRight :size="14"/><span>{{ change.after }}</span></div>
       <p v-if="!differences.length">{{ tr('No parameter changes.','参数未修改。') }}</p>
       <details v-if="!ctx.plan.document.design" data-testid="plan-saved-comparison">
-        <summary>{{ tr('First save includes initial parameters','首次保存将包含初始参数') }} · {{ tr('Compare with saved Plan','与已保存方案对比') }} ({{ savedDifferences.length }})</summary>
-        <div v-for="change in savedDifferences" :key="change.key" class="line"><strong>{{ change.name }}</strong><del>{{ change.before }}</del><ArrowRight :size="14"/><span>{{ change.after }}</span></div>
+        <summary>{{ tr('First save includes initial parameters','首次保存将包含初始参数') }} · {{ tr('Compare with saved Plan','与已保存方案对比') }} ({{ initialChanges.length }})</summary>
+        <div v-for="change in initialChanges" :key="change.key" class="line"><strong>{{ labelChange(change) }}</strong><del>{{ change.before }}</del><ArrowRight :size="14"/><span>{{ change.after }}</span></div>
       </details>
       <p v-if="preview&&!exactProposal">{{ tr('Keep unrelated edits by merging this suggestion into your draft first.','请先将建议合入草稿，保留其他未保存的编辑。') }}</p>
     </div>
     <p role="alert" v-if="invalid.length" class="warning">{{ invalid[0] }}</p>
-    <footer :class="{reviewing:review}">
+    <footer v-if="showFooter" :class="{reviewing:review}">
       <div class="inline">
         <button v-if="dirty||blocked" @click="download">{{ tr('Export draft','导出草稿') }}</button>
         <button v-if="(dirty||blocked)&&!preview" @click="reset" :disabled="busy">{{ tr('Discard draft','放弃草稿') }}</button>
-        <button v-if="!preview&&shareable" :disabled="locked||!!invalid.length" @click="share">{{ tr('Share design with Codex','与 Codex 共享参数') }}</button>
+        <button v-if="!guiding&&!preview&&shareable" :disabled="locked||!!invalid.length" @click="share">{{ tr('Share design with Codex','与 Codex 共享参数') }}</button>
         <button v-if="preview" @click="dismiss" :disabled="locked">{{ tr('Dismiss','拒绝建议') }}</button>
         <button v-if="preview" @click="edit" :disabled="locked">{{ tr('Edit in draft','合入草稿编辑') }}</button>
         <button v-if="review" @click="cancel" :disabled="busy">{{ tr('Cancel','取消') }}</button>
-        <button v-if="review" class="primary" :disabled="locked||!!invalid.length||(!!preview&&!exactProposal)" @click="confirm"><Check :size="15"/>{{ tr('Confirm plan','确认保存方案') }}</button>
+        <button v-if="review" class="primary" :disabled="locked||!!invalid.length||!!needsChoice||(!!preview&&!exactProposal)" @click="confirm"><Check :size="15"/>{{ tr('Confirm plan','确认保存方案') }}</button>
         <button v-else class="primary" :disabled="locked||!!invalid.length||(!dirty&&!!ctx.plan.document.design)" @click="previewChanges">{{ tr('Review plan','核对方案') }}</button>
       </div>
       <p v-if="review">{{ tr('Saving updates this Plan only. Native inputs, mesh and solver each require separate review.','仅保存此方案。写入输入、划分网格和求解需分别核对。') }}</p>
@@ -289,7 +350,7 @@ details,.studies{border-top:1px solid #e1e9f4;padding-top:4px;margin-top:10px}
 .points>div{background:#f1f6fc;padding:8px 13px;border-radius:6px;flex:1;min-width:130px}
 .points strong{margin-right:8px;color:#1954aa}
 .points label{width:124px;flex:auto;min-width:88px}
-.review,.flag{padding:10px 14px;border:1px solid #c9dffb;background:#f6faff;border-radius:8px;margin:10px 0}
+.scope-review{padding:9px 0;border-bottom:1px solid #dae5ef}.scope-review b{margin-right:12px}.flag label,.scope-review label{display:flex;gap:5px;align-items:center}.review,.flag{padding:10px 14px;border:1px solid #c9dffb;background:#f6faff;border-radius:8px;margin:10px 0}
 .line{display:grid;grid-template-columns:1fr 1fr 16px 1fr;gap:8px;align-items:center;padding:6px 0;color:#155a53}
 .line del{color:#935038;white-space:pre-wrap}
 .line span{white-space:pre-wrap}

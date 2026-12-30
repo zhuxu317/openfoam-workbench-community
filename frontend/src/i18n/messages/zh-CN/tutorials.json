@@ -82,5 +82,11 @@
   "electronics-cooling-ventola_steps": "创建模板，阅读 sources/reproduction-inputs.json，辨明论文给定值与重构假设。\n准备区域网格前，检查空气和铝区域、成对热界面与热源覆盖面。\n运行条件审查通过后，在结果中提取热源面温度和能量平衡。",
   "electronics-cooling-ventola_checks": "按统一正负号记录加热功率和流出热功率，选择固定参考面积比较热源面温度。\n单列结温估算，并在对照论文前检查网格及计算域敏感性。",
   "electronics-cooling-ventola_limits": "模板未附已生成的体网格或计算结果。请核对重建的热源和入口条件。",
-  "electronics-cooling-ventola_prompt": "将论文输入与重构假设逐项列出。这个空气与铝的模型可以直接比较哪些温度及热流指标？"
+  "electronics-cooling-ventola_prompt": "将论文输入与重构假设逐项列出。这个空气与铝的模型可以直接比较哪些温度及热流指标？",
+  "simple-rotor-tutorial_purpose": "观察密闭圆筒内转子反转后，叶尖附近与外侧液体的速度如何变化。",
+  "simple-rotor-tutorial_parameters": "OpenCFD v2306 pimpleFoam。转子绕 +Z 轴以 +60 rpm 转动。圆筒半径 50 mm，叶尖半径 28 mm，滑移界面半径 35 mm。流体为层流，运动黏度 ν = 0.0001 m²/s。",
+  "simple-rotor-tutorial_steps": "新建四叶转子算例，在项目的仿真方案中核对转速和方向。\n先保留 +60 rpm，核对输入，生成网格并查看检查结果。\n确认计算后，运行 0.05 s 的启动过程，查看测点速度。\n在独立试算中改用 −60 rpm，核对 constant/dynamicMeshDict 中 omega 的变化后再应用。",
+  "simple-rotor-tutorial_checks": "核对 6,376 个网格单元，其中 3,976 个随转子转动。滑移界面两侧分别为 168 和 160 个面。\n查看 postProcessing/velocity_samples/0/U。在同一时刻，对比正反转时 +X 方向距轴心 30 和 42 mm 两个测点的 Y 速度。\n从求解日志核对 AMI 覆盖率、库朗数和连续性误差。",
+  "simple-rotor-tutorial_limits": "仅支持修改转速，正反转均为 1 至 120 rpm。二维启动过程不足以判断周期稳定性、混合效果或效率。",
+  "simple-rotor-tutorial_prompt": "对比 +60 和 −60 rpm 下的启动流动，先展示旋转区变更和两个固定测点，等我确认后再运行。"
 }

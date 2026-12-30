@@ -151,6 +151,8 @@ def stage(case: Path, identity: str, request_id: str, case_revision: str, propos
                 design = Design.model_validate_json(sections['design'])
             except ValidationError as exc:
                 raise HTTPException(422, exc.errors()[0]['msg']) from exc
+            from core.geometry_annotations import check_plan_sketch
+            check_plan_sketch(case, design)
             sections = {**sections, 'design': design.model_dump_json()}
             prior['design'] = plan.document.design.model_dump_json() if plan.document.design else ''
         if 'external_flow' in sections:
@@ -225,6 +227,8 @@ def decide(case: Path, review: Review) -> dict:
             if record.draft_revision != (current['revision'] if current['design'] else None):
                 raise HTTPException(409, 'The shared draft changed. Reopen the Plan before confirming.')
             replacements['design'] = Design.model_validate_json(replacements['design'])
+            from core.geometry_annotations import check_plan_sketch
+            check_plan_sketch(case, replacements['design'])
         if 'external_flow' in replacements:
             try:
                 flow = ExternalFlowPlan.model_validate_json(replacements['external_flow'])

@@ -45,7 +45,7 @@ Carton dimensions from FM Global burningBoxesSuppression, converted to metres.
 Heat sink reconstructed from Luigi Ventola et al., Energies 9, 608 (2016),
 https://doi.org/10.3390/en9080608 under https://creativecommons.org/licenses/by/4.0/
 Source, authors and separate licenses:
-https://github.com/zhuxu317/openfoam-workbench-community/blob/v0.12.7-preview/THIRD_PARTY_NOTICES.md
+https://github.com/zhuxu317/openfoam-workbench-community/blob/v0.12.8-preview/THIRD_PARTY_NOTICES.md
 -->'''
     return page.replace('</body>', '\n'.join([*scripts, credit, '</body>']))
 

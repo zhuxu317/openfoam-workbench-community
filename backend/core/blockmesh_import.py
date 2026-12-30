@@ -1080,8 +1080,10 @@ def is_curated_case(case: Path) -> bool:
         return False
     if row.get('template_id') == 'workbench-mesh-smoke-v1':
         from core.plugin_case_seed import BLOCK
+        from openfoam_dict import format_generated_foam
         block = case / 'system/blockMeshDict'
-        return block.is_file() and not block.is_symlink() and block.read_text() == BLOCK
+        return (block.is_file() and not block.is_symlink()
+                and block.read_text() in (BLOCK, format_generated_foam(BLOCK)))
     if row.get("template_id") == PITZDAILY_TEMPLATE_ID:
         return _has_official_pitzdaily_provenance(case)
     provenance = _load_json(case / TUTORIAL_PROVENANCE)

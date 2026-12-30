@@ -563,7 +563,7 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual('not_run', document['preparation']['runtime_validation'])
         self.assertIn('application pimpleFoam;', (self.cases / 'flow/system/controlDict').read_text())
         self.assertFalse((self.cases / 'flow/constant/polyMesh').exists())
-        self.assertEqual(1, (self.cases / 'flow/0/U').read_text().count('boundary_xmin {'))
+        self.assertEqual(1, (self.cases / 'flow/0/U').read_text().count('boundary_xmin\n    {'))
         inspection = self.call('GET', f'cases/{case["case_id"]}/check').json()
         self.assertEqual('native_generated', inspection['preparation_stage'])
         self.assertFalse(inspection['overall']['qualified_to_run'])
@@ -699,7 +699,7 @@ class PreparationTests(unittest.TestCase):
             b['name'] = 'custom_' + b['target']
         files = preparation.pimple_files(config.Configuration.model_validate(data))
         self.assertIn('(2 3 4)', files['system/blockMeshDict'])
-        self.assertIn('custom_xmin {', files['0/U'])
+        self.assertIn('custom_xmin\n    {', files['0/U'])
         self.assertNotIn('boundary_xmin', files['0/U'])
         self.assertNotIn('smallPool', ''.join(files.values()))
 
@@ -766,8 +766,8 @@ class PreparationTests(unittest.TestCase):
     def test_buoyant_open_boundary_has_explicit_hydrostatic_and_backflow_contract(self):
         data = thermal_configuration(True)
         files = preparation.buoyant_files(config.Configuration.model_validate(data))
-        self.assertIn('type prghPressure; rho rho; p uniform 101325;', files['0/p_rgh'])
-        self.assertIn('type inletOutlet; inletValue uniform 293;', files['0/T'])
+        self.assertIn('type prghPressure;\n        rho rho;\n        p uniform 101325;', files['0/p_rgh'])
+        self.assertIn('type inletOutlet;\n        inletValue uniform 293;', files['0/T'])
         self.assertNotIn('pRefCell', files['system/fvSolution'])
         self.assertNotIn('nu [', ''.join(files.values()))
         data['boundaries'][1]['parameters']['backflow_temperature'] = parameter(None, 'K', 'unknown')

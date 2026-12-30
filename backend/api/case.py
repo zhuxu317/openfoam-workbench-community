@@ -91,6 +91,7 @@ from core.solver_context import migrate_workflow_context
 from core.simulation_plan import SavePlanRequest, read_plan, save_plan
 from core import simulation_plan_changes
 from core import interactive_plan
+from core import plan_cad, plan_preparation, project_trial
 from core.tutorial_evidence import chemkin_inputs, chemkin_hashes
 
 router = APIRouter(prefix="/case", tags=["case"])
@@ -227,6 +228,49 @@ def plan_changes(case_path: str, change_id: str = '', offset: int = Query(0, ge=
 @router.get('/plan/interactive')
 def interactive_document(case_path: str):
     return interactive_plan.context(_plan_case(case_path))
+
+
+@router.post('/plan/car-preview')
+def preview_car(req: plan_cad.CarPreview, request: Request):
+    from api.codex_bridge import local_owner
+    local_owner(request)
+    return plan_cad.preview(_plan_case(req.case_path), req)
+
+
+@router.post('/plan/trial')
+def trial_step(req: project_trial.Trial, request: Request):
+    from api.codex_bridge import local_owner
+    local_owner(request)
+    return project_trial.trial(_plan_case(req.case_path), req)
+
+
+@router.post('/plan/prepare')
+def prepare_plan(req: plan_preparation.PlanPreparation, request: Request):
+    from api.codex_bridge import local_owner
+    local_owner(request)
+    return plan_preparation.prepare(_plan_case(req.case_path), req)
+
+
+@router.post('/plan/sketch')
+def save_plan_sketch(req: interactive_plan.SketchRequest, request: Request):
+    from api.codex_bridge import local_owner
+    from core import case_access, geometry_annotations
+    local_owner(request)
+    case = _plan_case(req.case_path)
+    with case_access.case_lock(case):
+        return geometry_annotations.save_plan_sketch(case, req.case_revision,
+            req.model_dump(exclude={'case_path', 'case_revision'}))
+
+
+@router.get('/plan/sketch')
+def read_plan_sketch(case_path: str, annotation_id: str, request: Request):
+    from api.codex_bridge import local_owner
+    from core.geometry_annotations import get_annotation
+    local_owner(request)
+    result = get_annotation(_plan_case(case_path), annotation_id, include_images=True)
+    if result['geometry_context'].get('source') != 'simulation-plan':
+        raise HTTPException(404, 'Plan sketch not found')
+    return result
 
 
 @router.put('/plan/share')
@@ -2010,7 +2054,7 @@ def load_case(req: LoadRequest) -> LoadResponse:
         geometry["tets"] = regional_cells
     from core.boundary_review import boundary_review
     from core.ventola_mesh import evidence
-    boundaries = boundary_review(case)
+    boundaries = boundary_review(case, include_surfaces=True)
     regional_evidence = evidence(case)
     checked = bool(regional_evidence and regional_evidence.get('preview'))
     if checked:
@@ -2590,6 +2634,11 @@ def _persist_reconciled_geometry(
     # on load invalidates the input revision pinned by a parameter study.
     if (resolved_geometry.get("params") or {}).get("source") == "openfoam-blockmesh":
         return False
+    # Hydration adds STL preview keys and bounds. They are not Ventola mesh inputs.
+    if (resolved_geometry.get('params') or {}).get('source') == 'openscad':
+        from core.tutorial_projects import read_project
+        if (read_project(case) or {}).get('tutorial_id') == 'electronics-cooling-ventola':
+            return False
     if not resolved_geometry or stored_geometry == resolved_geometry:
         return False
     updated = dict(metadata)

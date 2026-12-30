@@ -10,7 +10,11 @@ export const languages = reactive([
   { code: 'ko', name: '한국어', available: false },
 ])
 function initialLocale() {
-  try { const saved = globalThis.localStorage?.getItem(preferenceKey); return languages.some(l => l.available && l.code === saved) ? saved : 'en' }
+  try {
+    const saved = globalThis.localStorage?.getItem(preferenceKey)
+    if (languages.some(l => l.available && l.code === saved)) return saved
+    return /^zh(?:-|$)/i.test(globalThis.navigator?.language || '') ? 'zh-CN' : 'en'
+  }
   catch { return 'en' }
 }
 const missing = new Map()

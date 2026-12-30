@@ -32,6 +32,20 @@ export async function probeEditorPage(address, browserOrigin = globalThis.locati
   return /vscode-workbench|workbench\.web\.main/i.test(page) ? 'entry_reachable' : 'service_unavailable'
 }
 
+export async function prepareLocalEditor(editor, browser = globalThis) {
+  if (!editor.local_sign_in || browser.location?.hostname !== '127.0.0.1' ||
+      browser.location.protocol !== 'http:' || !/^http:\/\/127\.0\.0\.1:\d+$/.test(editor.address)) return
+  const port = new URL(editor.address).port
+  try {
+    await browser.fetch('/editor-' + port + '/ofw-login', {
+      method: 'POST', credentials: 'same-origin', redirect: 'error', cache: 'no-store',
+      headers: { 'X-Workbench-UI': '1' }, signal: AbortSignal.timeout(4500),
+    })
+  } catch {
+    // The editor's ordinary sign-in page is still usable when local verification fails.
+  }
+}
+
 export function editorWorkspaceUrl(origin, casePath, sourcePath = '') {
   const url = new URL(normalizeEditorAddress(origin))
   url.searchParams.set('folder', casePath)

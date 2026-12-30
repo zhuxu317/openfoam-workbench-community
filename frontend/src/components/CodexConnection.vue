@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import axios from 'axios'
 import { Link, Unplug, X, Check } from '@lucide/vue'
+import { setupText as tr } from '../utils/guidedSetup'
 import { observedDisplayRevision, reservePageIdentity, WorkbenchInteraction } from '../lib/workbenchInteraction'
 const props = defineProps({ workflow: { type: Object, required: true }, capture: { type: Function, required: true }, settingsContext: Function, dirty: Boolean, backendStatus: String,
   references: { type: Array, default: () => [] }, applySnapshot: Function })
@@ -105,9 +106,18 @@ async function poll() {
   }
   finally { clearTimeout(slow); busy = false }
 }
+const approving = ref('')
 async function approve(code) {
-  try { await axios.post('/api/codex-bridge/approve', { code }, { headers }); await poll() }
+  if (approving.value) return
+  approving.value = code
+  try {
+    await axios.post('/api/codex-bridge/approve', { code }, { headers })
+    const request = connections.value?.pending.find(item => item.code === code)
+    if (request) request.approved = true
+    await poll()
+  }
   catch (e) { error.value = message(e) }
+  finally { approving.value = '' }
 }
 async function revoke(id) {
   try { await axios.post(`/api/codex-bridge/revoke/${id}`, {}, { headers }); await poll() }
@@ -171,9 +181,13 @@ defineExpose({ open, selectCase, acknowledgeConfiguration, decide: action => int
     </section>
     <p v-if="!active.length && !connections?.pending.length">No authorized Codex clients.</p>
     <section v-for="request in connections?.pending || []" :key="request.code">
-      <strong>{{ request.name }}</strong><code>{{ request.code }}</code>
-      <p>Authorize saved Cases and supported edits in this workspace. Verify this code in your Codex session.</p>
-      <button @click="approve(request.code)"><Check :size="14" /> Authorize workspace</button>
+      <strong>{{ request.name }}</strong>
+      <p v-if="request.approved" role="status" data-testid="workspace-approved">{{ tr('Approved. Waiting for Codex to finish connecting.', '已授权，等待 Codex 完成连接。') }}</p>
+      <template v-else>
+        <code>{{ request.code }}</code>
+        <p>{{ tr('Authorize saved Cases and supported edits in this workspace. Verify this code in your Codex session.', '请先在 Codex 中核对配对码。授权范围包括此工作区已保存的算例和支持的编辑操作。') }}</p>
+        <button :disabled="!!approving" @click="approve(request.code)"><Check :size="14" /> {{ tr('Authorize workspace', '授权工作区') }}</button>
+      </template>
     </section>
     <section v-for="identity in active" :key="identity.identity_id">
       <strong>{{ identity.name }}</strong><button @click="revoke(identity.identity_id)"><Unplug :size="14" /> Revoke</button>

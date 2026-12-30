@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from backend.openfoam_dict import format_openfoam_dictionary
+from backend.openfoam_dict import format_generated_foam, format_openfoam_dictionary
 
 
 COMPACT_CONTROL = """FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
@@ -13,6 +13,14 @@ endTime         1;
 
 
 class OpenFoamDictionaryFormatTests(unittest.TestCase):
+    def test_generated_literals_keep_selectors_and_grouping(self):
+        source = 'FoamFile { object U; } boundaryField { "(in|out);{test}" { type fixedValue; value uniform (1 2 3); } }'
+        result = format_generated_foam(source)
+        self.assertIn('    "(in|out);{test}"\n    {\n        type fixedValue;\n        value uniform (1 2 3);', result)
+        self.assertEqual(result, format_generated_foam(result))
+        for opaque in ('#include "file"', '/* custom */', '// comment', '${other}', '\x00'):
+            self.assertEqual(format_generated_foam(source + opaque), source + opaque)
+
     def test_compact_header_becomes_tutorial_style(self) -> None:
         formatted = format_openfoam_dictionary(COMPACT_CONTROL)
 

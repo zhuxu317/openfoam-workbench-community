@@ -1,0 +1,19 @@
+{
+  "title": "Four-blade rotor",
+  "summary": "Compare startup flow around a four-blade rotor for opposite angular velocities.",
+  "background": "A sliding interface lets the blade mesh turn independently of the outer tank mesh. This exercise isolates the effect of reversing the rotor.",
+  "objectives": "Compare the velocity and kinematic pressure at (0.030 0 0) m and (0.042 0 0) m after 0.05 s. Reverse the speed in a separate run at equal magnitude.",
+  "modeling_plan": "OpenCFD v2306 pimpleFoam with laminar flow, ν = 0.0001 m²/s, rotating cell zone about +Z and a stationary outer wall. The reference speed is +60 rpm. Use 250 steps of 0.0002 s.",
+  "validation_plan": "Check all 6,376 cells and the rotorAMI/statorAMI pair. Inspect AMI coverage, Courant number and continuity. In mirrored runs, expect approximately opposite transverse velocities and similar radial velocities at the two +X probes. Do not infer periodic convergence from a short startup.",
+  "geometry_scope": "Circular tank of radius 50 mm, 8 mm hub, four radial blades ending at 28 mm and a sliding interface at 35 mm. One 1 mm cell through the thickness with empty end faces.",
+  "external_geometry": "This exercise uses the supplied arc blocks. A different geometry requires separate mesh and boundary review.",
+  "references": [
+    {
+      "title": "Workbench four-blade rotor generator",
+      "kind": "tutorial",
+      "version": "v2306",
+      "relevance": "examples/tutorial-projects/simple-rotor-tutorial/mesh.py reproduces system/blockMeshDict.",
+      "differences": "This is a two-dimensional teaching model with no free surface or axial flow."
+    }
+  ]
+}

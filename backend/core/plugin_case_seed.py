@@ -1,6 +1,8 @@
 """Independently authored, mesh-only unit cube. Not a combustion tutorial."""
 from pathlib import Path
 
+from openfoam_dict import format_generated_foam
+
 CONTROL = '''FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
 application simpleFoam;
 startFrom startTime;
@@ -30,9 +32,13 @@ def create_mesh_smoke(case: Path):
     case.mkdir()
     (case / 'system').mkdir()
     (case / 'constant').mkdir()
-    (case / 'system/controlDict').write_text(CONTROL)
-    (case / 'system/blockMeshDict').write_text(BLOCK)
-    (case / 'system/fvSchemes').write_text('''FoamFile { version 2.0; format ascii; class dictionary; object fvSchemes; }
+
+    def write(name, text):
+        (case / 'system' / name).write_text(format_generated_foam(text))
+
+    write('controlDict', CONTROL)
+    write('blockMeshDict', BLOCK)
+    write('fvSchemes', '''FoamFile { version 2.0; format ascii; class dictionary; object fvSchemes; }
 ddtSchemes { default steadyState; }
 gradSchemes { default Gauss linear; }
 divSchemes { default none; }
@@ -40,4 +46,4 @@ laplacianSchemes { default Gauss linear orthogonal; }
 interpolationSchemes { default linear; }
 snGradSchemes { default orthogonal; }
 ''')
-    (case / 'system/fvSolution').write_text('FoamFile { version 2.0; format ascii; class dictionary; object fvSolution; }\nsolvers {}\n')
+    write('fvSolution', 'FoamFile { version 2.0; format ascii; class dictionary; object fvSolution; }\nsolvers {}\n')

@@ -26,7 +26,7 @@ a URL. Opening a project leaves existing drafts, inputs and jobs alone.
 ## Install or update
 
 Use Node.js 20 or newer on the machine running Codex. Extract
-`openfoam-workbench-plugin-0.12.7-preview.zip` into a permanent folder.
+`openfoam-workbench-plugin-0.12.8-preview.zip` into a permanent folder.
 Run these commands from the extracted folder containing `.agents`.
 
 ```sh

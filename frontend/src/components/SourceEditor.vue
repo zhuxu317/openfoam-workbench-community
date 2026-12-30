@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { setupText as tr } from '../utils/guidedSetup'
 import { solverClient } from '../lib/solverClient.js'
 import { uiText } from '../i18n/index.js'
 import { fieldTone, groupBoundaryFields } from '../utils/boundaryFieldPresentation.js'
@@ -14,8 +15,9 @@ const props = defineProps({
   application: { type: String, default: 'fireFoam' },
   fileRefs: { type: Array, default: () => [] },
   inputChanges: Object,
+  canLaunch: Boolean,
 })
-const emit = defineEmits(['close', 'sync', 'saved', 'dirty-change'])
+const emit = defineEmits(['close', 'sync', 'saved', 'dirty-change', 'editor'])
 
 const textarea = ref(null)
 const content = ref('')
@@ -63,6 +65,13 @@ const fieldRegions = computed(() => [...new Set(files.value.flatMap(file => {
   return ['0', '0.orig'].includes(parts[0]) && parts.length <= 3 ? [parts.length === 3 ? parts[1] : ''] : []
 }))])
 const dirty = computed(() => content.value !== original.value)
+const saving = computed(() => busy.value && !reading.value)
+const canOpenFile = computed(() => props.canLaunch && editable.value && !!revision.value && !busy.value
+  && /^(system|constant|0|0[.]orig)\//.test(relativePath.value))
+function openInEditor() {
+  if (canOpenFile.value) emit('editor', { context: props.context, initialPath: relativePath.value, title: props.title })
+}
+defineExpose({ dirty, saving, relativePath })
 const fileAtCaseRevision = ref('')
 const savedFileChanged = computed(() => {
   if (!props.open || !fileAtCaseRevision.value || !revision.value || !relativePath.value) return false
@@ -250,7 +259,8 @@ function focusRequestedText() {
 }
 
 function close() {
-  if (dirty.value && !window.confirm('Discard unsaved source changes?')) return
+  if (saving.value) return
+  if (dirty.value && !window.confirm(tr('Discard unsaved source changes?', '放弃未保存的文件修改？'))) return
   invalidateRequests()
   emit('close')
 }
@@ -267,36 +277,39 @@ watch(() => [props.open, props.casePath, props.context, props.initialPath, props
   if (value[1] !== old?.[1] || value[2] !== old?.[2] || value[3] !== old?.[3]) {
     clearFile(); files.value = []; boundaryFields.value = []; boundaryFieldsError.value = ''
   }
-  void loadCatalog()
-}, { immediate: true, flush: 'sync' })
+  if (props.open) void loadCatalog()
+  else clearFile()
+}, { immediate: true })
 onBeforeUnmount(invalidateRequests)
 </script>
 
 <template>
-  <div v-if="open" class="fixed inset-0 z-[80] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-6" @mousedown.self="close">
-    <section class="w-[min(1100px,94vw)] h-[min(780px,90vh)] bg-white rounded-lg border border-slate-300 shadow-2xl flex flex-col overflow-hidden">
-      <header class="h-11 px-3 border-b border-slate-200 bg-gray-50 flex items-center gap-3 shrink-0">
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-xs font-semibold text-slate-900 shrink-0">{{ title }}</span>
-            <select v-if="files.length && !isBoundaryContext" :value="relativePath" :disabled="busy" @change="selectFile"
-                    class="min-w-0 max-w-[620px] flex-1 bg-white border border-slate-300 rounded px-2 py-1 text-[11px] font-mono text-slate-800">
-              <optgroup v-for="group in fileGroups" :key="group.name" :label="group.name">
-                <option v-for="file in group.items" :key="file.relative_path" :value="file.relative_path">
-                  {{ file.label }}{{ file.editable ? '' : ' · read-only' }}
-                </option>
-              </optgroup>
-            </select>
-          </div>
-          <div class="text-[9px] text-slate-500 font-mono truncate">{{ path || casePath }}</div>
-        </div>
-        <span v-if="dirty" class="text-[10px] text-amber-700">modified</span>
-        <button type="button" :disabled="busy" class="px-3 py-1 rounded border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100 disabled:opacity-50" @click="reload">reload</button>
-        <span v-if="relativePath && !editable" class="rounded border border-slate-300 bg-slate-100 px-2 py-1 text-[9px] uppercase tracking-wider text-slate-500">read-only</span>
-        <button type="button" :disabled="busy || !editable || !dirty || savedFileChanged" class="px-3 py-1 rounded bg-blue-600 text-white text-[11px] font-semibold hover:bg-blue-500 disabled:opacity-40" @click="save">{{ busy ? 'checking…' : 'validate & save' }}</button>
-        <button type="button" aria-label="Close source editor" title="Close source editor" class="w-7 h-7 rounded border border-slate-300 text-slate-600 hover:text-rose-700 hover:border-rose-400" @click="close">×</button>
-      </header>
-
+  <section v-if="open" class="source-pane" data-testid="settings-source" :aria-label="title"
+    @keydown.esc.stop="close">
+    <header>
+      <strong>{{ title }}</strong>
+      <span v-if="dirty" class="text-amber-700">{{ tr('modified', '未保存') }}</span>
+      <button type="button" :disabled="saving" :aria-label="tr('Close source editor','关闭文件编辑器')" @click="close">×</button>
+    </header>
+    <div class="source-tools">
+      <select v-if="files.length > 1 && !isBoundaryContext" :value="relativePath" :disabled="busy" @change="selectFile"
+        :aria-label="tr('Case file', '算例文件')">
+        <optgroup v-for="group in fileGroups" :key="group.name" :label="group.name">
+          <option v-for="file in group.items" :key="file.relative_path" :value="file.relative_path">
+            {{ file.label || file.relative_path }}{{ file.editable === false ? ' · '+tr('read-only','只读') : '' }}
+          </option>
+        </optgroup>
+      </select>
+      <code v-if="relativePath && (files.length < 2 || isBoundaryContext || files.find(file => file.relative_path === relativePath)?.label !== relativePath)" :title="path || casePath">{{ relativePath }}</code>
+      <span v-if="relativePath && !editable && !busy">{{ tr('read-only','只读') }}</span>
+      <button v-if="canOpenFile" type="button" data-testid="source-vscode" :title="relativePath" @click="openInEditor">
+        {{ uiText('mesh.openInEditor') }}
+      </button>
+      <button type="button" :disabled="busy || !relativePath" @click="reload">{{ tr('Reload','重新读取') }}</button>
+      <button v-if="editable" class="save-file" type="button" :disabled="busy || !dirty || savedFileChanged" @click="save">
+        {{ saving ? tr('checking…','校验中…') : tr('Validate & save','校验并保存') }}
+      </button>
+    </div>
       <div v-if="savedFileChanged" role="status" class="px-3 py-2 bg-amber-50 text-xs text-amber-800">
         {{ uiText('project.inputChanges_sourceStale') }}
       </div>
@@ -306,8 +319,8 @@ onBeforeUnmount(invalidateRequests)
         <div v-for="warning in warnings" :key="warning">⚠ {{ warning }}</div>
       </div>
 
-      <div class="flex flex-1 min-h-0 min-w-0">
-        <aside v-if="isBoundaryContext && fieldTreeOpen" class="w-52 shrink-0 min-h-0 overflow-y-auto border-r border-slate-200 bg-slate-100 px-2 py-2 max-[640px]:absolute max-[640px]:inset-y-11 max-[640px]:left-0 max-[640px]:z-10 max-[640px]:shadow-xl" data-testid="boundary-field-navigator">
+      <div class="source-body">
+        <aside v-if="isBoundaryContext && fieldTreeOpen" class="source-fields" data-testid="boundary-field-navigator">
           <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-1.5">
             <button type="button" class="min-w-0 truncate text-left text-[10px] font-semibold uppercase tracking-wider text-slate-700 hover:text-blue-700" :aria-expanded="fieldTreeOpen" @click="fieldTreeOpen = false">
               Fields
@@ -339,23 +352,41 @@ onBeforeUnmount(invalidateRequests)
           </div>
         </aside>
         <button v-if="isBoundaryContext && !fieldTreeOpen" type="button" aria-label="Show Boundary field navigator" title="Show Boundary field navigator"
-                class="w-7 shrink-0 border-r border-slate-200 bg-slate-50 text-[10px] text-slate-500 hover:bg-blue-50 hover:text-blue-700 [writing-mode:vertical-rl]" @click="fieldTreeOpen = true">
+                class="text-xs text-blue-700 text-left px-2" @click="fieldTreeOpen = true">
           Fields
         </button>
         <div class="flex min-w-0 flex-1 min-h-0">
-          <div v-if="!busy && !files.length" class="flex-1 min-h-0 bg-[#10151d] flex items-center justify-center px-8 text-center text-xs text-slate-400">
-            No related text files exist in this case yet. Apply this setup stage first, then reopen it here.
+          <div v-if="!busy && !files.length" class="p-3 text-xs text-slate-600">
+            {{ tr('No related files are available for this step.', '当前步骤还没有可查看的文件。') }}
           </div>
           <textarea v-else ref="textarea" v-model="content" :readonly="!editable || reading" spellcheck="false"
-                    class="flex-1 min-h-0 resize-none bg-[#10151d] text-slate-100 p-4 outline-none font-mono text-[12px] leading-5 tab-size-4"
+                    :aria-label="relativePath || title" wrap="soft"
+                    class="min-w-0 flex-1 resize-none p-2 font-mono text-xs leading-5"
                     @keydown.ctrl.s.prevent="save" @keydown.meta.s.prevent="save"
                     @click="updateCursor" @keyup="updateCursor" />
         </div>
       </div>
-      <footer class="h-7 px-3 bg-gray-50 border-t border-slate-200 flex items-center text-[10px] text-slate-500 font-mono shrink-0">
-        <span>{{ editable ? `${language} · syntax checked before save` : `${language} · generated/read-only source` }}</span>
-        <span class="ml-auto">Ln {{ cursor.line }}, Col {{ cursor.column }}</span>
-      </footer>
-    </section>
-  </div>
+    <footer>
+      <span>{{ language }}</span>
+      <span>Ln {{ cursor.line }}, Col {{ cursor.column }}</span>
+    </footer>
+  </section>
 </template>
+
+<style scoped>
+.source-pane { flex:1; min-height:0; display:flex; flex-direction:column; overflow:auto; font-size:12px; color:#263953; }
+header,.source-tools,footer { display:flex; align-items:center; gap:6px; padding:7px 10px; flex-wrap:wrap; flex:none; }
+header,footer { background:#f5f8fc; border-block:1px solid #e2e8f0; justify-content:space-between; }
+header strong { flex:1; min-width:0; overflow-wrap:anywhere; }
+button,select { padding:4px 7px; min-height:28px; border:1px solid #cbd5e1; background:white; border-radius:4px; }
+button:hover:not(:disabled) { color:#2457b6; border-color:#729ad9; }
+button:disabled { opacity:.53; }
+select,code { min-width:0; flex:1 0 100%; max-width:100%; }
+code { overflow-wrap:anywhere; color:#475569; }
+button.save-file:enabled { background:#285cbd; color:white; }
+.source-body { display:flex; flex-direction:column; flex:1; min-height:145px; border-top:1px solid #d9e1ec; }
+.source-fields { max-height:38%; overflow:auto; padding:6px 10px; background:#f3f6fa; }
+textarea { background:white; color:#172843; tab-size:4; overflow-wrap:anywhere; }
+textarea:read-only { background:#eef2f7; color:#40536d; }
+textarea:focus { outline:2px solid #7aa0e4; outline-offset:-2px; }
+</style>

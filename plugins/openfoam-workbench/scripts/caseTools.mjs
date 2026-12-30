@@ -11,6 +11,29 @@ const geometryFields = {
 }
 
 export function registerCaseTools(tool) {
+  const draftAddress = {
+    workspace_id: z.string().uuid(), browser_origin: z.string().url(), page_id: z.string().uuid(),
+  }
+  tool('workbench_read_project_draft', 'Read a temporary pre-Case brief from this exact browser annotation. Read again before each round. For longer work, send factual updates via workbench_report_project_progress. If pending_review, wait for user review. Never create a Case or run jobs from a brief.', draftAddress,
+    (args, client) => client.request('project-drafts/read', args))
+  tool('workbench_report_project_progress', 'Report a short factual milestone for an active pre-Case discussion after reading the current revision. Do not send private reasoning, invented percentages, estimates or secrets. This never stages or confirms a plan.', {
+    ...draftAddress, revision:z.string().uuid(), message:z.string().trim().min(1).max(160),
+    state:z.enum(['working','needs_input','blocked']).default('working'),
+  }, (args, client) => client.request('project-drafts/progress',args), false)
+  tool('workbench_stage_project_draft', 'Return one complete proposal to the exact page and revision for browser review. Use stable IDs. Section points are normalized [x,y] relative to a positive length parameter (m, cm or mm). direction_deg references degrees from +X. Unknowns belong in questions. Planning only, no Case creation, files or jobs.', {
+    ...draftAddress, revision: z.string().uuid(),
+    plan: z.object({
+      title:z.string(), dimension:z.enum(['2D','3D','unknown']),
+      parameters:z.array(z.object({id:z.string(), label:z.string(), value:z.number().nullable(), unit:z.string(),
+        group:z.enum(['geometry','flow','material','other'])}).strict()),
+      section:z.object({label:z.string(), length:z.string(), points:z.array(z.array(z.number()).length(2)),
+        speed:z.string().nullish(), direction_deg:z.string().nullish()}).strict().nullish(),
+      boundaries:z.array(z.object({id:z.string(), label:z.string(), detail:z.string()}).strict()),
+      targets:z.array(z.object({id:z.string(), label:z.string(), detail:z.string()}).strict()),
+      questions:z.array(z.string()), next_step:z.string(),
+    }).strict(),
+  }, (args, client) => client.request('project-drafts/stage', args), false)
+
   function inputTool(name, description, kind, fields) {
     tool(name, description, {
       ...mutationFields, ...fields, preview: z.boolean().default(true), preview_id: z.string().optional(),
@@ -63,7 +86,8 @@ export function registerCaseTools(tool) {
   tool('workbench_create_case', 'Create an independent Case and register engineering-plan/setup-review and spatial-overview/project-explanation document tasks. Read returned documentation and current Harness. No results or old identity copied. Source clone needs current revision. No overwrite; query request_id after a lost response.', {
     ...interactionFields,
     name: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/), request_id: requestId(),
-    preset: z.enum(['blank', 'clone-inputs', 'mesh-smoke', 'channel-teaching', 'backward-step-teaching', 'fm-cartons-tutorial', 'datacenter-cooling-tutorial', 'car-aero-tutorial', 'cht-two-layer-tutorial']).default('blank'),
+    preset: z.enum(['blank', 'clone-inputs', 'mesh-smoke', 'channel-teaching', 'backward-step-teaching', 'fm-cartons-tutorial', 'datacenter-cooling-tutorial', 'car-aero-tutorial', 'cht-two-layer-tutorial',
+    'urban-heatwave-campus', 'electronics-cooling-ventola', 'simple-rotor-tutorial']).default('blank'),
     teaching_variant: z.enum(['constant_uniform', 'ramp_uniform', 'ramp_parabolic']).optional(),
     source_case_id: z.string().optional(), source_revision: z.string().length(64).optional(),
   }, (args, client) => mutate(client, 'cases', args), false)
@@ -79,7 +103,14 @@ export function registerCaseTools(tool) {
     url.search = ''
     url.hash = ''
     url.searchParams.set('flow_plan', plan.case_path)
-    return { ...plan, browser_url: url.toString(), open_in: 'new_tab' }
+    const link = { ...plan, browser_url: url.toString(), open_in: 'new_tab' }
+    if (plan.capabilities?.guided_project) {
+      url.searchParams.delete('flow_plan')
+      url.searchParams.set('project_case', plan.case_path)
+      url.searchParams.set('plan', 'guided')
+      link.guided_url = url.toString()
+    }
+    return link
   })
   tool('workbench_stage_plan_change', 'Stage a review only. Keep the workspace_id and server_id from workbench_open_plan. Use text sections or a complete JSON string for design with stable IDs and catalog units. Include draft_revision if using a shared design. Stage external_flow as a separate JSON string. Only the user confirms in the browser. No input, mesh or solver changes.', {
     case_id: z.string(), expected_revision: revision(), request_id: requestId(),

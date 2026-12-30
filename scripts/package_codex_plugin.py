@@ -10,7 +10,7 @@ import zipfile
 
 DELIVERY_DOCS = (
     'LICENSE', 'THIRD_PARTY_NOTICES.md', 'harness/common/backward_step_COPYING',
-    'TUTORIAL.md', 'docs/START_ZH.md', 'docs/SUPPORT.md', 'docs/showcase/README.md',
+    'TUTORIAL.md', 'docs/PROJECT_FIRST.md', 'docs/engineering/PROJECT_TRIAL_HOST.md', 'docs/START_ZH.md', 'docs/SUPPORT.md', 'docs/showcase/README.md',
     'docs/engineering/PREVIEW_VERIFICATION.md',
     'docs/engineering/TUTORIAL_REVIEW_0122.md',
     'docs/engineering/GROUP_HELP_20261113.md',

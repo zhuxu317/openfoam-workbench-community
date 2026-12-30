@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "tutorial_id": "simple-rotor-tutorial",
+  "files": {
+    ".prepfoam/project.json": "e46cab3f713444433d9d318bf8aee9cf45f2b61a875fc072b91526706a581092",
+    ".prepfoam_configuration.json": "a4557ee853f86c45864092beeb80fbba4f1cc7d8f4df8b0d768d23530176d7a6",
+    "0/U": "9ca4d8d029002cc5a259d3f8439853f4e8ed844a6d98aadf601b092d0a538c6f",
+    "0/p": "7c3cf4043573df74fde5e85cfd3390dd3af0d5b87c788f04067b40f2e5c9d4cf",
+    "README.md": "4e92395c56e3e046714a2d5bcb98f5f209fd67888d9ed62ed4fc2708e461a1ba",
+    "constant/dynamicMeshDict": "63e438c0faa4efc190b6a10be4eb096ea6f3cd51816b2fba175c1dcb06ab6dc9",
+    "constant/transportProperties": "23ed0e0e7512cced80404ea7e0cf1dac3f44f3ae16225aed0e7f8d261109b444",
+    "constant/turbulenceProperties": "e9851724678491c7618adda5757d313afdcd9f3af09ee8261696d3aba76a4269",
+    "system/blockMeshDict": "24781a0e4d46a932943c9f09ad18bd5c9b6dd64707756663c9d7a13bd827da24",
+    "system/controlDict": "6e46a15eeb7ae18bf278da70760eb105377341d24fdfcdc11343759620b72957",
+    "system/fvSchemes": "fe6d4898789223f076613103d2d4aa5c169ace5fd1cf7ff07d42b3267f305126",
+    "system/fvSolution": "79cebf4e2e86fe307f25eb7d015d47fb484b1f4a6bbc375ccff6eb0f124d2d02"
+  }
+}

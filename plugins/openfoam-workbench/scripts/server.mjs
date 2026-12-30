@@ -44,6 +44,15 @@ function buildServer(profiles) {
           throw new BridgeError('workspace_id_required', 'Provide the workspace ID from the reference with its server or browser origin.', 422)
         return handler(payload, await profiles.current())
       }
+      if (['workbench_read_project_draft', 'workbench_stage_project_draft', 'workbench_report_project_progress'].includes(name)) {
+        const servers = (await profiles.list()).servers
+        const target = browser_origin.replace(/^http:\/\/localhost:/, 'http://127.0.0.1:')
+        const matches = servers.filter(s => (s.browser_url === target || s.loopback_url === target) && (!server_id || s.id === server_id))
+        if (matches.length !== 1) throw new BridgeError('draft_target_missing', 'Use the exact connected Workbench tab or exchange JSON manually.', 409)
+        const route = await profiles.resolve({ workspace_id, server_id: matches[0].id })
+        const response = await handler({ ...payload, workspace_id }, route.client)
+        return { ...response, workspace_id, server_id: route.id }
+      }
       const route = await profiles.resolve({ workspace_id, server_id, browser_origin })
       const response = await handler(payload, route.client)
       return { ...response, workspace_id: route.workspace, server_id: route.id }

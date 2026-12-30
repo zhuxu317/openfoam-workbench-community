@@ -1,4 +1,5 @@
 <script setup>
+import SettingsPage from './SettingsPage.vue'
 import MetricEditor from './MetricEditor.vue'
 import SavedGoals from './SavedGoals.vue'
 import { Download, RefreshCw, Sparkles } from '@lucide/vue'
@@ -34,7 +35,7 @@ function openProperties(tab){
     evidenceSequence++
     if(!source.value || !sourcePaths(source.value).length)sourceId.value=data.value?.sources.find(s=>sourcePaths(s).length)?.id || sourceId.value
   }
-  if(!detailsDialog.value?.open)detailsDialog.value?.showModal()
+  if(!detailsDialog.value?.open)detailsDialog.value?.show()
 }
 const objectsRequested=ref(false)
 const objectMode=computed(()=>objectsRequested.value || ['locations','quantities'].includes(section.value))
@@ -470,7 +471,7 @@ defineExpose({syncScenePlan,openProperties,setLocationVisible})
   </template>
   </div>
   </component>
-  <dialog ref="detailsDialog" @close="detailsOpen=!!detailsDialog?.open" class="result-properties-dialog" :aria-label="title+' · '+uiText('results.properties')">
+  <SettingsPage ref="detailsDialog" @close="detailsOpen=!!detailsDialog?.open" class="result-properties-dialog" :aria-label="title+' · '+uiText('results.properties')">
     <div class="result-toolbar"><strong>{{title}} · {{ uiText('results.properties') }}</strong><button type="button" @click="detailsDialog.close()">{{ uiText('common.close') }}</button></div>
     <p v-if="error" class="result-error" role="alert">{{error}}</p>
     <p v-if="busy" role="status">{{ uiText('results.reading') }}</p>
@@ -495,7 +496,7 @@ defineExpose({syncScenePlan,openProperties,setLocationVisible})
     <template v-else-if="detailsPage==='sources'"><pre v-if="evidence" class="result-evidence">{{ evidence.path + '\n' + evidence.text }}</pre><p v-else>{{ uiText('results.inspectHelp') }}</p><details open class="result-details"><summary>{{ uiText('results.sources') }}</summary><button v-for="path in sourcePaths(source)" :key="path" type="button" class="result-item" @click="inspect(path)">{{path}}</button></details></template>
       </div>
     </template>
-  </dialog>
+  </SettingsPage>
 </section>
 </template>
 <style scoped>

@@ -1,6 +1,6 @@
 {
   "name": "openfoam-workbench",
-  "version": "0.12.7",
+  "version": "0.12.8",
   "description": "Bring exact OpenFOAM Workbench references into a Codex conversation to inspect or update the selected Case.",
   "author": {
     "name": "OpenFOAM Workbench contributors"

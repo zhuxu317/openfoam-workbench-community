@@ -1,9 +1,11 @@
 """Read bounded native evidence, existing studies and explicitly shared Plan drafts."""
 from __future__ import annotations
 
+import hashlib
 import math
 import re
 from typing import Annotated
+from urllib.parse import quote
 
 from fastapi import HTTPException
 from pydantic import Field
@@ -11,7 +13,7 @@ from pydantic import Field
 from core import case_access
 from core.case_documents import document_revision, read_bytes, write_bytes
 from core.case_fields import _dictionary_snapshot, literal_dictionary
-from core.case_paths import safe_case_file
+from core.case_paths import DEFAULT_CASES_ROOT, safe_case_file
 from core.plan_design import CATALOG, Design, Strict, check_value
 from core.simulation_plan import read_plan
 from core.tutorial_projects import read_project
@@ -31,6 +33,16 @@ class ShareRequest(SharedDraft):
     expected_revision: Revision
 
 
+class SketchRequest(Strict):
+    case_path: str
+    case_revision: Revision
+    annotation_document: dict
+    view_source: str = Field('unknown', pattern=r'^(unknown|geometry|heat_source|field|diagram|blocks|image|blank)$')
+    user_intent: str = Field('', max_length=8000)
+    image_data_url: str = Field(max_length=12_000_000)
+    original_image_data_url: str = Field(max_length=12_000_000)
+
+
 def shared(case, plan_revision, case_revision):
     data = read_bytes(case, SHARED)
     active = None
@@ -45,12 +57,14 @@ def shared(case, plan_revision, case_revision):
 
 
 def share(case, request):
+    from core.geometry_annotations import check_plan_sketch
     with case_access.case_lock(case):
         case_access.check_revision(case, request.case_revision)
         saved = read_plan(case)
         if saved['status'] == 'invalid' or saved['revision'] != request.plan_revision:
             raise HTTPException(409, 'Plan changed. Keep this draft and review the current Plan.')
         data = SharedDraft(**request.model_dump(include=set(SharedDraft.model_fields)))
+        check_plan_sketch(case, data.design)
         write_bytes(case, SHARED, data.model_dump_json().encode(), request.expected_revision)
         return shared(case, saved['revision'], request.case_revision)
 
@@ -369,6 +383,9 @@ def evidence(case):
                 channel_config = _configured_channel(config)
                 if channel_config:
                     model = 'channel'
+                    from core.channel_teaching import matches_plan
+                    if not template and matches_plan(config):
+                        template = 'channel-teaching'
     facts, regional_patches = _tutorial_evidence(case, model, cad_revision, read, u, p, step_height)
     for key, value, selector in channel_config:
         facts.append({'field': key, 'value': value, 'source': '.prepfoam_configuration.json',
@@ -395,13 +412,73 @@ def studies(case):
     return {'available': True, 'items': result}
 
 
+def _heater_bounds(case):
+    from core.blockmesh_import import parse_blockmesh_text
+    from core.tutorial_projects import TUTORIAL_ROOT, format_generated_foam
+
+    # Match both installed and compact forms, never infer patch ownership from an STL.
+    try:
+        raw = (TUTORIAL_ROOT / 'electronics-cooling-ventola/case/system/blockMeshDict').read_bytes()
+        if hashlib.sha256(raw).hexdigest() != '9e6dc9cfe750a122ded590c866b7cb186da2cece02d62ebb4d4ec22953ac3110':
+            return
+        text = raw.decode()
+        source = safe_case_file(case, 'system/blockMeshDict')
+        if source.stat().st_size > 120000 or source.read_bytes() not in (raw, format_generated_foam(text).encode()):
+            return
+    except (OSError, HTTPException):
+        return
+    summary = parse_blockmesh_text(text)
+    def footprint(name):
+        patch = next(p for p in summary['patches'] if p['name'] == name)
+        pts = [summary['vertices'][i] for face in patch['source_faces'] for i in face]
+        return {'min': list(map(min, zip(*pts))), 'max': list(map(max, zip(*pts))),
+                'source': 'system/blockMeshDict', 'name': name, 'faces': len(patch['source_faces'])}
+
+    return {**footprint('heat_source'), 'ports': [footprint('inlet'), footprint('outlet')]}
+
+
+def _ventola_surface(case):
+    name = 'constant/triSurface/VentolaHeatSink.stl'
+    if case.parent == DEFAULT_CASES_ROOT:
+        try:
+            stl = safe_case_file(case, name)
+            if stl.is_file() and stl.stat().st_size == 2067884 and hashlib.sha256(stl.read_bytes()).hexdigest() == (
+                    '27dd2c5bcf2833e8907034428c73805932da7aaf23e3431e7dcd6c18c9fc3c56'):
+                return '/api/results/static/' + quote(case.name, safe='') + '/' + name
+        except (OSError, HTTPException):
+            return None
+
+
 def context(case, change_id=''):
     from core.simulation_plan_changes import observe
     with case_access.case_lock(case):
         saved = read_plan(case)
         revision = case_access.revision(case)
+        observed = evidence(case)
+        if observed['initial']['model'] == 'backward_step':
+            config = _saved_configuration(case)
+            if config and config.editor_origin == 'backward_step_v1' and config.backward_step:
+                observed['step_cells'] = list(config.backward_step.cells)
+        if observed['template'] == 'car-aero-tutorial':
+            from core.plan_cad import program
+            observed['car_preview'] = bool(program())
+        if observed['template'] == 'electronics-cooling-ventola':
+            if not observed.get('cad_revision'):
+                observed['ventola_surface_url'] = _ventola_surface(case)
+                if observed['ventola_surface_url']:
+                    heater = _heater_bounds(case)
+                    if heater:
+                        from core.ventola_mesh import locate_planes
+                        observed['ventola_planes'] = locate_planes(case, heater)
+                    observed['ventola_heater'] = heater
+            pressure, issues = literal_dictionary(case, '0/air/p_rgh')
+            key = ('boundaryField','outlet')
+            if not issues and pressure.get((*key, 'type')) == 'fixedValue':
+                observed['outlet_pressure'] = pressure.get((*key, 'value'), '')
+            observed['guided_goals'] = ['aluminium · max(T)', 'aluminium/heat_source · max(T)']
         return {'case_path': str(case), 'case_revision': revision, 'plan': saved,
-                'catalog': CATALOG, 'observed': evidence(case), 'studies': studies(case),
+                'catalog': CATALOG, 'observed': observed, 'studies': studies(case),
                 'shared': shared(case, saved['revision'], revision), 'review': observe(case, change_id),
                 'capabilities': {'proposal_sections': ['design', 'external_flow'], 'save': 'review_in_browser',
+                                 'guided_project': True,
                                  'native_write': False, 'execution': False, 'verified_results': False}}

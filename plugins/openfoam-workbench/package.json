@@ -1,6 +1,6 @@
 {
   "name": "openfoam-workbench-codex-plugin",
-  "version": "0.12.7",
+  "version": "0.12.8",
   "license": "MIT",
   "private": true,
   "type": "module",

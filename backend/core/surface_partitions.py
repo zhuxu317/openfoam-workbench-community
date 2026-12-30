@@ -42,7 +42,13 @@ def source(case: Path, body_name: str) -> tuple[dict, Path]:
         raise ValueError("Display-only or disabled geometry cannot become a CFD patch")
     if module.get("faces"):
         raise ValueError("This Body has native CAD Faces; use CAD Face patch assignment instead")
-    path = inside(case, module.get("stl_path") or f".prepfoam/geometry/{body_name}.stl")
+    declared = module.get("stl_path")
+    path = inside(case, declared or f".prepfoam/geometry/{body_name}.stl")
+    # Some templates only record the viewer URL. Never interpret arbitrary URLs as paths.
+    native = f"constant/triSurface/{body_name}.stl"
+    if (not declared and not path.exists() and re.fullmatch(NAME, body_name)
+            and module.get("stl_url") == f"/results/static/{case.name}/{native}"):
+        path = inside(case, native)
     if path.suffix.lower() != ".stl" or not path.is_file() or path.stat().st_size > 150_000_000:
         raise ValueError("A local STL smaller than 150 MB is required")
     return module, path

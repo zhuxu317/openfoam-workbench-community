@@ -805,7 +805,7 @@ const showMonitorSnapshots = computed(() => optionalMonitorNodes.snapshots || Bo
           :aria-current="selected === 'external_flow' ? 'page' : undefined" :class="selected === 'external_flow' && 'bg-blue-50'"
           data-tree-menu @contextmenu="openSettingsMenu($event,'geometry','external_flow',tr('External flow','外部流场'),{suggestion:false})"
           @click="pick('external_flow')"><WorkspaceIcon name="external_flow" />{{ tr('External flow','外部流场') }} {{ flow?.dirty ? '•' : '' }}</button>
-        <button type="button" class="w-full pl-7 pr-2 py-1 text-left text-xs text-blue-700 hover:bg-blue-50" data-testid="geometry-authoring"
+        <button type="button" class="w-full pl-7 pr-2 py-1 text-left text-xs text-blue-700 hover:bg-blue-50" data-testid="geometry-authoring" :aria-current="selected==='geometry_authoring' ? 'page' : undefined"
           data-tree-menu @contextmenu="openSettingsMenu($event,'geometry','geometry_authoring',authoringLabel,{suggestion:false,file:geometryEditing.pending?undefined:geometryEditing.request?.initialPath})"
           @click="openGeometryAuthoring()"><WorkspaceIcon name="geometry" />{{ authoringLabel }}
         </button>

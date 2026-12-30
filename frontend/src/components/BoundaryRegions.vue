@@ -1,11 +1,14 @@
 <script setup>
+import SettingsPage from './SettingsPage.vue'
 import SectionHelp from './SectionHelp.vue'
 import {computed,ref,watch,onBeforeUnmount,markRaw} from 'vue'
 import axios from 'axios'
 import {uiText as t} from '../i18n/index.js'
 import {boundaryRegionColors as palette} from '../lib/boundaryRegionColors.js'
 import BoundaryRegionViewport from './BoundaryRegionViewport.vue'
-const props=defineProps({casePath:String,bodies:Array,initialBody:String})
+const props=defineProps({casePath:String,bodies:Array,initialBody:String,previewTarget:Object})
+const page=ref(null)
+defineExpose({show:()=>page.value?.show(), active:computed(()=>page.value?.current)})
 const emit=defineEmits(['close','saved'])
 const initial=props.bodies.find(b=>b.name===props.initialBody||b.body_id===props.initialBody)
 const body=ref(initial?.name||props.bodies[0]?.name||'')
@@ -117,13 +120,17 @@ async function run(apply=false){
 }
 </script>
 <template>
- <Teleport to="body"><div class="region-backdrop" role="dialog" aria-modal="true" :aria-label="t('geometry.boundaryRegions_title')">
- <section class="region-editor">
+ <SettingsPage ref="page" auto-show panel-role="dialog" class="boundary-editor"
+   :aria-label="t('geometry.boundaryRegions_title')" :resume-label="t('geometry.boundaryRegions_title')"
+   @close="emit('close')">
+ <section class="region-editor" :class="{'region-controls':previewTarget}" @keydown.esc.stop.prevent="!busy && emit('close')">
   <header><div><div class="flex items-center gap-1"><h2>{{t('geometry.boundaryRegions_title')}}</h2><SectionHelp :label="t('geometry.boundaryRegions_title')" :summary="t('geometry.boundaryRegions_subtitle')" :details="[t('geometry.boundaryRegions_precision')]" /></div></div><button type="button" :disabled="busy" @click="emit('close')">{{t('common.close')}}</button></header>
   <div class="region-layout">
-   <div class="region-visual"><div class="region-tools"><button v-for="key in ['orbit','plane','box','add','remove']" :key="key" :disabled="draftDisabled" :aria-pressed="mode===key" @click="mode=key">{{t('geometry.boundaryRegions_'+key)}}</button><label><input v-model="isolated" :disabled="draftDisabled" type="checkbox" />{{t('geometry.boundaryRegions_isolate')}}</label></div>
+   <Teleport :to="previewTarget || 'body'" :disabled="!previewTarget">
+   <div v-show="!previewTarget || page?.current" class="region-visual" :class="{'region-editor region-preview':previewTarget}"><div class="region-tools"><button v-for="key in ['orbit','plane','box','add','remove']" :key="key" :disabled="draftDisabled" :aria-pressed="mode===key" @click="mode=key">{{t('geometry.boundaryRegions_'+key)}}</button><label><input v-model="isolated" :disabled="draftDisabled" type="checkbox" />{{t('geometry.boundaryRegions_isolate')}}</label></div>
    <BoundaryRegionViewport v-if="context" :triangles="context.triangles" :regions="visualRegions" :selection="selection" :mode="mode" :disabled="interactionDisabled" @selecting="selectionBusy=$event" :focused="focused" :isolated="isolated" @pick="selectSurface" @box="boxSelect" />
    </div>
+   </Teleport>
    <aside>
     <label>{{t('geometry.boundaryRegions_body')}}<select v-model="body" :disabled="requestDisabled"><option v-for="b in bodies" :key="b.name" :value="b.name">{{b.display_name||b.name}}</option></select></label>
     <p v-if="context?.stale||context?.legacy" role="alert">{{t('geometry.boundaryRegions_stale')}}</p>
@@ -150,8 +157,19 @@ async function run(apply=false){
    </aside>
   </div>
   <footer><span>{{t('geometry.boundaryRegions_fields')}}</span><button type="button" :disabled="draftDisabled" @click="run(false)">{{t('geometry.boundaryRegions_preview')}}</button><button type="button" :disabled="busy||selectionBusy||(!preview&&!pendingApply)||preview?.pending_intent" @click="run(true)">{{t('geometry.boundaryRegions_'+(saveOutcome?'checkSave':'apply'))}}</button><button type="button" :disabled="busy" @click="emit('close')">{{t('common.cancel')}}</button></footer>
- </section></div></Teleport>
+ </section></SettingsPage>
 </template>
 <style scoped>
-.region-backdrop{position:fixed;inset:0;z-index:100;background:#15233888;display:grid;place-items:center;padding:16px}.region-editor{width:min(1200px,100%);height:min(850px,96dvh);background:white;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;font-size:var(--wb-text-body,13px);color:#243247}.region-editor header,.region-editor footer{display:flex;gap:12px;align-items:center;padding:12px 16px;flex-wrap:wrap;background:#f4f7fa}.region-editor header>div,.region-editor footer>span{flex:1}.region-editor h2{font-size:18px;font-weight:600}.region-editor h3{font-weight:600;margin-top:14px}.region-editor header p,.region-note,.region-editor small{font-size:12px;color:#54657b}.region-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;flex:1;min-height:0}.region-visual{display:flex;flex-direction:column;min-height:0;min-width:0}.region-tools{display:flex;gap:6px;flex-wrap:wrap;padding:10px}.region-tools button[aria-pressed=true]{background:#dbeafe;border-color:#2563eb}.region-note{padding:10px;background:#fff8e5}.region-editor aside{padding:12px;overflow:auto;border-left:1px solid #dce3eb}.region-editor label{display:flex;gap:5px;flex-direction:column;margin:9px 0}.region-tools label{flex-direction:row;margin:0}.region-editor input,.region-editor select{min-width:0;border:1px solid #c1cede;border-radius:4px;padding:6px;background:white}.region-editor button{border:1px solid #c1cede;border-radius:4px;padding:6px 9px;background:white}.region-editor button:disabled{opacity:.45}.region-editor article{border-left:4px solid #5288bd;padding:6px;margin:6px 0;display:flex;gap:5px;flex-wrap:wrap}.region-editor article.focused{background:#e8f1fe}.region-editor article input{width:100%}.region-error{background:#fff1ef;color:#9d2525;padding:10px;overflow-wrap:anywhere}.region-summary{padding:8px;background:#eef7f3;overflow-wrap:anywhere}.region-summary p{margin:8px 0}@media(max-width:700px){.region-layout{display:flex;flex-direction:column;overflow:auto}.region-visual{height:380px;flex:none}.region-editor aside{overflow:visible;border-left:0}.region-editor footer>span{flex-basis:100%;font-size:12px}.region-backdrop{padding:4px}}
+.region-editor{width:min(1200px,100%);height:min(850px,96dvh);background:white;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;font-size:var(--wb-text-body,13px);color:#243247}.region-editor header,.region-editor footer{display:flex;gap:12px;align-items:center;padding:12px 16px;flex-wrap:wrap;background:#f4f7fa}.region-editor header>div,.region-editor footer>span{flex:1}.region-editor h2{font-size:18px;font-weight:600}.region-editor h3{font-weight:600;margin-top:14px}.region-editor header p,.region-note,.region-editor small{font-size:12px;color:#54657b}.region-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;flex:1;min-height:0}.region-visual{display:flex;flex-direction:column;min-height:0;min-width:0}.region-tools{display:flex;gap:6px;flex-wrap:wrap;padding:10px}.region-tools button[aria-pressed=true]{background:#dbeafe;border-color:#2563eb}.region-note{padding:10px;background:#fff8e5}.region-editor aside{padding:12px;overflow:auto;border-left:1px solid #dce3eb}.region-editor label{display:flex;gap:5px;flex-direction:column;margin:9px 0}.region-tools label{flex-direction:row;margin:0}.region-editor input,.region-editor select{min-width:0;border:1px solid #c1cede;border-radius:4px;padding:6px;background:white}.region-editor button{border:1px solid #c1cede;border-radius:4px;padding:6px 9px;background:white}.region-editor button:disabled{opacity:.45}.region-editor article{border-left:4px solid #5288bd;padding:6px;margin:6px 0;display:flex;gap:5px;flex-wrap:wrap}.region-editor article.focused{background:#e8f1fe}.region-editor article input{width:100%}.region-error{background:#fff1ef;color:#9d2525;padding:10px;overflow-wrap:anywhere}.region-summary{padding:8px;background:#eef7f3;overflow-wrap:anywhere}.region-summary p{margin:8px 0}@media(max-width:700px){.region-layout{display:flex;flex-direction:column;overflow:auto}.region-visual{height:380px;flex:none}.region-editor aside{overflow:visible;border-left:0}.region-editor footer>span{flex-basis:100%;font-size:12px}.region-backdrop{padding:4px}}
+ .region-editor.region-preview{pointer-events:auto;width:100%;height:100%;border-radius:0}
+.region-controls{width:100%;height:100%;border-radius:0}
+.region-controls .region-layout{display:flex;overflow:auto}
+.region-controls aside{flex:1;min-width:0;padding:8px;border:0}
+.region-controls :is(header,footer){gap:6px;padding:6px}
+.region-controls footer>span{flex-basis:100%;font-size:12px}
+</style>
+<style>
+dialog.boundary-editor{width:min(1200px,96vw);max-height:96dvh;margin:auto;padding:0}
+dialog.boundary-editor::backdrop{background:#15233888}
+.settings-pages > section.settings-page.boundary-editor:not([hidden]){padding:0}
 </style>

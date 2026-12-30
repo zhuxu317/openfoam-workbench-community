@@ -1,6 +1,7 @@
 <script setup>
 import { formatCount, uiText } from '../i18n/index.js'
 import { computed } from 'vue'
+import SettingsPage from './SettingsPage.vue'
 import { Check, CircleHelp, Layers3, Sparkles, X } from '@lucide/vue'
 import { SOLVER_MODEL_OPTIONS } from '../utils/solverPhysicsWizard.js'
 import { solverReviewDecision, useSolverReview } from '../lib/solverReview.js'
@@ -59,9 +60,9 @@ function refreshCapabilityStatus() {
 </script>
 
 <template>
-        <Teleport to="body">
-          <div v-if="open" data-testid="solver-physics-wizard" class="fixed inset-0 z-[140] flex items-center justify-center bg-slate-950/45 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="solver-physical-decision-title" @click.self="cancelSolverWizard">
-            <section class="flex max-h-[calc(100vh-1.5rem)] w-[min(1120px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-lg border border-slate-300 bg-white shadow-2xl sm:max-h-[calc(100vh-3rem)]" @click.stop>
+  <SettingsPage v-if="open" auto-show panel-role="dialog" data-testid="solver-physics-wizard" class="solver-decision"
+    aria-labelledby="solver-physical-decision-title" @close="open && cancelSolverWizard()">
+    <section class="flex h-full min-h-0 flex-col overflow-hidden bg-white">
           <header class="flex shrink-0 items-start gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4">
             <Layers3 :size="15" class="mt-0.5 shrink-0 text-slate-600" aria-hidden="true" />
             <div class="min-w-0 flex-1">
@@ -295,7 +296,11 @@ function refreshCapabilityStatus() {
               <button type="button" data-testid="apply-solver-context" :disabled="!canApply" class="rounded border border-slate-300 px-3 py-1.5 text-[10px] font-semibold text-slate-700 disabled:opacity-50" :title="reviewAccepted ? 'Adopt the reviewed context into the workflow draft; saving and native preparation stay separate' : 'Manual context adoption; no Codex review is claimed'" @click="applySolverWizard">{{ reviewAccepted ? 'Apply reviewed context' : 'Apply context' }}</button>
               <button type="button" data-testid="request-solver-review" :disabled="reviewBusy || !reviewSaved?.case_id || !prepareReview" class="rounded bg-blue-600 px-3 py-1.5 text-[10px] font-semibold text-white disabled:opacity-50" @click="review.request($event.currentTarget)">Review in Codex</button>
             </footer>
-            </section>
-          </div>
-        </Teleport>
+    </section>
+  </SettingsPage>
 </template>
+<style>
+dialog.solver-decision { width:min(1120px,96vw); height:min(810px,94vh); margin:auto; border-radius:8px; padding:0; }
+dialog.solver-decision::backdrop { background:#0f172a73; }
+.settings-pages > section.settings-page.solver-decision:not([hidden]) { padding:0; }
+</style>

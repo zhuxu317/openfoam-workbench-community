@@ -1,4 +1,5 @@
 <script setup>
+import SettingsPage from './SettingsPage.vue'
 import { computed, ref, watch } from 'vue'
 import { BookOpen, Download, FileText, LocateFixed, Sparkles, X } from '@lucide/vue'
 import { uiText } from '../i18n/index.js'
@@ -43,7 +44,7 @@ function request(action, event) {
 
 function showDocument(kind) {
   documentKind.value = kind
-  dialog.value?.showModal()
+  dialog.value?.show()
 }
 
 function inspect(row) {
@@ -102,7 +103,7 @@ function downloadDocument() {
       <summary>{{ t('Advanced') }}</summary>
       <div class="guided-advanced-content"><slot /></div>
     </details>
-    <dialog ref="dialog" :aria-label="documentTitle" class="guided-document" data-testid="guided-document">
+    <SettingsPage ref="dialog" :aria-label="documentTitle" class="guided-document" data-testid="guided-document">
       <header>
         <div><h2>{{ documentTitle }}</h2><p v-if="caption">{{ caption }}</p></div>
         <button type="button" autofocus :aria-label="uiText('common.close')" @click="dialog.close()">
@@ -126,7 +127,7 @@ function downloadDocument() {
           <Download :size="14" aria-hidden="true" />{{ t('Download') }}
         </button>
       </footer>
-    </dialog>
+    </SettingsPage>
   </section>
 </template>
 

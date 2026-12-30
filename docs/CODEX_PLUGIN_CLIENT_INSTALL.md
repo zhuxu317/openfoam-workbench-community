@@ -1,6 +1,6 @@
 # Codex 客户端插件更新（Windows / macOS）
 
-当前客户端基线为 **0.12.7**。源码、服务端和客户端插件需要分别更新。
+当前客户端基线为 **0.12.8**。源码、服务端和客户端插件需要分别更新。
 已打开的聊天可能沿用旧版 MCP 进程。安装后可在新聊天中核对版本，
 必要时保存工作并重启 Codex。
 
@@ -17,15 +17,15 @@
 
 ## 使用已构建的跨平台包
 
-Windows 与 macOS 共用 `openfoam-workbench-plugin-0.12.7-preview.zip`，客户端只需
+Windows 与 macOS 共用 `openfoam-workbench-plugin-0.12.8-preview.zip`，客户端只需
 Node >=20 和支持本地插件的 Codex。通过 SSH 访问远程服务时需要 OpenSSH。
 Mac 可以连接已启动的本机 Workbench。计算能力取决于实际绑定的运行环境。
-[下载插件](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.7-preview/openfoam-workbench-plugin-0.12.7-preview.zip)，用[校验清单](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.7-preview/SHA256SUMS)核对 SHA-256。解压后将包含 `.agents` 的 `openfoam-workbench-plugin` 目录改名为 `openfoam-workbench-plugin-0.12.7`，放入主目录下的 `OpenFOAM` 文件夹，保留旧安装。
+[下载插件](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.8-preview/openfoam-workbench-plugin-0.12.8-preview.zip)，用[校验清单](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.8-preview/SHA256SUMS)核对 SHA-256。解压后将包含 `.agents` 的 `openfoam-workbench-plugin` 目录改名为 `openfoam-workbench-plugin-0.12.8`，放入主目录下的 `OpenFOAM` 文件夹，保留旧安装。
 
 Windows（将路径替换为实际新解压目录）：
 
 ```powershell
-$market = Join-Path $HOME 'OpenFOAM\openfoam-workbench-plugin-0.12.7'
+$market = Join-Path $HOME 'OpenFOAM\openfoam-workbench-plugin-0.12.8'
 codex plugin marketplace list
 codex plugin marketplace add $market
 codex plugin add openfoam-workbench@openfoam-workbench-preview --json
@@ -35,7 +35,7 @@ codex plugin list --json
 macOS：
 
 ```sh
-market="$HOME/OpenFOAM/openfoam-workbench-plugin-0.12.7"
+market="$HOME/OpenFOAM/openfoam-workbench-plugin-0.12.8"
 codex plugin marketplace list
 codex plugin marketplace add "$market"
 codex plugin add openfoam-workbench@openfoam-workbench-preview --json
@@ -70,9 +70,9 @@ Windows 使用本机绝对路径。打包器校验各 manifest 版本一致，�
 
 ## 验收
 
-1. `codex plugin list --json` 中该插件必须是 0.12.7 且 enabled，来源必须是新目录。
+1. `codex plugin list --json` 中该插件必须是 0.12.8 且 enabled，来源必须是新目录。
 2. 核对安装缓存中的 manifest、MCP bundle、Skill 与交付目录哈希一致。
-3. 在新进程或新聊天中检查 MCP initialize 返回 0.12.7，确认目录包括
+3. 在新进程或新聊天中检查 MCP initialize 返回 0.12.8，确认目录包括
    `workbench_launch`、`workbench_read_reference`、`workbench_sampling_questions` 和
    `workbench_read_geometry_annotation`。
 4. 使用 `workbench_servers` 查看默认连接。用 `workbench_check_server` 检查指定配置，

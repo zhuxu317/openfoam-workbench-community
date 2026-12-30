@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import math
 
+from openfoam_dict import format_generated_foam
+
 PROFILE = 'chtMultiRegionSimpleFoam-v2306'
 ADAPTER = 'cht-two-layer-v1'
 
@@ -94,7 +96,7 @@ def files(config):
             for name in ('p', 'p_rgh'):
                 result[f'0/{region}/{name}'] = header(name, 'volScalarField') + 'dimensions [1 -1 -2 0 0 0 0]; internalField uniform 100000; boundaryField { ".*" { type zeroGradient; } }\n'
             result[f'0/{region}/alphat'] = header('alphat', 'volScalarField') + 'dimensions [1 -1 -1 0 0 0 0]; internalField uniform 0; boundaryField { ".*" { type calculated; value uniform 0; } }\n'
-    return result
+    return {name: format_generated_foam(text) for name, text in result.items()}
 
 
 def example_configuration():

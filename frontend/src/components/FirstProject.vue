@@ -1,10 +1,10 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { ArrowUpRight, BookOpen, FolderOpen } from '@lucide/vue'
+import { ArrowUpRight, BookOpen, FolderOpen, ClipboardList } from '@lucide/vue'
 import { locale, uiText } from '../i18n/index.js'
 import { isVsCodeMode } from '../lib/apiTransport'
 
-defineEmits(['templates', 'load'])
+defineEmits(['templates', 'load', 'plan'])
 const speed = ref(0.02)
 const flow = computed(() => (speed.value * 0.04 * 0.01 * 60000).toFixed(2))
 </script>
@@ -13,7 +13,10 @@ const flow = computed(() => (speed.value * 0.04 * 0.01 * 60000).toFixed(2))
   <div class="first-project">
     <h2>{{ uiText('project.start') }}</h2>
     <div class="choices">
-      <button type="button" class="create" @click="$emit('templates')">
+      <button type="button" class="create" data-testid="start-project-plan" @click="$emit('plan')">
+        <ClipboardList :size="16" />{{ locale === 'zh-CN' ? '新建仿真方案' : 'Start a plan' }}
+      </button>
+      <button type="button" @click="$emit('templates')">
         <BookOpen :size="16" />{{ uiText('project.chooseTemplate') }}
       </button>
       <button type="button" @click="$emit('load')">

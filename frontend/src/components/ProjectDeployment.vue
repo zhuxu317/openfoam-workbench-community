@@ -7,7 +7,7 @@ import { setupText as tr } from '../utils/guidedSetup'
 import { uiText } from '../i18n/index.js'
 import { mergeBrowserServers, parseBrowserServers, readBrowserServers } from '../lib/serverDirectory.js'
 import { normalizeDeploymentBrowserUrl, useProjectDeployment } from '../lib/projectDeployment.js'
-import { editorWorkspaceUrl, probeEditorPage, resolveCaseEditor } from '../lib/editorWorkspace.js'
+import { editorWorkspaceUrl, prepareLocalEditor, probeEditorPage, resolveCaseEditor } from '../lib/editorWorkspace.js'
 import { interactionReference } from '../utils/interactionReferences.js'
 import { requestSuggestionAnnotation } from '../lib/suggestionAnnotation.js'
 import ProjectEnvironment from './ProjectEnvironment.vue'
@@ -95,7 +95,7 @@ async function checkEditor() {
   try {
     const info = await resolveCaseEditor(axios, path)
     const status = info.address ? await probeEditorPage(info.address).catch(() => 'service_unavailable') : info.status
-    if (stamp === editorCheck) editor.value = { status, address: info.address || '' }
+    if (stamp === editorCheck) editor.value = { status, address: info.address || '', local_sign_in: info.local_sign_in }
   } catch {
     if (stamp === editorCheck) editor.value = { status: 'service_unavailable', address: '' }
   }
@@ -172,7 +172,7 @@ function refreshEnvironment() {
 onMounted(() => window.addEventListener('focus', refreshEnvironment))
 onBeforeUnmount(() => window.removeEventListener('focus', refreshEnvironment))
 
-function openEditorWindow(event, entry) {
+async function openEditorWindow(event, entry) {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
   event.preventDefault()
   blockedEditorEntry.value = ''
@@ -182,7 +182,10 @@ function openEditorWindow(event, entry) {
     if (editorWindow && !editorWindow.closed) {
       // Keep a handle long enough to detect blocking, then detach before navigation.
       editorWindow.opener = null
-      editorWindow.location.replace(editorLink.value)
+      const target = editorLink.value
+      if (editor.value.local_sign_in) await prepareLocalEditor(editor.value)
+      if (!target || target !== editorLink.value) return editorWindow.close()
+      editorWindow.location.replace(target)
       return
     }
   } catch {
@@ -642,11 +645,6 @@ fieldset + .connection-overview { margin: 12px 0 0; }
 .cluster-help ol { list-style: decimal; padding-left: 21px; margin-top: 8px; }
 code { font-size: .9em; overflow-wrap: anywhere; }
 @media(max-width: 540px) {
-  .setup-strip { gap:4px; padding:5px 8px; font-size:12px; }
-  .setup-strip button { padding:5px 6px; }
-  .setup-strip strong { flex-basis:100%; }
-  .setup-strip .configure { margin-left:auto; }
-
   .deployment-strip > :is(button, a) { padding-inline: 7px; gap: 5px; }
   .deployment-strip .editor-shortcut span { display: none; }
   .summary-chevron { display: none; }

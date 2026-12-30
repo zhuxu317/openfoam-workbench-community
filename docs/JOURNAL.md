@@ -1,5 +1,15 @@
 ## 2026-12-29 — Prepare the public 0.12.7 preview
 
+## 2026-12-31 — Review a plan before starting a case
+
+A research discussion could end in the chat, and a new template could replace
+the requested values with defaults. Add explicit draft acceptance, version
+review and a typed transfer to an independent copy. Recheck the latest
+version before creating it. Distinguish the complete aluminium region from
+the heater patch. Keep recorded speed comparisons separate from live trials.
+Verify the public Ventola manifest after its README was sanitized. Continue
+checking every native input and reject any change outside the approved scope.
+
 Replaced media with unclear redistribution rights with original SVG diagrams
 and two screenshots of the offline gallery. Verified the FM input hashes,
 retained separate license notices and removed contact tags from the campus

@@ -1,57 +1,91 @@
 <script setup>
+import { computed, ref, watch } from 'vue'
 import SectionHelp from './SectionHelp.vue'
-import { computed, nextTick, ref, watch } from 'vue'
+import CustomSystemPanel from './CustomSystemPanel.vue'
 import { externalCadSystem, useCustomSystems } from '../lib/customSystems.js'
-import { openWorkspaceTab, workspaceTabUrl, workspaceTabName } from '../lib/workspaceNavigation.js'
 import { uiText } from '../i18n/index.js'
+import { setupText as tr } from '../utils/guidedSetup'
 
-const props = defineProps({ casePath: String })
-const opened = ref(false), dialog = ref(null), error = ref('')
-const library = useCustomSystems(() => opened.value ? props.casePath : '')
-const entries = computed(() => library.state.document.instances.filter(row => !row.archived && row.type_id === 'workbench.external-cad'))
-const workspace = id => ({ id: 'custom-system', instanceId: id, bound: true, cell: '' })
-async function open() {
-  error.value = ''; opened.value = true
-  await nextTick(); dialog.value?.showModal()
-}
-function choose(id) {
-  if (!library.state.ready || library.state.busy || library.dirty.value || library.state.conflict) return
-  openWorkspaceTab(window, props.casePath, workspace(id)); opened.value = false
-}
+const props = defineProps({ active: Boolean, geometry: Object, casePath: String, saved: Object, createReviewRequest: Function })
+const emit = defineEmits(['close', 'dirty', 'inputs-changed'])
+const selected = ref('')
+const loaded = ref(false)
+const library = useCustomSystems(() => loaded.value ? props.casePath : '')
+const entries = computed(() => library.state.document.instances.filter(row =>
+  !row.archived && ['workbench.external-cad', 'workbench.freecad'].includes(row.type_id)))
+const bodies = computed(() => (props.geometry?.params?.modules || [])
+  .map(body => body?.display_name || body?.name).filter(Boolean))
+const current = computed(() => entries.value.find(row => row.id === selected.value))
+const locked = computed(() => !library.state.ready || library.state.busy || library.dirty.value || library.state.conflict)
+watch([() => props.casePath, () => props.active], ([path, active], previous) => {
+  if (path !== previous?.[0]) { loaded.value = false; selected.value = '' }
+  if (active && path) loaded.value = true
+}, { immediate:true })
+watch(library.dirty, value => emit('dirty', value), {flush:'sync'})
+
 async function create() {
-  if (!library.state.ready || library.state.busy || library.dirty.value || library.state.conflict) return
+  if (locked.value) return
   const path = props.casePath
-  const child = window.open('', 'ofw-cad-create-' + path)
-  if (!child) { error.value = uiText('project.cadAllowPopups'); return }
   const plugin = library.state.document.plugins.find(row => row.manifest.id === 'workbench.external-cad') || externalCadSystem()
   const instance = library.add(plugin, uiText('project.externalCad'), [18, 70])
-  if (!instance) { child.close(); return }
-  instance.host = 'desktop'; instance.values = { cad_tool: '' }
-  if (!await library.save()) { child.close(); return }
-  if (path !== props.casePath) { child.close(); return }
-  child.name = workspaceTabName(window.location.href, path, workspace(instance.id))
-  child.location.href = workspaceTabUrl(window.location.href, path, workspace(instance.id)); opened.value = false
+  if (!instance) return
+  instance.host = 'desktop'
+  instance.values = { cad_tool: '' }
+  selected.value = instance.id
+  await library.save()
+  if (path !== props.casePath) selected.value = ''
 }
-watch(opened, value => { if (!value) dialog.value?.close() })
-watch(() => props.casePath, () => { opened.value = false; error.value = '' })
-defineExpose({ open })
 </script>
 
 <template>
-  <dialog ref="dialog" class="cad-launcher" :aria-label="uiText('project.externalCad')" @close="opened=false" @cancel="opened=false">
-    <header><div class="flex items-center gap-1"><strong>{{ uiText('project.externalCad') }}</strong><SectionHelp :label="uiText('project.externalCad')" :summary="uiText('project.helpGeometry')" :details="[uiText('project.cadAuthoringScope')]" /></div><button autofocus type="button" :aria-label="uiText('common.close')" @click="opened=false">×</button></header>
-    <p v-if="!casePath">{{ uiText('project.openCreate') }}</p>
-    <p v-if="error || library.state.error" role="alert">{{ error || library.state.error }}</p>
-    <p v-if="library.state.busy" role="status">{{ uiText('common.loading') }}</p>
-    <template v-if="library.dirty.value || library.state.conflict">
-      <p role="status">{{ uiText('project.solverSaveProjectFirst') }}</p>
-      <button type="button" :disabled="library.state.busy" @click="library.exportDraft">{{ uiText('common.exportDraft') }}</button>
-      <button type="button" :disabled="library.state.busy || library.state.conflict" @click="library.save">{{ uiText('project.saveSystems') }}</button>
-      <button type="button" :disabled="library.state.busy" @click="library.load(true)">{{ uiText('project.replaceSystems') }}</button>
-    </template>
-    <button v-for="row in entries" :key="row.id" type="button" class="cad-entry" :disabled="!library.state.ready || library.state.busy || library.dirty.value || library.state.conflict" @click="choose(row.id)"><strong>{{ row.title }}</strong><span>{{ row.values.cad_tool || uiText('project.cadSelectSoftware') }} · {{ row.host_label || uiText('project.cadHostNotConnected') }}</span></button>
-    <button type="button" :disabled="!casePath || !library.state.ready || library.state.busy || library.dirty.value || library.state.conflict" @click="create">＋ {{ uiText('project.cadNewModule') }}</button>
-    <button type="button" @click="opened=false">{{ uiText('common.close') }}</button>
-  </dialog>
+  <section v-if="loaded" v-show="active" class="cad-launcher" data-testid="settings-cad" :aria-label="uiText('project.externalCad')">
+    <header>
+      <button v-if="current" type="button" :aria-label="tr('Back to CAD modules','返回 CAD 模块列表')" @click="selected=''">←</button>
+      <strong>{{ uiText('project.externalCad') }}</strong>
+      <SectionHelp :label="uiText('project.externalCad')" :summary="uiText('project.helpGeometry')" :details="[uiText('project.cadAuthoringScope')]" />
+      <button type="button" :aria-label="uiText('common.close')" @click="emit('close')">×</button>
+    </header>
+    <div class="cad-content">
+      <CustomSystemPanel v-if="current" :key="current.id" :saved="saved" :create-review-request="createReviewRequest"
+        :library="library" :case-path="casePath" :instance-id="current.id"
+        @close="selected=''" @inputs-changed="emit('inputs-changed', $event)" />
+      <template v-else>
+        <div v-if="bodies.length" class="cad-source">
+          <span>{{ tr('Current geometry', '当前几何') }}</span>
+          <span v-for="(name,index) in bodies.slice(0,3)" :key="index">{{ name }}</span>
+          <span v-if="bodies.length > 3">+{{ bodies.length-3 }}</span>
+        </div>
+        <p v-if="library.state.error" role="alert">{{ library.state.error }}</p>
+        <p v-if="library.state.busy" role="status">{{ uiText('common.loading') }}</p>
+        <template v-if="library.dirty.value || library.state.conflict">
+          <p role="status">{{ uiText('project.solverSaveProjectFirst') }}</p>
+          <button type="button" :disabled="library.state.busy" @click="library.exportDraft">{{ uiText('common.exportDraft') }}</button>
+          <button type="button" :disabled="library.state.busy || library.state.conflict" @click="library.save">{{ uiText('project.saveSystems') }}</button>
+          <button type="button" :disabled="library.state.busy" @click="library.load(true)">{{ uiText('project.replaceSystems') }}</button>
+        </template>
+        <button v-for="row in entries" :key="row.id" type="button" class="cad-entry"
+          :disabled="library.state.busy" @click="selected=row.id">
+          <strong>{{ row.title }}</strong>
+          <span>{{ row.values?.cad_tool || uiText('project.cadSelectSoftware') }} · {{ row.host_label || uiText('project.cadHostNotConnected') }}</span>
+        </button>
+        <button v-if="library.state.error && !library.state.ready" type="button" @click="library.load()">{{ tr('Retry','重试') }}</button>
+        <button type="button" :disabled="locked" @click="create">＋ {{ uiText('project.cadNewModule') }}</button>
+      </template>
+    </div>
+  </section>
 </template>
-<style scoped>.cad-launcher{width:min(560px,94vw);max-height:85vh;overflow:auto;padding:20px;border:1px solid #cbd5e1;border-radius:7px;color:#334155;font:13px/1.5 system-ui}.cad-launcher::backdrop{background:#0f172a66}.cad-launcher header{display:flex;justify-content:space-between;gap:12px}.cad-launcher p{margin:12px 0}.cad-launcher button{border:1px solid #cbd5e1;padding:7px 10px;border-radius:4px;background:white;font:inherit;margin:5px 5px 5px 0}.cad-launcher button:disabled{opacity:.5}.cad-entry{display:block;width:100%;text-align:left}.cad-entry span{display:block;color:#64748b;font-size:12px}.cad-launcher :focus-visible{outline:2px solid #2563eb}</style>
+<style scoped>
+.cad-launcher { flex:1; overflow:auto; min-height:0; font-size:13px; color:#253950; overflow-wrap:anywhere; }
+header { position:sticky; top:0; background:#f5f8fc; z-index:1; display:flex; gap:6px; align-items:center; padding:6px 10px; border-bottom:1px solid #dbe4f0; }
+header strong { flex:1; }
+button { border-radius:4px; padding:4px 8px; min-height:28px; }
+.cad-content { padding:10px; display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+.cad-source { background:#f3f5f8; border-radius:4px; padding:8px; display:grid; gap:3px; }
+.cad-source span:first-child { color:#556883; font-size:12px; }
+.cad-content > button { text-align:left; border:1px solid #cdd9e8; }
+button:enabled:hover { background:#eef5ff; color:#1d4ed8; }
+button:disabled { opacity:.55; }
+.cad-entry span { display:block; color:#56667b; font-size:12px; }
+.cad-launcher :deep(.system-panel) { min-width:0; grid-template-columns:minmax(0,1fr); }
+.cad-launcher :deep(:is(input,select,textarea)) { max-width:100%; min-width:0; }
+</style>

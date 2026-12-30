@@ -101,7 +101,7 @@ export function createSurfaces({workflow, node, scope, generation, revision, sel
       else next.add(id)
     }
     const target = 'bc_' + [...next].at(-1)
-    await selectNode(target, state.mapped)
+    await selectNode(target)
     if (node.value !== target || inventory.value.stamp !== stamp || key !== scope.value || epoch !== generation.value) return false
     state.chosen = [...next]
     reveal(state.chosen)

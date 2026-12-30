@@ -1,4 +1,5 @@
 <script setup>
+import SettingsPage from './SettingsPage.vue'
 import { uiText, formatDate } from '../i18n/index.js'
 import { setupText as tr } from '../utils/guidedSetup'
 import SectionHelp from './SectionHelp.vue'
@@ -55,7 +56,7 @@ watch(() => props.saved?.case_status?.checked_at, () => {
   if (checkDialog.value?.open && !busy.value) void inspect(false, false)
 })
 async function inspect(run = false, show = true) {
-  if (show && !checkDialog.value.open) checkDialog.value.showModal()
+  if (show && !checkDialog.value.open) checkDialog.value.show()
   if (!id.value) return { status: 'failed', detail: 'No Case is selected for inspection.' }
   const key = id.value, stamp = generation, request = ++requestSequence
   busy.value = true; error.value = ''
@@ -141,7 +142,7 @@ defineExpose({ openIdentity, openReport: () => inspect(false), checkCase: () => 
       </div>
     </dialog>
     </Teleport>
-    <dialog ref="checkDialog" class="case-dialog inspection" aria-label="Case inspection">
+    <SettingsPage ref="checkDialog" panel-role="dialog" class="case-dialog inspection" aria-label="Case inspection">
       <div class="inspection-shell">
         <header class="inspection-header">
           <div class="inspection-heading"><h3>Check Case</h3><span :title="name">{{ name }}</span></div>
@@ -214,7 +215,7 @@ defineExpose({ openIdentity, openReport: () => inspect(false), checkCase: () => 
         </div>
         <footer class="inspection-footer"><button :disabled="!id" @click="reviewDraft">{{ externalCad ? uiText('mesh.controlsTitle') : 'Review engineering draft' }}</button></footer>
       </div>
-    </dialog>
+    </SettingsPage>
   </div>
 </template>
 <style scoped>

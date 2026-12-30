@@ -1,0 +1,41 @@
+{
+  "geometry": {
+    "success": true,
+    "case_path": "",
+    "case_name": "",
+    "mesh_kind": "blockMesh",
+    "mesh_path": "",
+    "nodes": 0,
+    "tets": 0,
+    "patches": [],
+    "domain": [
+      0.1,
+      0.1,
+      0.001
+    ],
+    "params": {
+      "modules": [],
+      "geometry_parameters": [],
+      "source": "openfoam-blockmesh",
+      "mesh_pending": true,
+      "domain_bounds": {
+        "min": [
+          -0.05,
+          -0.05,
+          -0.0005
+        ],
+        "max": [
+          0.05,
+          0.05,
+          0.0005
+        ]
+      },
+      "domain_bounds_mode": "fixed"
+    }
+  },
+  "solverConfig": {
+    "application": "pimpleFoam",
+    "openfoam_version": "v2306",
+    "transient": true
+  }
+}

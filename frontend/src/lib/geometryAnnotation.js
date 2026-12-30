@@ -1,6 +1,6 @@
 import { canonicalCasePath } from '../utils/caseScope.js'
 
-const shapes = new Set(['Line', 'Arrow', 'Ellipse', 'Rect'])
+const shapes = new Set(['Line', 'Arrow', 'Ellipse', 'Rect', 'Text'])
 const numeric = new Set(['x', 'y', 'width', 'height', 'radiusX', 'radiusY', 'strokeWidth', 'hitStrokeWidth', 'pointerLength', 'pointerWidth', 'rotation', 'scaleX', 'scaleY', 'skewX', 'skewY', 'offsetX', 'offsetY', 'opacity'])
 const strings = new Set(['stroke', 'fill', 'lineCap', 'lineJoin'])
 const booleans = new Set(['draggable', 'closed', 'strokeScaleEnabled', 'pointerAtBeginning', 'pointerAtEnding'])
@@ -22,12 +22,18 @@ export function validateAnnotationDocument(document) {
   for (const mark of document.marks) {
     if (!id(mark.id) || ids.has(mark.id) || !text(mark.annotation || '') || (mark.groupId != null && !groupIds.has(mark.groupId))) fail('Invalid annotation mark identity')
     ids.add(mark.id)
-    if (!['line', 'arrow', 'circle', 'rectangle', 'pencil'].includes(mark.tool) || !shapes.has(mark.shape?.className)) fail('Unsupported annotation shape')
+    if (!['line', 'arrow', 'circle', 'rectangle', 'pencil', 'text'].includes(mark.tool) || !shapes.has(mark.shape?.className)
+      || (mark.tool === 'text') !== (mark.shape.className === 'Text')
+      || (['line','pencil'].includes(mark.tool) && mark.shape.className !== 'Line')
+      || ({arrow:'Arrow',circle:'Ellipse',rectangle:'Rect'}[mark.tool] && {arrow:'Arrow',circle:'Ellipse',rectangle:'Rect'}[mark.tool] !== mark.shape.className)) fail('Unsupported annotation shape')
     if (Object.keys(mark.shape).some(key => !['className', 'attrs'].includes(key))) fail('Unsupported annotation shape content')
     const attrs = mark.shape.attrs
     if (!attrs || typeof attrs !== 'object' || Array.isArray(attrs)) fail('Invalid annotation shape attributes')
     for (const [key, value] of Object.entries(attrs)) {
-      if (numeric.has(key)) { if (!Number.isFinite(value) || Math.abs(value) > 1e8) fail('Invalid annotation coordinate') }
+      if (key==='text' && mark.tool==='text') { if (!text(value) || value.length>240) fail('Invalid text label') }
+      else if (key==='fontSize' && mark.tool==='text') { if (!Number.isFinite(value) || value<8 || value>200) fail('Invalid label size') }
+      else if (key==='tension' && mark.tool==='pencil') { if (value!==0.35) fail('Invalid pencil stroke') }
+      else if (numeric.has(key)) { if (!Number.isFinite(value) || Math.abs(value) > 1e8) fail('Invalid annotation coordinate') }
       else if (strings.has(key)) { if (typeof value !== 'string' || value.length > 64 || /[<>]/.test(value)) fail('Invalid annotation style') }
       else if (booleans.has(key)) { if (typeof value !== 'boolean') fail('Invalid annotation flag') }
       else if (key === 'points') {

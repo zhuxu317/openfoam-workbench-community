@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import math
-import re
 from core import harness_context as harness
 
 REFERENCE = 'common/backward_step_reference.json'
@@ -70,35 +69,6 @@ def step_inputs(config):
     return result, findings
 
 
-def format_owned_dictionary(body):
-    """Indent adapter-owned literal text without changing its native tokens."""
-    lines, pending, depth = [], '', 0
-    def flush(suffix=''):
-        nonlocal pending, depth
-        text = pending.strip() + suffix
-        pending = ''
-        for row in text.splitlines():
-            row = row.strip()
-            if not row:
-                continue
-            if row.startswith(')'):
-                depth -= 1
-            lines.append('    ' * depth + row)
-            if row == '(':
-                depth += 1
-    for part in re.findall(r'"(?:\\.|[^"\\])*"|[{};]|[^{};"]+', body):
-        if part == '{':
-            flush(); lines.append('    ' * depth + '{'); depth += 1
-        elif part == '}':
-            flush(); depth -= 1; lines.append('    ' * depth + '}')
-        elif part == ';':
-            flush(';')
-        else:
-            pending += part
-    flush()
-    return '\n'.join(lines)
-
-
 def input_location(field):
     key = field.removeprefix('parameters.')
     nodes = {
@@ -135,7 +105,7 @@ def step_files(config):
     a,b,c,d,upper,lower = step.cells
     cells = [(a,upper,1),(b,upper,1),(c,lower,1),(d,lower,1),(c,upper,1),(d,upper,1)]
     def native(name, body, kind='dictionary'):
-        return '// OpenCFD OpenFOAM v2206; adapted backwardFacingStep2D (GPL-3.0-or-later).\n' + foam_file(name, format_owned_dictionary(body), kind)
+        return '// OpenCFD OpenFOAM v2206; adapted backwardFacingStep2D (GPL-3.0-or-later).\n' + foam_file(name, body, kind)
     patches = '\n'.join(f'{row["name"]}\n{{\n    type {row["type"]};\n    faces\n(\n' + '\n'.join(foam_vector(face) for face in row['faces']) + '\n);\n}' for row in ref['patches'])
     blocks = '\n'.join('hex '+foam_vector(ids)+' '+foam_vector(counts)+' simpleGrading (1 1 1)' for ids,counts in zip(ref['blocks'],cells))
     files = {'system/blockMeshDict': native('blockMeshDict', f'scale {h:.15g};\nvertices\n(\n' + '\n'.join(foam_vector(v) for v in ref['vertices_h']) + '\n);\nblocks\n(\n'+blocks+'\n);\nedges ();\nboundary\n(\n'+patches+'\n);\nmergePatchPairs ();')}

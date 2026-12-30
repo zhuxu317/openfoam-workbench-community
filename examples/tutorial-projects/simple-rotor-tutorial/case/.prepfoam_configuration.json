@@ -1,0 +1,6 @@
+{
+  "schema_version": 2,
+  "notes": [
+    "Native OpenCFD v2306 pimpleFoam sliding mesh. Only the angular speed is configurable in this teaching case."
+  ]
+}

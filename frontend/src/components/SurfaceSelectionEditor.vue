@@ -1,4 +1,5 @@
 <script setup>
+import SettingsPage from './SettingsPage.vue'
 import { computed, nextTick, ref, watch } from 'vue'
 import { setupText as tr } from '../utils/guidedSetup'
 import { useSurfaces } from '../lib/surfaceSelection'
@@ -61,8 +62,11 @@ function menuAction(event){
         <button @click="dismiss">{{ tr('Cancel','取消') }}</button>
       </div>
     </div>
-    <div v-if="s.edit || s.request" class="surface-dialog fixed right-2 z-[140] overflow-auto" :class="s.request && !s.edit?'top-16 max-h-[35vh]':'bottom-3'" role="dialog"
-      data-surface-editor :aria-label="tr('Selection group','选择组')" @keydown.esc.prevent.stop="!s.busy && s.close()">
+  </Teleport>
+  <SettingsPage v-if="s.edit || s.request" auto-show panel-role="dialog"
+    :resume-label="tr('Selection group','选择组')" :aria-label="tr('Selection group','选择组')"
+    @close="!s.busy && s.close()">
+    <div class="surface-dialog surface-form" data-surface-editor @keydown.esc.prevent.stop="!s.busy && s.close()">
       <template v-if="draft">
         <nav v-if="s.edit.drafts.length>1" class="flex flex-wrap gap-1">
           <button v-for="(row,i) in s.edit.drafts" :key="i" :aria-pressed="s.edit.index===i" @click="s.show(i)">{{ row.name }} · {{ row.member_ids.length }}</button>
@@ -94,12 +98,12 @@ function menuAction(event){
         <button v-else class="text-blue-700" @click="s.importReply">{{ tr('Preview','预览') }}</button>
       </div>
     </div>
-  </Teleport>
+  </SettingsPage>
 </template>
 
 <style scoped>
 .surface-dialog{width:min(278px,94vw);max-height:70vh;background:white;border:1px solid #afc2da;border-radius:6px;padding:9px;color:#1e293b;font-size:13px;overflow-wrap:anywhere}
-.surface-dialog.top-16{max-height:32vh}.surface-dialog label{min-height:25px}
+.surface-form{width:100%;max-height:none;border:0;padding:0}.surface-dialog label{min-height:25px}
 .surface-dialog button{display:block;text-align:left;padding:5px 6px;min-height:30px}
 .surface-dialog button:hover,.surface-dialog button[aria-pressed=true]{background:#eff6ff}
 [data-surface-menu] button{width:100%}

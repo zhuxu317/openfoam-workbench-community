@@ -1,4 +1,5 @@
 <script setup>
+import SettingsPage from './SettingsPage.vue'
 import {computed,nextTick,onBeforeUnmount,onMounted,ref,watch} from 'vue'
 import {setupText as tr} from '../utils/guidedSetup'
 import {uiText} from '../i18n/index.js'
@@ -45,7 +46,7 @@ function objectMenuKey(event,kind,id){if(event.key==='ContextMenu' || (event.shi
 async function showProperties(kind,id,element){
   propertiesTrigger=element;propertiesTarget.value={kind,id};objectMenu.value=null
   await nextTick()
-  if(propertiesObject.value && !propertiesDialog.value.open)propertiesDialog.value.showModal()
+  if(propertiesObject.value && !propertiesDialog.value.open)propertiesDialog.value.show()
 }
 function openMenuProperties(){const target=objectMenu.value;void showProperties(target.kind,target.id,target.element)}
 function closeProperties(){propertiesDialog.value?.close()}
@@ -106,7 +107,7 @@ onBeforeUnmount(()=>window.document.removeEventListener('pointerdown',dismissObj
       <div v-if="objectMenu" data-testid="post-object-menu" role="menu" :aria-label="uiText('results.properties')" class="post-object-menu" :style="{left:objectMenu.x+'px',top:objectMenu.y+'px'}" @keydown.esc.stop.prevent="objectMenu.element.focus();objectMenu=null" @pointerdown.stop>
         <button type="button" role="menuitem" @click="openMenuProperties">{{uiText('results.properties')}}</button>
       </div>
-      <dialog ref="propertiesDialog" data-testid="post-object-properties" class="post-properties-dialog" :aria-labelledby="dialogTitleId" @cancel.prevent="closeProperties" @close="propertiesClosed">
+      <SettingsPage ref="propertiesDialog" data-testid="post-object-properties" class="post-properties-dialog" :aria-labelledby="dialogTitleId" @cancel.prevent="closeProperties" @close="propertiesClosed">
         <template v-if="propertiesObject">
           <header><h3 :id="dialogTitleId">{{uiText('results.properties')}} · {{propertiesObject.name}}</h3><button type="button" autofocus @click="closeProperties">{{uiText('common.close')}}</button></header>
           <template v-if="propertiesTarget.kind==='location'">
@@ -127,7 +128,7 @@ onBeforeUnmount(()=>window.document.removeEventListener('pointerdown',dismissObj
             <button type="button" @click="removeObject">{{uiText('results.removeQuantity')}}</button>
           </template>
         </template>
-      </dialog>
+      </SettingsPage>
     </Teleport>
   </div>
 </template>

@@ -66,6 +66,37 @@ class VentolaTests(unittest.TestCase):
         self.assertEqual(stale.exception.status_code, 409)
         self.assertEqual(surface_sets(str(self.case))['groups'], [group, reused])
 
+    def test_block_sides_locate_regional_boundaries_without_meshing(self):
+        before = case_access.revision(self.case)
+        review = boundary_review(self.case, include_surfaces=True)
+        sides = review['block_sides']
+        self.assertEqual({k: len(v) for k, v in sides.items()},
+                         {p['id']: p['source_face_count'] for p in review['patches']})
+
+        def planes(name):
+            result = set()
+            for index, axis, high in sides[name]:
+                box = review['blocks'][index]
+                self.assertEqual(box['region'], name.split('/')[0])
+                point = box['max' if high else 'min'][axis]
+                result.add((axis, point))
+            return result
+
+        self.assertEqual(planes('air/inlet'), {(0, -0.1144)})
+        self.assertEqual(planes('air/outlet'), {(0, 0.3432)})
+        self.assertEqual(planes('aluminium/heat_source'), {(2, -0.0084)})
+        self.assertEqual(planes('air/air_to_aluminium'), planes('aluminium/aluminium_to_air'))
+        self.assertNotEqual(planes('air/walls'), planes('aluminium/walls'))
+        self.assertFalse(set(map(tuple, sides['aluminium/heat_source'])) &
+                         set(map(tuple, sides['aluminium/insulated_base'])))
+        self.assertEqual(case_access.revision(self.case), before)
+        self.assertNotIn('block_sides', boundary_review(self.case))
+        path = self.case / 'system/blockMeshDict'
+        path.write_text(path.read_text().replace('outlet { type patch;', 'inlet { type patch;', 1))
+        broken = boundary_review(self.case, include_surfaces=True)
+        self.assertIn('duplicate_patch', broken['issues'])
+        self.assertNotIn('block_sides', broken)
+
     def test_region_ownership_and_pattern_fields_do_not_merge_walls(self):
         before = case_access.revision(self.case)
         review = boundary_review(self.case)
@@ -175,6 +206,37 @@ right { type wall; faces ((1 2 6 5)); }
             self.assertFalse(row['generated'])
             self.assertIn('U', row['fields'])
             self.assertEqual(row['provenance'], 'system/blockMeshDict')
+
+    def test_fresh_tutorial_layout_preserves_exact_mesh_contract(self):
+        from core.tutorial_projects import install_tutorial
+        from openfoam_dict import format_generated_foam, dictionary_evidence
+        fresh = self.root / 'fresh'
+        fresh.mkdir()
+        install_tutorial(fresh, VENTOLA)
+        ventola_mesh.validate_case(self.case)
+        ventola_mesh.validate_case(fresh)
+        count = 0
+        for path in self.case.rglob('*'):
+            if not path.is_file() or not path.read_bytes().startswith(b'FoamFile '):
+                continue
+            count += 1
+            before = path.read_text()
+            after = (fresh / path.relative_to(self.case)).read_text()
+            self.assertTrue(after.startswith('FoamFile\n{\n    version 2.0;\n'), path)
+            self.assertEqual(format_generated_foam(after), after, path)
+            def entries(value):
+                return [(e['path'], e['value']) for e in dictionary_evidence(value)['entries']]
+            self.assertEqual(entries(before), entries(after), path)
+        self.assertEqual(count, 28)
+        solid = (fresh / 'constant/aluminium/thermophysicalProperties').read_text()
+        self.assertIn('    thermodynamics\n    {\n        Cp 897;\n        Hf 0;\n    }', solid)
+        self.assertIn('        kappa 209;', solid)
+        blocks = fresh / 'system/blockMeshDict'
+        self.assertIn('vertices\n(\n    (', blocks.read_text())
+        self.assertEqual(boundary_review(fresh)['issues'], [])
+        blocks.write_text(blocks.read_text().replace('scale 1;', 'scale 2;'))
+        with self.assertRaisesRegex(ValueError, 'Template mismatch'):
+            ventola_mesh.validate_case(fresh)
 
     def test_only_pinned_template_files_and_no_solver(self):
         files = ventola_mesh.recipe()

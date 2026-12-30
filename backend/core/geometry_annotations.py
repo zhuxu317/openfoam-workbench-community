@@ -59,6 +59,39 @@ def save_annotation(case: Path, session_id: str, version: int, annotation_id: st
     document = packet.get('annotation_document', {})
     if document.get('schema_version') != 1 or document.get('renderer') != 'konva' or not isinstance(document.get('marks'), list):
         raise HTTPException(422, 'Unsupported editable annotation document')
+    return _store(case, annotation_id, packet, document)
+
+
+def check_plan_sketch(case, design):
+    if not design or not design.sketch_id:
+        return
+    for annotation_id in [design.sketch_id, *design.extra_sketch_ids]:
+        row = get_annotation(case, annotation_id)
+        if row['geometry_context'].get('source') != 'simulation-plan':
+            raise HTTPException(422, 'Choose a drawing from this Simulation Plan.')
+
+
+def save_plan_sketch(case: Path, revision: str, packet: dict):
+    from core.case_access import check_revision
+    from uuid import uuid4
+
+    check_revision(case, revision)
+    document = packet['annotation_document']
+    try:
+        length = len(json.dumps(document, allow_nan=False))
+    except (ValueError, RecursionError) as exc:
+        raise HTTPException(422, 'Invalid drawing values.') from exc
+    if (document.get('schema_version') != 1 or document.get('renderer') != 'konva'
+            or not isinstance(document.get('marks'), list) or len(document['marks']) > 1000
+            or length > 1_000_000):
+        raise HTTPException(422, 'Use a smaller editable Plan drawing.')
+    packet.update(case_path=str(case), geometry_context={
+        'source': 'simulation-plan', 'case_revision': revision,
+        'selected_face_ids': [], 'selected_body_ids': []})
+    return _store(case, 'ga_' + uuid4().hex, packet, document)
+
+
+def _store(case, annotation_id, packet, document):
     decoded = {key: png(packet.get(key)) for key in ('image_data_url', 'original_image_data_url')}
     images = {key: value[0] for key, value in decoded.items()}
     for image in images.values():
@@ -90,9 +123,14 @@ def save_annotation(case: Path, session_id: str, version: int, annotation_id: st
 
 def summary(row: dict, case: Path):
     packet = row['packet']; context = packet['geometry_context']
+    if context.get('source') == 'simulation-plan':
+        from core.case_access import revision
+        current = revision(case) == context['case_revision']
+    else:
+        current = context.get('base_revision') == active(case).get('revision')
     return {key: row[key] for key in ('annotation_id', 'created_at', 'packet_hash', 'images')} | {
         'user_intent': packet.get('user_intent', ''), 'geometry_context': context,
-        'base_is_current': context.get('base_revision') == active(case).get('revision'),
+        'base_is_current': current,
         'interpretation': 'Screenshot marks are pixel-space guidance. Only selected_face_ids are explicit geometry selections.'}
 
 

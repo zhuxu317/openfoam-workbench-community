@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { editorWorkspaceUrl, resolveCaseEditor } from './editorWorkspace.js'
+import { editorWorkspaceUrl, prepareLocalEditor, resolveCaseEditor } from './editorWorkspace.js'
 
 function defaultDownloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob)
@@ -164,7 +164,14 @@ export function useCaseOperationsController({
       // would reload the same cross-origin tab and disturb its unsaved buffer.
       let alreadyOpen = !newTab && editorTargets.get(tab) === target
       try { alreadyOpen ||= tab.location.href === target } catch (_) {}
-      if (!alreadyOpen) tab.location.href = target
+      if (!alreadyOpen) {
+        if (editor.local_sign_in) await prepareLocalEditor(editor)
+        if (sequence !== editorSequence || workflow.geometry?.case_path !== casePath || request?.accept?.() === false) {
+          if (newTab && sequence === editorSequence) tab.close?.()
+          return
+        }
+        tab.location.href = target
+      }
       editorTargets.set(tab, target)
       tab.focus?.()
       if (fileEvidence) request.onOpened?.({ ...source, revision: fileEvidence.revision, content: fileEvidence.content })

@@ -13,6 +13,9 @@ export const projectTemplates = Object.freeze([
   { key: 'backward-step-teaching', application: 'simpleFoam', foam_distribution: 'OpenFOAM', openfoam_version: 'v2206',
     cover: new URL('../assets/template-covers/backward-step-teaching.svg', import.meta.url).href, name: 'Backward-facing step', solver: 'simpleFoam · k–ω SST',
     caption: 'A parameterized step for studying separation and reattachment.' },
+  { key: 'simple-rotor-tutorial', application: 'pimpleFoam', foam_distribution: 'OpenFOAM', openfoam_version: 'v2306',
+    cover: new URL('../assets/template-covers/simple-rotor-tutorial.svg', import.meta.url).href, name: 'Four-blade rotor', solver: 'pimpleFoam · v2306',
+    caption: 'Reverse a four-blade rotor and compare startup velocities on both sides of a sliding mesh interface.' },
   { key: 'fm-cartons-tutorial', application: 'fireFoam', foam_distribution: 'FM FireFOAM', openfoam_version: 'v2306',
     cover: new URL('../assets/template-covers/fm-cartons-tutorial.svg', import.meta.url).href, name: 'FM carton fire', solver: 'FM FireFOAM · v2306',
     caption: 'Four cartons, coupled solid/film input references and a guided fire workflow. No run results.' },
@@ -32,5 +35,5 @@ export const projectTemplates = Object.freeze([
   { key: 'electronics-cooling-ventola', application: 'chtMultiRegionSimpleFoam', foam_distribution: 'OpenFOAM', openfoam_version: 'v2306',
     cover: new URL('../assets/template-covers/electronics-cooling-ventola.svg', import.meta.url).href,
     name: 'Electronics cooling', solver: 'chtMultiRegionSimpleFoam · v2306',
-    caption: 'Ventola plate-fin heat sink with air and aluminium region inputs. The cover is a schematic.' },
+    caption: 'Ventola plate-fin heat sink with air and aluminium region inputs. The cover shows temperature and airflow from the single-grid reference pilot.' },
 ])

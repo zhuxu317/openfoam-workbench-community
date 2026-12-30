@@ -1,6 +1,8 @@
 """Version 2: workspace authorization, saved state and bounded shared operations."""
 from __future__ import annotations
 
+from core import project_brief
+
 import base64
 from contextlib import nullcontext
 import binascii
@@ -74,6 +76,56 @@ def auth(request: Request, authorization: str = Header(default='')):
     return {'identity_id': identity['identity_id'], **service.workspace()}
 
 
+@router.post('/project-drafts/share', dependencies=[Depends(local_owner)])
+def share_brief(req: project_brief.Share):
+    return project_brief.exchange.process('share', req, service.public_workspace_id())
+
+
+@router.post('/project-drafts/poll', dependencies=[Depends(local_owner)])
+def poll_brief(req: project_brief.Version):
+    return project_brief.exchange.process('poll', req, service.public_workspace_id())
+
+
+@router.post('/project-drafts/close', dependencies=[Depends(local_owner)])
+def close_brief(req: project_brief.Version):
+    return project_brief.exchange.process('close', req, service.public_workspace_id())
+
+
+@router.post('/project-drafts/validate', dependencies=[Depends(local_owner)])
+def validate_brief(req: project_brief.Proposal):
+    return req
+
+
+@router.post('/project-drafts/progress')
+def progress_brief(req: project_brief.Progress, identity=Depends(auth)):
+    return project_brief.exchange.process('progress', req, identity['workspace_id'])
+
+
+@router.post('/project-drafts/confirm', dependencies=[Depends(local_owner)])
+def confirm_brief(req: project_brief.Confirmation):
+    return project_brief.versions(req, service.public_workspace_id())
+
+
+@router.post('/project-drafts/history', dependencies=[Depends(local_owner)])
+def brief_history(req: project_brief.Document):
+    return project_brief.versions(req, service.public_workspace_id())
+
+
+@router.post('/project-drafts/library', dependencies=[Depends(local_owner)])
+def brief_library(req: project_brief.Library):
+    return project_brief.versions(req, service.public_workspace_id())
+
+
+@router.post('/project-drafts/read')
+def read_brief(req: project_brief.Address, identity=Depends(auth)):
+    return project_brief.exchange.process('read', req, identity['workspace_id'])
+
+
+@router.post('/project-drafts/stage')
+def stage_brief(req: project_brief.Answer, identity=Depends(auth)):
+    return project_brief.exchange.process('stage', req, identity['workspace_id'])
+
+
 @router.get('/info')
 def info():
     from core.runtime_identity import identity
@@ -81,7 +133,7 @@ def info():
     return {'protocol': service.PROTOCOL, 'version': service.VERSION, 'os': platform.system(),
             'workspace_id': service.public_workspace_id(),
             'runtime': identity(),
-            'interaction_protocol': 1, 'device_renewal': 1, 'stable_gateway': 1,
+            'project_drafts': 1, 'project_review': 1, 'interaction_protocol': 1, 'device_renewal': 1, 'stable_gateway': 1,
             'optional_browser_ide': 1,
             'web_service': 'available', 'supported_actions': service.SUPPORTED,
             'compute': [{'profile_id': p.key, 'installed': p.available(), 'capabilities': p.capabilities} for p in SOLVERS if not p.key.startswith('fm-')],
@@ -245,7 +297,8 @@ def renew_device(req: DeviceRenew):
 def connections():
     with service.db() as c:
         identities = [{k: r[k] for k in ('identity_id', 'name', 'created', 'expires', 'revoked')} for r in service.rows(c, 'identity')]
-        pending = [{k: r[k] for k in ('code', 'name', 'expires')} for r in service.rows(c, 'pair') if r['expires'] > time.time() and not r['redeemed']]
+        pending = [{k: r[k] for k in ('code', 'name', 'expires', 'approved')}
+                   for r in service.rows(c, 'pair') if r['expires'] > time.time() and not r['redeemed']]
         targets = [r for r in service.rows(c, 'target') if r['at'] > time.time() - 600
                    and any(i['identity_id'] == r['identity_id'] and not i['revoked'] and i['expires'] > time.time() for i in identities)]
     return {**service.workspace(), 'identities': identities, 'pending': pending, 'operations': service.operation_rows(),
@@ -490,6 +543,9 @@ def editor_for_loaded_case(case_path: str):
         override = ''
     if override:
         state.update(browser_origin=override, browser_override=True)
+    if (os.environ.get('PREPFOAM_LOCAL_EDITOR_DIR') and state['status'] == 'service_reachable'
+            and state.get('browser_origin') == f"http://127.0.0.1:{state.get('remote_port')}"):
+        state['local_sign_in'] = True
     return state
 
 

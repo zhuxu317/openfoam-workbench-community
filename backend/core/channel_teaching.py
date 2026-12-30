@@ -48,3 +48,55 @@ def configuration(variant: str) -> Configuration:
                            'time_values_s_mps': values, 'origin_y_m': 0, 'height_m': 0.04, 'source': 'example'},
         'notes': [NOTE],
     })
+
+
+def from_plan(values: dict) -> Configuration:
+    """Materialize the five reviewed quantities of a uniform teaching channel."""
+    import math
+    from core.case_preparation import pimple_inputs
+
+    axes = ('length_m', 'width_m', 'height_m')
+    if set(values) != {*axes, 'flow_m3_s', 'outlet_m2_s2'} or not all(
+            type(v) in (int, float) and math.isfinite(v) for v in values.values()):
+        raise ValueError('Specify three lengths, volume flow and outlet kinematic pressure.')
+    dimensions = [values[k] for k in axes]
+    area = dimensions[1] * dimensions[2]
+    if min(dimensions) <= 0 or area <= 0 or values['flow_m3_s'] <= 0:
+        raise ValueError('Use positive channel dimensions and positive flow along +X.')
+    speed = float(f"{values['flow_m3_s'] / area:.14g}")
+    config = configuration('constant_uniform')
+    config.geometry.domain_max_m = tuple(dimensions)
+    inlet = config.inlet_function
+    if speed != inlet.time_values_s_mps[0][1] or dimensions[1] != inlet.height_m:
+        inlet.time_values_s_mps = [(0.0, speed)]
+        inlet.height_m = dimensions[1]
+        inlet.source = 'user'
+    for b in config.boundaries:
+        if b.target == 'xmin':
+            item, value = b.parameters['velocity'], [speed, 0, 0]
+        elif b.target == 'xmax':
+            item, value = b.parameters['pressure'], values['outlet_m2_s2']
+        else:
+            continue
+        if item.value != value:
+            item.value, item.status, item.source = value, 'user', 'Confirmed channel plan'
+    updated = Configuration.model_validate(config.model_dump(mode='json'))
+    if pimple_inputs(updated)[1]:
+        raise ValueError('Review channel dimensions and boundary values in the v2206 teaching profile.')
+    return updated
+
+
+def matches_plan(config: Configuration) -> bool:
+    """Do not replace custom settings, even when the rectangular domain looks similar."""
+    if not config or NOTE not in config.notes or not config.geometry or not config.inlet_function:
+        return False
+    length, width, height = config.geometry.domain_max_m
+    pressure = next((b.parameters.get('pressure') for b in config.boundaries if b.target == 'xmax'), None)
+    if not pressure:
+        return False
+    try:
+        speed = config.inlet_function.time_values_s_mps[0][1]
+        return config == from_plan(dict(length_m=length, width_m=width, height_m=height,
+            flow_m3_s=speed * width * height, outlet_m2_s2=pressure.value))
+    except (ValueError, OverflowError):
+        return False

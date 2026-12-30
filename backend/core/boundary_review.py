@@ -42,6 +42,8 @@ def _inspect_blocks(source, regions, relative, region, review):
     if not source['literal_hex'] or source['block_count'] > 2048 or source['patch_count'] > 256:
         raise ValueError('Requires a complete, straight literal block dictionary')
     incidence = defaultdict(list)
+    block_sides = review.get('block_sides') if regions else None
+    side_refs = {}
     boxes = []
     for block in source['blocks']:
         owner = region or (block.get('cell_zone') if regions else '')
@@ -53,7 +55,13 @@ def _inspect_blocks(source, regions, relative, region, review):
         boxes.append(_box(source['vertices'], ids, owner))
         review['estimated_cells'] += math.prod(block['cell_counts'])
         for face in HEX_FACES:
-            incidence[tuple(sorted(ids[i] for i in face))].append(owner)
+            key = tuple(sorted(ids[i] for i in face))
+            incidence[key].append(owner)
+            if block_sides is not None and boxes[-1]:
+                points = [source['vertices'][i] for i in key]
+                axis = next(a for a in range(3) if len({v[a] for v in points}) == 1)
+                high = int(points[0][axis] == boxes[-1]['max'][axis])
+                side_refs[owner, key] = [len(review['blocks']) + len(boxes) - 1, axis, high]
     if all(boxes):
         review['blocks'].extend(boxes)
     else:
@@ -75,7 +83,10 @@ def _inspect_blocks(source, regions, relative, region, review):
                 review['issues'].append('unmatched_face')
                 continue
             declared[key] += 1
-            counts[external[key]] += 1
+            owner = external[key]
+            counts[owner] += 1
+            if (owner, key) in side_refs:
+                block_sides.setdefault(f"{owner}/{patch['name']}", []).append(side_refs[owner, key])
         if not counts:
             review['issues'].append('empty_patch')
         for owner, count in sorted(counts.items()):
@@ -84,7 +95,14 @@ def _inspect_blocks(source, regions, relative, region, review):
     review['external_faces'] += len(external)
     review['missing_faces'] += len(set(external) - declared.keys())
     review['duplicate_faces'] += sum(n - 1 for n in declared.values())
-    contacts = Counter(tuple(sorted(sides)) for sides in incidence.values() if len(set(sides)) == len(sides) == 2)
+    contacts = Counter()
+    for key, owners in incidence.items():
+        if len(owners) != 2 or owners[0] == owners[1]:
+            continue
+        contacts[tuple(sorted(owners))] += 1
+        for a, b in (owners, owners[::-1]):
+            if (a, key) in side_refs:
+                block_sides.setdefault(f'{a}/{a}_to_{b}', []).append(side_refs[a, key])
     for (left, right), count in contacts.items():
         review['interface_faces'] += count
         for a, b in ((left, right), (right, left)):
@@ -190,10 +208,13 @@ def _physical(rows, review):
             review['issues'].append('ventola_coverage')
 
 
-def boundary_review(case: Path, *, fields=True):
+def boundary_review(case: Path, *, fields=True, include_surfaces=False):
     result = {'adapter': None, 'regions': [], 'blocks': [], 'patches': [], 'issues': [],
               'external_faces': 0, 'interface_faces': 0, 'missing_faces': 0,
               'duplicate_faces': 0, 'estimated_cells': 0}
+    if include_surfaces:
+        # References into the reviewed boxes: [block index, axis, low/high].
+        result['block_sides'] = {}
     try:
         project = read_project(case) or {}
         tutorial = project.get('tutorial_id')
@@ -259,4 +280,7 @@ def boundary_review(case: Path, *, fields=True):
             result['blocks'] = []
     except (HTTPException, ValueError, OSError, IndexError, OverflowError):
         result.update(blocks=[], patches=[], issues=['unsupported_dictionary'])
+    finally:
+        if result['issues'] or not result.get('block_sides'):
+            result.pop('block_sides', None)
     return result

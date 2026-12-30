@@ -1,3 +1,26 @@
+# 0.12.8 Preview — Start with a simulation plan
+
+Try **Project → Start a plan**. Adjust a channel, a heat sink or a rotating
+mixer, review a version and transfer supported settings into an independent
+copy. Take over a pending edit, undo it and compare designs. A new case, a
+file update, a mesh and a solve each have separate controls.
+
+- **Channel** compares three recorded v2306 startup runs at 0.015, 0.020
+  and 0.025 m/s. Select any one as the starting point for a plan.
+- **Ventola** separates the whole aluminium maximum from the heater patch.
+  Both region meshes passed checks. The 70 W, ten-iteration example is
+  startup evidence only. Convergence and design compliance remain open.
+- **NACA 0012 and Rotor 37** offer interactive geometry and parameter review.
+  These plans do not run an aerodynamic solver.
+- **Results** can export an offline HTML report for a current supported trial.
+  Trial execution requires a separately reviewed local teaching host.
+
+Start with the [walkthrough](https://github.com/zhuxu317/openfoam-workbench-community/blob/v0.12.8-preview/docs/PROJECT_FIRST.md)
+or [中文入门](https://github.com/zhuxu317/openfoam-workbench-community/blob/v0.12.8-preview/docs/START_ZH.md).
+The offline demo file contains seven standalone examples. Use the preview
+source archive for the full Project workflow. The Codex plugin is optional.
+Keep earlier projects and host settings when trying this release.
+
 # 0.12.7 Preview — Review settings beside the model
 
 [Offline demos](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.7-preview/Workbench-Demos-0.12.7.html) · [Source](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.7-preview/openfoam-workbench-0.12.7-preview.zip) · [Optional Codex plugin](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.7-preview/openfoam-workbench-plugin-0.12.7-preview.zip) · [Checksums](https://github.com/zhuxu317/openfoam-workbench-community/releases/download/v0.12.7-preview/SHA256SUMS)

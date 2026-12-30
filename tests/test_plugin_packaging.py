@@ -174,7 +174,7 @@ class PluginPackagingTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         tutorials = root / 'examples/tutorial-projects'
         self.assertEqual({'car-aero-tutorial','datacenter-cooling-tutorial','fm-cartons-tutorial','cht-two-layer-tutorial',
-                          'electronics-cooling-ventola','urban-heatwave-campus'},
+                          'electronics-cooling-ventola','urban-heatwave-campus','simple-rotor-tutorial'},
                          {path.parent.name for path in tutorials.glob('*/bundle-manifest.json')})
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'server.zip'

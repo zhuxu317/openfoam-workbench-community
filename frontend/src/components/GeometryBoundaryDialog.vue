@@ -1,4 +1,5 @@
 <script setup>
+import SettingsPage from './SettingsPage.vue'
 import { uiText } from '../i18n/index.js'
 import SectionHelp from './SectionHelp.vue'
 import {computed,onMounted,ref} from 'vue'
@@ -8,10 +9,10 @@ const emit=defineEmits(['apply','close'])
 const dialog=ref(null),role=ref('wall'),replace=ref(false)
 const preview=computed(()=>{try{return {data:geometryBoundaryPreview(props.configuration,props.scope,role.value,replace.value)}}catch(error){return {error:error.message}}})
 const reason=computed(()=>props.blocked || preview.value.error || '')
-onMounted(()=>dialog.value.showModal())
+onMounted(()=>dialog.value.show())
 </script>
 <template>
-  <dialog ref="dialog" class="surface-boundary-dialog" aria-label="Surface boundary roles" @cancel.prevent="emit('close')">
+  <SettingsPage panel-role="dialog" ref="dialog" class="surface-boundary-dialog" aria-label="Surface boundary roles" @close="emit('close')">
     <header><div class="flex items-center gap-1"><h2>Surface boundary roles</h2><SectionHelp :label="uiText('geometry.role')" :summary="uiText('project.helpGeometryGroups')" :details="[uiText('project.helpGeometryGroupsDetail')]" /></div><button autofocus type="button" aria-label="Close surface boundary roles" @click="emit('close')">×</button></header>
     <div class="surface-boundary-content">
       <p class="scope-name">{{ scope.name }}</p>
@@ -24,7 +25,7 @@ onMounted(()=>dialog.value.showModal())
       <details v-if="preview.data"><summary>Affected faces</summary><ul><li v-for="face in preview.data.rows" :key="face.id"><span>{{ face.bodyName }} / {{ face.name }}</span><small>{{ face.previous || 'Unassigned' }} → {{ face.change ? role : 'kept' }}</small></li></ul></details>
     </div>
     <footer><button type="button" @click="emit('close')">Cancel</button><button type="button" data-testid="stage-surface-boundaries" :disabled="!!reason || !preview.data?.changed.length" @click="emit('apply',{role,replace})">Apply to draft</button></footer>
-  </dialog>
+  </SettingsPage>
 </template>
 <style scoped>
 .surface-boundary-dialog { width:min(560px,calc(100vw - 32px)); max-height:calc(100vh - 32px); padding:0; border:1px solid #cbd5e1; border-radius:7px; color:#0f172a; background:white; }

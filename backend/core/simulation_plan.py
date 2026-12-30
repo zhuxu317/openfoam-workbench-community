@@ -189,6 +189,8 @@ def save_plan(case: Path, document: PlanDocument, expected_revision: str, *, cas
             case_access.check_revision(case, case_revision)
             if shared_revision != shared(case, revision, case_revision)['revision']:
                 raise HTTPException(409, 'Shared draft changed. Review it before saving.')
+            from core.geometry_annotations import check_plan_sketch
+            check_plan_sketch(case, document.design)
         if document.external_flow and (not previous or previous.document.external_flow != document.external_flow):
             validate_flow_target(case, document.external_flow)
         record = PlanRecord(document=document, updated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),

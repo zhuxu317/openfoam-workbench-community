@@ -23,7 +23,9 @@ from core.config import settings
 class CodexBridgeTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name); self.cases = self.root / 'cases'; self.cases.mkdir()
+        self.root = Path(temp.name).resolve()
+        self.cases = self.root / 'cases'
+        self.cases.mkdir()
         self.case = self.cases / 'lesson'; create_mesh_smoke(self.case)
         for p in [patch.dict(os.environ, {'PREPFOAM_PLUGIN_DB': str(self.root / 'grants.sqlite3')}),
                   patch.object(case_paths, 'DEFAULT_CASES_ROOT', self.cases),
@@ -77,6 +79,21 @@ class CodexBridgeTests(unittest.TestCase):
             outside = self.client.get('/codex-bridge/editor', params={'case_path': str(self.root)}, headers=self.ui)
             self.assertEqual(outside.status_code, 403)
 
+    def test_managed_ide_login_hint_only_for_matching_loopback_ui(self):
+        from core import editor_workspace
+        with patch.dict(os.environ, {'PREPFOAM_LOCAL_EDITOR_DIR': '/private/not-sent',
+                                     'PREPFOAM_CODE_SERVER_PORT': '18082',
+                                     'PREPFOAM_CODE_SERVER_BROWSER_ORIGIN': 'http://127.0.0.1:18082'}), patch.object(editor_workspace, 'urlopen') as probe:
+            probe.return_value.__enter__.return_value.status = 200
+            def ui_state():
+                return self.client.get('/codex-bridge/editor', params={'case_path': str(self.case)}, headers=self.ui).json()
+            self.assertTrue(ui_state()['local_sign_in'])
+            self.assertNotIn('/private/not-sent', str(ui_state()))
+            self.assertNotIn('local_sign_in', self.call('GET', f"cases/{self.record['case_id']}/editor").json())
+            for origin in ('http://127.0.0.1:18083', 'https://example.org'):
+                os.environ['PREPFOAM_CODE_SERVER_BROWSER_ORIGIN'] = origin
+                self.assertNotIn('local_sign_in', ui_state())
+
     def pair(self):
         data = self.client.post('/codex-bridge/pair', json={'client_name': 'test client'}).json()
         request = {k: data[k] for k in ('code', 'device_secret')}
@@ -90,6 +107,23 @@ class CodexBridgeTests(unittest.TestCase):
     def request(self, **extra):
         return {'case_id': self.record['case_id'], 'expected_revision': case_access.revision(self.case), 'request_id': 'request-one',
                 'action': {'kind': 'set_controldict', 'field': 'end_time', 'value': 2}, **extra}
+
+    def test_pending_approval_distinguishes_user_decision_from_client_redemption(self):
+        data = self.client.post('/codex-bridge/pair', json={'client_name': 'trial fixture'}).json()
+        code = data['code']
+
+        def pending():
+            response = self.client.get('/codex-bridge/connections', headers=self.ui).json()
+            return [row for row in response['pending'] if row['code'] == code]
+
+        row, = pending()
+        self.assertEqual(set(row), {'code', 'name', 'expires', 'approved'})
+        self.assertFalse(row['approved'])
+        self.assertEqual(200, self.client.post('/codex-bridge/approve', json={'code': code}, headers=self.ui).status_code)
+        self.assertTrue(pending()[0]['approved'])
+        request = {k: data[k] for k in ('code', 'device_secret')}
+        self.assertEqual(200, self.client.post('/codex-bridge/redeem', json=request).status_code)
+        self.assertFalse(pending())
 
     def test_public_diagnostics_without_config(self):
         r = self.client.get('/codex-bridge/info')
@@ -372,7 +406,12 @@ class CodexBridgeTests(unittest.TestCase):
         entry = json.loads((self.root / 'trust.json').read_text())['cases'][str(case)]
         self.assertEqual('workbench-mesh-smoke-v1', entry['template_id'])
         self.assertFalse((case / '.prepfoam_tutorial.json').exists())
-        (case / 'system/blockMeshDict').write_text('different')
+        from core.plugin_case_seed import BLOCK
+        block = case / 'system/blockMeshDict'
+        self.assertIn('    inlet\n    {\n        type patch;', block.read_text())
+        block.write_text(BLOCK)
+        self.assertTrue(blockmesh_import.is_curated_case(case))
+        block.write_text('different')
         self.assertFalse(blockmesh_import.is_curated_case(case))
 
     def test_geometry_reads_are_authorized_case_scoped_and_sidecar_revision_excludes_drafts(self):

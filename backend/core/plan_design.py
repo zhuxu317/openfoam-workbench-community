@@ -130,6 +130,9 @@ def check_value(keys, key, value):
 
 
 class Design(Strict):
+    brief: str = Field('', max_length=2000)
+    extra_sketch_ids: list[Annotated[str, Field(pattern=r'^ga_[a-f0-9]{32}$')]] = Field(default_factory=list, max_length=7)
+    sketch_id: str | None = Field(None, pattern=r'^ga_[a-f0-9]{32}$')
     model: Literal['general', 'channel', 'mixer', 'backward_step', 'cht_two_layer', 'cooling', 'car_aero', 'urban', 'fire']
     values: dict[str, Num] = Field(default_factory=dict, max_length=12)
     objects: list[Component] = Field(default_factory=list, max_length=40)
@@ -141,6 +144,9 @@ class Design(Strict):
 
     @model_validator(mode='after')
     def consistent(self):
+        if self.extra_sketch_ids and (not self.sketch_id or
+                len(set([self.sketch_id, *self.extra_sketch_ids])) != 1 + len(self.extra_sketch_ids)):
+            raise ValueError('Choose a primary sketch and distinct additional sketches')
         if len({g.name.casefold() for g in self.goals}) != len(self.goals):
             raise ValueError('Use distinct engineering goal names')
         spec = CATALOG['models'][self.model]
@@ -169,6 +175,11 @@ class Design(Strict):
 
 def design_rows(design):
     rows = [('Scenario', MODELS[design['model']][0])]
+    if design.get('brief'):
+        rows.append(('Engineering request', design['brief']))
+    if design.get('sketch_id'):
+        for i, key in enumerate([design['sketch_id'], *design.get('extra_sketch_ids', [])], 1):
+            rows.append((f'Plan sketch {i}', key))
     def values(label, entries):
         rows.extend((label + FIELDS[k][0], f'{v:g} {FIELDS[k][2]}') for k, v in entries.items())
     values('', design['values'])

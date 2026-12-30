@@ -1,6 +1,5 @@
 <script setup>
 import { validToolCatalog } from '../lib/externalToolCatalog.js'
-import FirstProject from './FirstProject.vue'
 import SectionHelp from './SectionHelp.vue'
 import axios from 'axios'
 import { uiText, labelById } from '../i18n/index.js'
@@ -12,6 +11,7 @@ import {externalCadSystem, registeredToolSystem, solverPlanSystem, systemError, 
 import CustomSystemPanel from './CustomSystemPanel.vue'
 import EditCadModelDialog from './EditCadModelDialog.vue'
 import SurfaceLoadDialog from './SurfaceLoadDialog.vue'
+import FirstProject from './FirstProject.vue'
 import cadDocumentIcon from '../assets/cad-document.svg'
 import TurbomachineryLauncher from './TurbomachineryLauncher.vue'
 import { version as frontendVersion } from '../../package.json'
@@ -25,6 +25,30 @@ import ParameterStudyPanel from './ParameterStudyPanel.vue'
 import { parameterStudySystem, studyType, useParameterStudies } from '../lib/parameterStudies.js'
 import LanguageSelector from './LanguageSelector.vue'
 import {planUrl} from '../utils/caseGuide.js'
+import { defineAsyncComponent } from 'vue'
+import { setupText as tr } from '../utils/guidedSetup'
+const ProjectPlanner=defineAsyncComponent(()=>import('./ProjectPlanner.vue'))
+const planEntry=new URLSearchParams(location.search)
+const planning=ref(['guided','tutorials'].includes(planEntry.get('plan')))
+const planGallery=ref(planEntry.get('plan')==='tutorials')
+function openGuidedPlan(){
+  const url=new URL(location.href)
+  const path=props.workflow.geometry?.case_path
+  if(path)url.searchParams.set('project_case',path)
+  url.searchParams.set('plan',path?'guided':'tutorials')
+  planGallery.value=!path
+  history.replaceState(history.state,'',url)
+  planning.value=true
+}
+function closePlan(){
+  planning.value=false
+  const url=new URL(location.href)
+  if(url.searchParams.has('plan')){
+    url.searchParams.delete('plan')
+    history.replaceState(history.state,'',url)
+  }
+  nextTick(()=>resizeWorld())
+}
 
 const props = defineProps({
   active: { type: Boolean, default: true },
@@ -705,7 +729,7 @@ function onWheel(event) {
 }
 
 function keydown(event) {
-  if (!props.active || document.querySelector('dialog[open]')) return
+  if (planning.value || !props.active || document.querySelector('dialog[open]')) return
   if ((event.key === 'Delete' || event.key === 'Backspace') && !event.target.matches('input,textarea,select,[contenteditable="true"]')) {
     if(selectedConnectionId.value){event.preventDefault();deleteSelectedConnection()}
     else if(selectedSystemId.value && !removalBlocked.value && !customSystems.state.document.hidden_systems.includes(selectedSystemId.value)){event.preventDefault();void removeSystem(selectedSystemId.value)}
@@ -745,10 +769,11 @@ onUnmounted(() => {
 
 <template>
   <div class="schematic-window" :class="{ 'first-project-view': !workflow.geometry?.case_path && !canvasSystems.length }">
-    <header class="schematic-topbar">
+    <header class="schematic-topbar" v-show="!planning">
       <div class="schematic-brand"><span class="brand-logo"><Box :size="24" /></span><span><strong>OpenFOAM Workbench</strong><small>{{uiText('project.title')}} · v{{ frontendVersion }}</small></span></div>
       <div class="schematic-meta">
         <LanguageSelector />
+        <button type="button" class="toolbar-button" data-testid="project-plan-entry" @click="openGuidedPlan"><Pencil :size="16"/>{{tr('Plan & tutorials','规划与教程')}}</button>
         <button type="button" class="toolbar-button solver-catalog-shortcut" :title="uiText('project.solverCatalogTitle')" :aria-label="uiText('project.solverCatalogTitle')" @click="solverPalette?.openBrowser()"><Gauge :size="16" /><span>{{ uiText('project.solverCatalogTitle') }}</span></button>
         <CaseSaveControl :state="projectSaveState" @save="saveProject" @review="emit('review-save')" />
         <button type="button" :aria-label="uiText('project.templates')" class="toolbar-button primary" @click="emit('open-templates')"><BookOpen :size="16" />{{ uiText('project.templates') }}</button>
@@ -763,7 +788,11 @@ onUnmounted(() => {
     <p v-if="partialSave" data-testid="project-partial-save" role="alert" class="text-xs text-amber-800">{{ uiText('project.partialProjectSave') }}</p>
     <p v-if="customSystems.state.error" role="alert" class="text-xs text-rose-800">{{customSystems.state.error}}</p>
     <div v-if="customSystems.state.conflict" class="text-xs text-rose-800">{{ uiText('project.retainedDraft') }}<button class="toolbar-button" type="button" @click="customSystems.exportDraft()">{{ uiText('common.exportDraft') }}</button><button class="toolbar-button" type="button" @click="customSystems.load(true)">{{ uiText('project.replaceSystems') }}</button></div>
-    <main class="schematic-layout">
+    <ProjectPlanner v-if="planning" :key="workflow.geometry?.case_path||'unbound'" :path="workflow.geometry?.case_path||''" :workflow="workflow"
+      :initial-gallery="planGallery" :blocked="Boolean(editState.dirty||editState.conflict||saveControlState.busy||customSystems.dirty.value)"
+      @load="closePlan();emit('load-case')" @close="closePlan" @changed="emit('environment-saved',workflow.geometry?.case_path)"
+      @environment="closePlan();nextTick(()=>deploymentPanel?.open('runtime'))"/>
+    <main class="schematic-layout" v-show="!planning">
       <aside class="schematic-pane palette-pane">
         <nav :aria-label="uiText('project.projectSystems')">
           <section v-for="group in paletteGroups" :key="group.id" class="palette-group" :class="{ 'palette-group--solvers': group.id === 'solvers' }" :aria-labelledby="`palette-group-${group.id}`">
@@ -806,7 +835,7 @@ onUnmounted(() => {
         <button type="button" class="toolbar-button new-system" :aria-label="uiText('project.newSystem')" @click="addingSystem=true"><Plus :size="15" />{{ uiText('project.newSystem') }}<span v-if="customSystems.dirty.value" aria-hidden="true">•</span></button>
       </aside>
       <section class="canvas-panel">
-        <div v-if="workflow.geometry?.case_path || canvasSystems.length" class="canvas-toolbar">
+        <div class="canvas-toolbar">
           <div class="project-heading">
             <span class="kicker">{{ uiText('project.schematicHeading') }}</span>
             <details v-if="workflow.geometry?.case_path" ref="projectMenu" class="project-menu" @keydown.esc="projectMenu.open=false">
@@ -849,6 +878,7 @@ onUnmounted(() => {
                 <button type="button" class="collapse-toggle" :aria-label="`${collapsed[system.id] ? 'Expand' : 'Collapse'} ${system.label}`" :aria-expanded="!collapsed[system.id]" @dblclick.stop @click.stop="toggleCollapsed(system.id)"><component :is="collapsed[system.id] ? ChevronDown : ChevronUp" :size="15" /></button>
               </header>
               <div v-if="!collapsed[system.id]" class="cell-list">
+                <button v-if="system.id==='simulation-plan'" type="button" class="plan-launch" data-testid="plan-card-start" @pointerdown.stop @dblclick.stop @click.stop="openGuidedPlan"><Pencil :size="16"/>{{tr('Guided plan','分步规划')}}</button>
                 <button v-for="row in system.cells" :key="row.label" type="button" class="cell" :data-stage="row.label" :data-state="row.status.key" :aria-label="`${system.custom ? system.label : labelById('project', 'system_' + system.id, system.label)} ${labelById('project', 'cell_' + row.label, row.label)}`" :title="row.label === 'Edit model' ? uiText('project.cadEditHint') : `${row.status.label}. ${system.bound ? 'Open or switch to this workspace tab; unsaved edits stay in their tab.' : 'Choose a matching template.'}`" @pointerdown.stop @dblclick.stop @click.stop="openWorkspace(system.id, row.label)">
                   <span class="cell-icon" :class="`icon-${row.icon}`"><component :is="icons[row.icon]" :size="20" :stroke-width="1.9" /></span><span>{{ labelById('project', 'cell_' + row.label, row.label) }}</span>
                   <span role="img" class="cell-state" :class="`state-${row.status.key}`" :aria-label="row.status.label"><component :is="statusIcons[row.status.key]" :size="15" :stroke-width="2.7" /></span>
@@ -861,7 +891,7 @@ onUnmounted(() => {
             </article>
           </div>
           <section v-if="!canvasSystems.length" data-testid="project-empty-state" class="empty-project" @wheel.stop :aria-label="uiText('project.empty')" @pointerdown.stop>
-            <FirstProject v-if="!workflow.geometry?.case_path" @templates="emit('open-templates')" @load="emit('load-case')" />
+            <FirstProject @plan="openGuidedPlan" v-if="!workflow.geometry?.case_path" @templates="emit('open-templates')" @load="emit('load-case')" />
             <div v-else class="my-auto">
               <Box :size="30" class="mx-auto mb-3 text-slate-400" aria-hidden="true" />
               <h2 class="text-base font-semibold">{{ uiText('project.start') }}</h2>
@@ -921,6 +951,8 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.plan-launch{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:600;color:#1a52ac;background:#edf4ff;border-radius:5px;padding:8px 10px;width:100%}
+.plan-launch:hover{background:#deebff}
 .schematic-topbar :is(.generator-mobile-entry,.external-cad-mobile-entry,.new-system-mobile-entry,.study-mobile-entry){display:none}@media(max-width:800px){.schematic-topbar :is(.generator-mobile-entry,.external-cad-mobile-entry,.new-system-mobile-entry,.study-mobile-entry){display:inline-flex}}
 .system-manager-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .palette-pane{display:flex;flex-direction:column}
@@ -939,7 +971,7 @@ onUnmounted(() => {
 .removed-systems{position:relative;font-size:11px}.removed-list{position:absolute;right:0;top:100%;z-index:30;min-width:220px;max-height:260px;overflow:auto;padding:10px;background:white;border:1px solid #cbd5e1;border-radius:4px;box-shadow:0 5px 20px #0f172a26}.removed-systems summary{cursor:pointer;color:#475569}.removed-systems button{display:block;text-align:left;padding:6px;color:#2456a0}.removed-systems p{color:#64748b;font-size:10px;margin-top:5px}.delete-system{display:grid;place-items:center;padding:3px;color:#94a3b8;border-radius:3px}.delete-system:hover{color:#b4233f;background:#fff1f2}.delete-system:disabled,.delete-module:disabled{opacity:.4;cursor:not-allowed}.delete-module{background:white;color:#b4233f;border:1px solid #f0c4cd}.system-context-menu{position:fixed;z-index:1000;min-width:190px;padding:5px;background:white;border:1px solid #cbd5e1;border-radius:5px;box-shadow:0 5px 20px #0f172a26}.system-context-menu button{display:flex;gap:8px;align-items:center;width:100%;padding:8px 10px;text-align:left;font-size:12px}.system-context-menu button:hover{background:#f1f5f9}.system-context-menu button:disabled{opacity:.5}.system-header h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .system-manager-dialog{width:min(920px,94vw);max-height:90vh;overflow:auto;padding:24px;border:1px solid #cbd5e1;border-radius:7px}.system-manager-dialog::backdrop{background:#0f172a55}
 .schematic-window { width: 100%; min-width: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden; color: #172033; background: #f5f7fa; font-size: 12px; }
-.empty-project { position:absolute; inset:0; display:flex; justify-content:center; overflow:auto; cursor:default; text-align:center; padding:16px 12px; }
+.empty-project { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px; }
 .schematic-topbar,.schematic-brand,.schematic-meta,.toolbar-actions,.system-header,.inspector-heading { display: flex; align-items: center; }
 .schematic-topbar { min-height: 58px; flex: none; gap: 12px; justify-content: space-between; padding: 10px 18px; background: white; border-bottom: 1px solid #dce2eb; }
 .schematic-brand { gap: 10px; }.brand-logo { display: grid; place-items: center; width: 32px; height: 32px; color: #245edb; --symbol-fill: #b7d3ff; background: transparent; }

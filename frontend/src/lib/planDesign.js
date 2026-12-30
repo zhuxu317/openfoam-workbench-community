@@ -1,6 +1,13 @@
 import { goalIssues, goalText } from './engineeringGoals.js'
 
 export const copy = value => JSON.parse(JSON.stringify(value))
+// JSON object order can change when the server validates and returns the Plan.
+export function samePlan(a,b) {
+  if (a===b) return true
+  if (!a || !b || typeof a!=='object' || typeof b!=='object' || Array.isArray(a)!==Array.isArray(b)) return false
+  const keys=Object.keys(a)
+  return keys.length===Object.keys(b).length && keys.every(k=>Object.hasOwn(b,k)&&samePlan(a[k],b[k]))
+}
 export const coords = ['x_m', 'y_m', 'z_m']
 export const numberText = n => Number.isFinite(n) ? String(Number(n.toPrecision(10))) : '—'
 export const modelDesign = model => ({ model, values:{}, objects:[], materials:'', boundaries:'', physics:'', sweep:null })
@@ -92,6 +99,9 @@ export function planDiff(before, after, catalog, label, tr) {
     for(const [k,v] of Object.entries(doc)) if (typeof v==='string') put('text/'+k,k.replaceAll('_',' '),v)
     if (!d) return result
     put('model',tr('Scenario','场景'),label(catalog.models[d.model]))
+    put('brief',tr('Engineering request','工程需求'),d.brief)
+    for(const [i,id] of [d.sketch_id,...(d.extra_sketch_ids||[])].entries())
+      if(id)put('sketch/'+i,tr('Plan sketch','方案图稿')+' '+(i+1),id)
     for (const g of d.goals || []) {
       const key = 'goal/'+g.name.trim()
       put(key,tr('Goal','目标')+' · '+g.name,goalText(g,tr))
@@ -102,7 +112,7 @@ export function planDiff(before, after, catalog, label, tr) {
       for(const [k,n] of Object.entries(group)) put(prefix+'/'+k,name+label(catalog.fields[k]),n,catalog.fields[k].unit)
     }
     values('parameters','',d.values)
-    for (const k of ['materials','boundaries','physics']) put(k,k,d[k])
+    for (const [k,title] of [['materials',tr('Materials','材料')],['boundaries',tr('Boundary conditions','边界条件')],['physics',tr('Physics','物理模型')]]) put(k,title,d[k])
     for (const obj of d.objects) {
       const prefix='object/'+obj.id
       put(prefix,obj.id,label(catalog.objects[obj.kind])+' · '+obj.name)

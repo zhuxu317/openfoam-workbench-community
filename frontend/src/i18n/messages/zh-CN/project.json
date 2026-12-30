@@ -1124,5 +1124,7 @@
   "externalToolsPreviewMesh": "预览网格",
   "externalToolsAdoptMesh": "采用此网格",
   "externalToolsConvertingMesh": "正在转换并检查网格…",
-  "externalToolsReviewOutdated": "网格在导入检查后已发生变化。"
+  "externalToolsReviewOutdated": "网格在导入检查后已发生变化。",
+  "templatePresetName_simple-rotor-tutorial": "四叶转子",
+  "templatePresetCaption_simple-rotor-tutorial": "反转四叶转子，对比滑移网格界面两侧的启动速度。"
 }

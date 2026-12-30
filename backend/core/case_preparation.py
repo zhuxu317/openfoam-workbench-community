@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING, Callable
 from core import harness_context as harness
 from core.harness_schema import PreparationProfiles
 from core.solvers import get_solver
+from openfoam_dict import format_generated_foam
 
 if TYPE_CHECKING:
     from core.case_configuration import Configuration
@@ -95,7 +96,7 @@ def runtime_evidence(profile):
 
 
 def generator_hash():
-    paths = [Path(__file__), Path(__file__).with_name('rans_step.py'), Path(__file__).with_name('cht_plate.py'),
+    paths = [Path(__file__), Path(__file__).parents[1] / 'openfoam_dict.py', Path(__file__).with_name('rans_step.py'), Path(__file__).with_name('cht_plate.py'),
              harness.HARNESS_ROOT / 'common/backward_step_reference.json']
     return hashlib.sha256(''.join(_hash_file(p) for p in paths).encode()).hexdigest()
 
@@ -323,7 +324,7 @@ def box_inputs(config, *, thermal):
 
 
 def foam_file(name, content, kind='dictionary'):
-    return f'FoamFile\n{{\n    version 2.0;\n    format ascii;\n    class {kind};\n    object {Path(name).name};\n}}\n\n{content}\n'
+    return format_generated_foam(f'FoamFile\n{{\n    version 2.0;\n    format ascii;\n    class {kind};\n    object {Path(name).name};\n}}\n\n{content}\n')
 
 
 def foam_vector(values):

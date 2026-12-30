@@ -400,7 +400,9 @@ function rebuildBoundaryPatchOverlay() {
   geometry.setIndex(new THREE.BufferAttribute(patch.indices, 1))
   const material = new THREE.MeshBasicMaterial({
     color: 0xf59e0b, side: THREE.DoubleSide, transparent: true,
-    opacity: 0.62, depthTest: true, depthWrite: false,
+    // Regional patches include interfaces and the heat source underneath the solid.
+    opacity: patch.source ? 0.5 : 0.62, depthTest: !patch.source, depthWrite: false,
+    clippingPlanes: [sectionPlane()].filter(Boolean),
     polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
   })
   boundaryPatchOverlayMesh = new THREE.Mesh(geometry, material)
@@ -950,6 +952,10 @@ function sectionPlane() {
 
 function applySectionClipping() {
   const plane = sectionPlane()
+  if (boundaryPatchOverlayMesh) {
+    boundaryPatchOverlayMesh.material.clippingPlanes = plane ? [plane] : []
+    boundaryPatchOverlayMesh.material.needsUpdate = true
+  }
   modulesGroup.traverse((object) => {
     const materials = Array.isArray(object.material) ? object.material : [object.material]
     for (const material of materials) {

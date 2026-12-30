@@ -1124,5 +1124,7 @@
   "externalToolsPreviewMesh": "Preview mesh",
   "externalToolsAdoptMesh": "Use this mesh",
   "externalToolsConvertingMesh": "Converting and checking the mesh…",
-  "externalToolsReviewOutdated": "This mesh has changed since its imported check."
+  "externalToolsReviewOutdated": "This mesh has changed since its imported check.",
+  "templatePresetName_simple-rotor-tutorial": "Four-blade rotor",
+  "templatePresetCaption_simple-rotor-tutorial": "Reverse a four-blade rotor and compare startup velocities on both sides of a sliding mesh interface."
 }

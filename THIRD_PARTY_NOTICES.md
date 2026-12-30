@@ -5,6 +5,14 @@ It allows commercial use. Include the copyright and permission notice with
 copies. Preserve the following separate licenses and attribution when
 redistributing components, exporting cases or building packages.
 
+## Interactive section previews
+
+The NACA 0012 outline is generated from the symmetric thickness polynomial
+in [NASA CR-145194, equation 39b](https://ntrs.nasa.gov/citations/19770017113).
+Workbench uses its own sampled coordinates with a finite trailing edge.
+The blade preview reuses the seven reconstructed Rotor 37 sections
+described below. Neither preview includes third-party application code or a simulation result.
+
 ## Solver sources and case inputs
 
 - **OpenFOAM-derived code and dictionaries.** The optional

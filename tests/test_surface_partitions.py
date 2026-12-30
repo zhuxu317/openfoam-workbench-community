@@ -16,7 +16,7 @@ from pydantic import TypeAdapter, ValidationError
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 from core.actions import Action, ACTION_CATALOG, ACTION_GUIDE
-from core.surface_partitions import STORE, audit_mesh, mesh_regions, sha256, state
+from core.surface_partitions import STORE, audit_mesh, mesh_regions, sha256, source, state
 
 
 class RetiredPartitionTests(unittest.TestCase):
@@ -87,6 +87,31 @@ class SavedPartitionExportTests(unittest.TestCase):
         }}}
         self.current = self.case / STORE / "current.json"
         self.current.write_text(json.dumps(self.record))
+
+    def test_viewer_source_can_locate_the_same_case_native_stl(self):
+        native = self.case / "constant/triSurface/Body.stl"
+        native.parent.mkdir(parents=True)
+        native.write_bytes(self.source.read_bytes())
+        data = json.loads(self.metadata.read_text())
+        module = data["workflow"]["geometry"]["params"]["modules"][0]
+        url = f"/results/static/{self.case.name}/constant/triSurface/Body.stl"
+        module.update(stl_url=url)
+        self.metadata.write_text(json.dumps(data))
+        self.assertEqual(source(self.case, "Body")[1], self.source.resolve())
+        del module["stl_path"]
+        self.metadata.write_text(json.dumps(data))
+        self.assertEqual(source(self.case, "Body")[1], native.resolve())
+        for wrong in (url.replace(self.case.name, "other-case"), url.replace("Body.stl", "Other.stl"), url+"?path=other"):
+            module["stl_url"] = wrong
+            self.metadata.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):
+                source(self.case, "Body")
+        module["stl_url"] = url
+        self.metadata.write_text(json.dumps(data))
+        native.unlink()
+        native.symlink_to(self.case.parent / "outside.stl")
+        with self.assertRaisesRegex(ValueError, "escapes"):
+            source(self.case, "Body")
 
     def test_export_reads_existing_records_without_rewriting_any_data(self):
         files = [self.source, self.artifact, self.current, self.metadata]

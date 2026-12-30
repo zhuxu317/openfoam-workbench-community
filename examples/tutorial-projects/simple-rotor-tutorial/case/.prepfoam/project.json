@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "tutorial_id": "simple-rotor-tutorial",
+  "title": "Four-blade rotor",
+  "summary": "Start a four-blade rotor from rest in a closed circular tank. Reverse its speed and compare the fluid motion on both sides of the sliding interface.",
+  "layout": {
+    "positions": {
+      "simulation-plan": [
+        12,
+        8
+      ],
+      "geometry": [
+        12,
+        32
+      ],
+      "foam-generic": [
+        50,
+        3
+      ],
+      "report": [
+        84,
+        3
+      ]
+    },
+    "visibleSystems": [
+      "simulation-plan",
+      "geometry",
+      "foam-generic",
+      "report"
+    ],
+    "connections": [
+      {
+        "source": "simulation-plan-out",
+        "target": "foam-generic-simulation-plan-in"
+      },
+      {
+        "source": "geometry-out",
+        "target": "foam-generic-geometry-in"
+      },
+      {
+        "source": "foam-generic-results-out",
+        "target": "report-results-in"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Review the moving mesh",
+      "node": "mesh_overview",
+      "description": "The 35 mm sliding interface separates the rotating cell zone from the stationary annulus. Check the rotor and stator sides separately."
+    },
+    {
+      "title": "Inspect the walls",
+      "node": "bc_overview",
+      "description": "The impeller follows the moving mesh. The vessel remains stationary. The two AMI patches exchange flow and the axial faces are empty."
+    },
+    {
+      "title": "Set the angular velocity",
+      "node": "solver_physics",
+      "description": "Use the Simulation Plan to change the signed speed about +Z. Only the speed is configurable in this tutorial."
+    },
+    {
+      "title": "Compare startup velocities",
+      "node": "plots_reports",
+      "description": "Inspect the velocity at 30 and 42 mm along +X after 0.05 s. Compare signed components at equal elapsed times for opposite speeds."
+    }
+  ],
+  "assumptions": [
+    "Two-dimensional incompressible laminar flow. Kinematic viscosity is 0.0001 m²/s.",
+    "The initial fluid velocity is zero. Pressure is kinematic and relative to a reference cell.",
+    "Only the first 0.05 s are simulated. A completed startup does not demonstrate periodic operation, mixing quality or efficiency."
+  ],
+  "sources": [
+    "Original OpenFOAM Workbench teaching geometry and inputs. The parametric block generator is in examples/tutorial-projects/simple-rotor-tutorial/mesh.py."
+  ]
+}
