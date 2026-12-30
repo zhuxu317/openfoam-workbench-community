@@ -135,8 +135,7 @@ proposal. Check the same page and revision throughout. A reported event
 alone cannot verify rendering, adoption or performance.
 Only the user confirms a version in the browser. Confirming does not
 create a Case. Report the preview as awaiting review until then.
- A rejected or expired
-revision requires a fresh browser request. Only describe a staged preview
+A rejected or expired revision requires a fresh browser request. Only describe a staged preview
 after the tool succeeds. When tools or pairing are missing, offer the Plan
 JSON for manual import. Do not create a Case, save inputs, mesh or run.
 Keep unsupported physics and missing properties in questions. Use a 2D
@@ -144,6 +143,25 @@ normalized section only with a supported basis, never invent 3D data or
 results. Existing Cases continue through workbench_open_plan and
 workbench_stage_plan_change.
 
+For a pre-Case study, preserve the template's exact boundary ID. Use a
+template only for a matching 3D teaching model with one boundary summary
+and a single target with id `monitor`. Supported transfer sets are
+
+- `channel-teaching` for a uniform +X rectangular channel with four fixed
+  walls. Use `length_m`, `width_m`, `height_m` (m or mm), `flow_m3_s`
+  (m³/s or L/min) and `outlet_m2_s2` (m²/s²).
+- `electronics-cooling-ventola` for the supplied heat sink. Use
+  `heat_source_power_w` (W), `inlet_speed_m_s` (m/s), `inlet_temperature_k`
+  (K or °C) and exactly one of `aluminium_limit_c` or `heat_source_limit_c` (°C).
+- `simple-rotor-tutorial` for the supplied four-blade mixer with
+  `omega_rad_s` (rad/s or rpm), preserving the rotation sign.
+
+Do not classify a new geometry by a shared parameter alone. Preserve
+other targets and unresolved questions even if this prevents transfer.
+The browser checks the confirmed version and prompts for an independent
+copy. The user adopts only the listed parameters into its draft.
+
+For an existing Case, use the design catalog and structured plan actions.
 For the Ventola tutorial ask whether the limit covers the full aluminium
 region or the heated face. Use one goal with name `aluminium · max(T)` or
 `aluminium/heat_source · max(T)`, unit `°C`, mode `lt`, source null and

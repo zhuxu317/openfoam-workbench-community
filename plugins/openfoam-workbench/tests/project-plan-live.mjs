@@ -53,7 +53,7 @@ try {
   const url='http://127.0.0.1:'+web+'/'
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH})
   const context=await browser.newContext({viewport:{width:1200,height:860}})
-  await context.addInitScript(()=>localStorage.setItem('ofw:ui-language:v1','zh-CN'))
+  await context.addInitScript(()=>{if (window===window.top && location.protocol==='http:') localStorage.setItem('ofw:ui-language:v1','zh-CN')})
   const page=await context.newPage()
   page.setDefaultTimeout(10000)
   const errors=[]
@@ -133,6 +133,64 @@ try {
   await expect(id('foam-diff')).toContainText('与现有配置一致')
   assert.deepEqual(errors,[])
   console.log('Passed isolated Project plan, sketch, approval, MCP proposal and confirmed 70 W / 297.15 K inputs.')
+
+  // A fresh page can turn a reviewed plan into one working copy without a model.
+  const flowPage=await context.newPage()
+  flowPage.setDefaultTimeout(12000)
+  flowPage.on('pageerror',e=>errors.push(e.message))
+  const select=k=>flowPage.getByTestId(k)
+  await flowPage.goto(url)
+  await select('start-project-plan').click()
+  await select('channel-records').locator('summary').click()
+  await select('sample-DP1').click()
+  await select('adopt-brief').click()
+  if(await select('open-plan-review').isVisible())await select('open-plan-review').click()
+  const sent=flowPage.waitForRequest(req=>req.url().endsWith('/project-drafts/confirm'))
+  await select('confirm-brief').click()
+  const version=(await sent).postDataJSON()
+  await select('prepare-confirmed-plan').click()
+  await expect(select('plan-transfer')).toContainText('0.015 m/s')
+  await select('confirmed-case-name').fill('reviewed_channel')
+  await select('create-confirmed-case').click()
+  const tab=context.waitForEvent('page')
+  await select('open-prepared-case').click()
+  const copy=await tab
+  const field=k=>copy.getByTestId(k)
+  await field('apply-confirmed-plan').click()
+  await field('plan-step-2').click()
+  await expect(field('channel-speed')).toContainText('0.015 m/s')
+  await copy.getByRole('button',{name:'核对方案',exact:true}).click()
+  await copy.getByRole('button',{name:'确认保存方案',exact:true}).click()
+  await field('plan-step-4').click()
+  await field('prepare-foam').click()
+  await expect(field('foam-diff')).toContainText('0.015')
+  await field('confirm-foam').click()
+  await expect(field('foam-diff')).toHaveCount(0)
+  await copy.reload()
+  await field('plan-step-2').click()
+  await expect(field('channel-speed')).toContainText('0.015 m/s')
+  await assert.rejects(readFile(path.join(cases,'reviewed_channel/system/controlDict')), {code:'ENOENT'})
+
+  // Supersede the version after review using a separate tab. The earlier offer must stop.
+  const second=await context.newPage()
+  await second.goto(url+'?plan=tutorials&saved_plan='+version.plan_id)
+  await second.getByTestId('prepare-confirmed-plan').click()
+  const stale=second.getByTestId('confirmed-case-name')
+  await stale.fill('stale_copy')
+  const code=await flowPage.evaluate(async v=>{
+    v.expected_version=1
+    v.request_id=crypto.randomUUID()
+    v.plan.parameters.find(p=>p.id==='flow_m3_s').value=0.48
+    return (await fetch('/api/codex-bridge/project-drafts/confirm',{
+      method:'POST', headers:{'X-Workbench-UI':'1','Content-Type':'application/json'}, body:JSON.stringify(v)
+    })).status
+  },version)
+  assert.equal(code,200)
+  await second.getByTestId('create-confirmed-case').click()
+  await expect(second.getByTestId('plan-transfer')).toContainText('检测到更新')
+  await assert.rejects(readFile(path.join(cases,'stale_copy/.prepfoam_configuration.json')),{code:'ENOENT'})
+  assert.deepEqual(errors,[])
+  console.log('Passed: DP1 independent copy, explicit adoption, file diff, reopen and cross-tab version guard.')
 } finally {
   await client.close().catch(()=>{})
   await browser?.close()

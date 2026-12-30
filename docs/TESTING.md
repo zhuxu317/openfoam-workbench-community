@@ -13,6 +13,25 @@ npx playwright test tests/pool-fire-tutorial-ui.spec.js tests/tutorial-initializ
 node tests/demo-gallery.mjs
 ```
 
+## Project planning and draft transfers
+
+After installing frontend and plugin dependencies and building the frontend,
+run these from the repository root with the backend environment active.
+
+```sh
+OFW_ISOLATED_TEST=1 OFW_TEST_PYTHON=python node plugins/openfoam-workbench/tests/project-brief-live.mjs
+OFW_ISOLATED_TEST=1 OFW_TEST_PYTHON=python node plugins/openfoam-workbench/tests/project-plan-live.mjs
+```
+
+Both use temporary loopback services and a disposable plugin home. The
+browser annotation gesture is simulated. Each test uses a real MCP transport
+with the local backend. The second test creates temporary working copies,
+reviews changes, verifies a confirmed version across tabs, and checks that
+a newer version prevents creation from the stale tab. Neither needs a
+personal profile or an OpenFOAM host. Verify the native desktop gesture,
+pairing and execution host separately. See the
+[trial host guide](engineering/PROJECT_TRIAL_HOST.md) for optional runs.
+
 ## Connector and package checks
 
 For a production workspace or viewer update, build in `frontend/` with

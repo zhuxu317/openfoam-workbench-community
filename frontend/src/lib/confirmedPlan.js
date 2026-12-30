@@ -26,10 +26,10 @@ function normalized(p,unit){
 
 export function handoff({plan,version,planId,brief}){
   const rows=new Map(plan.parameters.map(p=>[p.id,p]))
-  const model=rows.has('heat_source_power_w')?'cooling':rows.has('flow_m3_s')?'channel':
-    rows.has('omega_rad_s')?'mixer':null
+  const boundary=plan.boundaries.length===1 && plan.boundaries[0]
+  const model=Object.keys(families).find(key=>families[key].template===boundary?.id)
   const spec=families[model]
-  if(!spec||plan.dimension!=='3D'||plan.section||rows.has('blade_count')||plan.targets.some(t=>t.id==='geometry_view'))
+  if(!spec||plan.dimension!=='3D'||plan.section||plan.targets.length!==1||plan.targets[0].id!=='monitor')
     return {issue:'model'}
   const fields={},missing=[]
   for(const [id,unit] of Object.entries(spec.fields)){
@@ -109,7 +109,7 @@ export function startingPlan(model,tr,flowLpm=.6){
     model==='channel'?tr('Uniform +X inlet, fixed outlet pressure and four stationary walls.','均匀 +X 入口，出口定压，四个静止壁面。'):tr('Four-blade rotor, fixed tank and sliding interface.','四叶转子，固定容器，滑移交界面。')
   const goal=coolingPlan?tr('Maximum temperature over the entire aluminium region.','读取整个铝件的最高温度。'):
     model==='channel'?tr('Compare flow and pressure drop at three inlet speeds.','比较三个入口速度的流量和压降。'):tr('Compare the velocities near the blade tips.','比较叶尖附近的速度。')
-  return {title,dimension:'3D',parameters,boundaries:[{id:'conditions',label:tr('Boundary assumptions','边界假设'),detail:boundary}],
+  return {title,dimension:'3D',parameters,boundaries:[{id:families[model].template,label:tr('Boundary assumptions','边界假设'),detail:boundary}],
     targets:[{id:'monitor',label:tr('Monitor','监测量'),detail:goal}],questions:[],
     next_step:tr('Review the parameters before preparing a working copy.','核对参数后再准备独立算例。')}
 }

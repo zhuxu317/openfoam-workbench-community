@@ -33,7 +33,10 @@ test('temperature scope and signed rotor speed survive handoff',()=>{
 })
 test('never infer a Case from the brief, an unsupported model, an unreviewed parameter or a pending question',()=>{
   for (const [change,issue] of [
-    [r=>r.plan.dimension='2D','model'], [r=>r.plan.section={},'model'],
+    [r=>r.plan.dimension='2D','model'],
+    [r=>r.plan.boundaries[0].id='different_duct','model'],
+    [r=>r.plan.boundaries.push({id:'extra_inlet'}),'model'],
+    [r=>r.plan.targets.push({id:'custom_limit'}),'model'], [r=>r.plan.section={},'model'],
     [r=>r.plan.parameters.push({id:'unmapped',value:1,label:'unmapped'}),'extra'],
     [r=>r.plan.parameters[0].value=NaN,'fields'],
     [r=>r.plan.parameters[1].unit='kW','fields'],

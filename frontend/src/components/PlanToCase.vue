@@ -15,7 +15,7 @@ const mapping=computed(()=>handoff(props.record))
 const seed=computed(()=>mapping.value.seed)
 const destination=ref(''), failure=ref(''), checking=ref(false)
 const explanations=computed(()=>({
-  model:tr('Planning only. This geometry has no reviewed Case adapter yet. Keep the confirmed version and compare designs in the Plan.','此几何还没有核验过的建例适配器。可继续在方案中调整和比较设计。'),
+  model:tr('Planning only. This plan has no matching reviewed Case template. Keep the confirmed version and compare designs in the Plan.','目前没有可直接套用的算例模板。可继续在方案中调整和比较设计。'),
   scope:tr('Choose exactly one temperature limit for the whole solid or the heated patch.','请选择一个限温范围，整个铝件或局部加热面。'),
   fields:tr('Check these values and units before creating a Case.','建例前请核对以下数值和单位。'),
   questions:tr('Resolve these open questions in the Plan first.','请先在方案里解决以下待核对项。'),
